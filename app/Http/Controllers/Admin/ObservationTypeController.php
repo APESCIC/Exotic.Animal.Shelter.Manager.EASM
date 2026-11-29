@@ -27,6 +27,8 @@ class ObservationTypeController extends Controller
                 'kind' => ObservationTypeKind::ValueList,
                 'sort_order' => 0,
                 'active' => true,
+                'suppress_blanks' => true,
+                'creates_concern_task' => false,
             ]),
             'kinds' => ObservationTypeKind::cases(),
             'lookupLists' => LookupList::query()->orderBy('name')->get(),

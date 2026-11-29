@@ -46,6 +46,61 @@ class StructuredObservationTest extends TestCase
             ->assertForbidden();
     }
 
+    public function test_admin_can_set_sheet_values_and_suppress_blanks(): void
+    {
+        $admin = User::factory()->admin()->create();
+
+        $this->actingAs($admin)
+            ->post(route('admin.observation-types.store'), [
+                'name' => 'Seen',
+                'kind' => ObservationTypeKind::FreeText->value,
+                'sort_order' => 5,
+                'sheet_values' => 'Seen|Not seen',
+                'suppress_blanks' => '1',
+                'active' => '1',
+            ])
+            ->assertRedirect(route('admin.observation-types.index'));
+
+        $type = ObservationType::query()->where('name', 'Seen')->sole();
+        $this->assertSame('Seen|Not seen', $type->sheet_values);
+        $this->assertSame(['Seen', 'Not seen'], $type->sheetValueOptions());
+        $this->assertTrue($type->suppress_blanks);
+
+        $this->actingAs($admin)
+            ->put(route('admin.observation-types.update', $type), [
+                'name' => 'Seen',
+                'kind' => ObservationTypeKind::FreeText->value,
+                'sort_order' => 5,
+                'sheet_values' => 'Seen|Not seen|Unsure',
+                'suppress_blanks' => '0',
+                'creates_concern_task' => '0',
+                'active' => '1',
+            ])
+            ->assertRedirect(route('admin.observation-types.index'));
+
+        $type->refresh();
+        $this->assertSame('Seen|Not seen|Unsure', $type->sheet_values);
+        $this->assertFalse($type->suppress_blanks);
+        $this->assertFalse($type->creates_concern_task);
+    }
+
+    public function test_observation_type_sort_order_sets_sheet_column_order(): void
+    {
+        $staff = User::factory()->staff()->create();
+        $enclosure = Enclosure::factory()->create();
+        Animal::factory()->create(['enclosure_id' => $enclosure->id]);
+        ObservationType::factory()->create(['name' => 'SheetColLate', 'sort_order' => 20]);
+        ObservationType::factory()->create(['name' => 'SheetColEarly', 'sort_order' => 10]);
+
+        $ordered = ObservationType::query()->active()->ordered()->pluck('name')->all();
+        $this->assertSame(['SheetColEarly', 'SheetColLate'], array_values(array_intersect($ordered, ['SheetColEarly', 'SheetColLate'])));
+
+        $this->actingAs($staff)
+            ->get(route('observations.bulk', ['enclosure_id' => $enclosure->id]))
+            ->assertOk()
+            ->assertSeeInOrder(['SheetColEarly', 'SheetColLate']);
+    }
+
     public function test_value_list_and_free_text_render_on_create_form(): void
     {
         $staff = User::factory()->staff()->create();
