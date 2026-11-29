@@ -11,6 +11,7 @@
         <tr><th>Sex</th><td>{{ $animal->sex->label() }}</td></tr>
         <tr><th>Date of birth</th><td>{{ $animal->date_of_birth ? UkDate::format($animal->date_of_birth) : '—' }}</td></tr>
         <tr><th>Age (years)</th><td>{{ $animal->age_years ?? '—' }}</td></tr>
+        <tr><th>Body covering</th><td>{{ $animal->body_covering ?: '—' }}</td></tr>
         <tr><th>Colour</th><td>{{ $animal->colour ?: '—' }}</td></tr>
         <tr><th>Identifying code</th><td>{{ $animal->identifying_code ?: '—' }}</td></tr>
         <tr><th>Current status</th><td>{{ $animal->currentMovementType()?->label() ?? '—' }}</td></tr>
