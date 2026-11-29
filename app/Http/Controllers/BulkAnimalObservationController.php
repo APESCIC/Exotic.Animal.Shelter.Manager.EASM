@@ -7,6 +7,7 @@ use App\Models\Animal;
 use App\Models\AnimalObservation;
 use App\Models\Enclosure;
 use App\Models\ObservationType;
+use App\Services\ObservationConcernSync;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -43,7 +44,7 @@ class BulkAnimalObservationController extends Controller
         ]);
     }
 
-    public function store(StoreBulkAnimalObservationRequest $request): RedirectResponse
+    public function store(StoreBulkAnimalObservationRequest $request, ObservationConcernSync $concerns): RedirectResponse
     {
         $userId = $request->user()?->id;
         $observedOn = $request->validated('observed_on');
@@ -57,7 +58,7 @@ class BulkAnimalObservationController extends Controller
                 ->first();
 
             if ($observation === null) {
-                AnimalObservation::query()->create([
+                $observation = AnimalObservation::query()->create([
                     'animal_id' => $entry['animal']->id,
                     'observation_type_id' => $entry['type']->id,
                     'lookup_value_id' => $entry['lookup_value_id'],
@@ -72,6 +73,10 @@ class BulkAnimalObservationController extends Controller
                     'user_id' => $userId,
                 ]);
             }
+
+            $observation->setRelation('observationType', $entry['type']);
+            $observation->setRelation('animal', $entry['animal']);
+            $concerns->sync($observation, $userId);
             $saved++;
         }
 
