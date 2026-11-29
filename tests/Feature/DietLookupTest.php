@@ -2,7 +2,6 @@
 
 namespace Tests\Feature;
 
-use App\Enums\AnimalTab;
 use App\Models\Animal;
 use App\Models\LookupList;
 use App\Models\User;

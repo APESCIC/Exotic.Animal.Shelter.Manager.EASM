@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Animal;
 use App\Models\LookupList;
-use App\Models\LookupValue;
 use Illuminate\Support\Collection;
 use Illuminate\View\View;
 

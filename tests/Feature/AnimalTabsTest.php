@@ -14,9 +14,9 @@ use App\Models\Enclosure;
 use App\Models\MedicalRecord;
 use App\Models\Movement;
 use App\Models\User;
+use Database\Seeders\LookupSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\DataProvider;
-use Database\Seeders\LookupSeeder;
 use Tests\TestCase;
 
 class AnimalTabsTest extends TestCase

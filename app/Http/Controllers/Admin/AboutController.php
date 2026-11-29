@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Support\AppVersion;
 use App\Support\SchemaVersion;
 use App\Update\UpdateStateStore;
-use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class AboutController extends Controller

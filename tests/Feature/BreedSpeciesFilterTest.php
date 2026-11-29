@@ -3,9 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Animal;
-use App\Models\LookupList;
 use App\Models\LookupValue;
-use App\Models\SpeciesAttribute;
 use App\Models\User;
 use App\Support\BreedGuidance;
 use Database\Seeders\LookupCsvSeeder;

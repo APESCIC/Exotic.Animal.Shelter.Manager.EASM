@@ -41,7 +41,7 @@ return new class extends Migration
             ->whereNotNull($column)
             ->where($column, '!=', '')
             ->orderBy('id')
-            ->each(function (Animal $animal) use ($column, $list, $values): void {
+            ->each(function (Animal $animal) use ($column, $values): void {
                 $raw = trim((string) $animal->getRawOriginal($column));
                 if ($raw === '') {
                     return;

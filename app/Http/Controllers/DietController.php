@@ -8,8 +8,8 @@ use App\Http\Requests\UpdateDietRequest;
 use App\Models\Animal;
 use App\Models\Diet;
 use App\Support\LookupField;
-use Illuminate\Support\Carbon;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Carbon;
 use Illuminate\View\View;
 
 class DietController extends Controller

@@ -2,17 +2,17 @@
 
 use App\Enums\AnimalTab;
 use App\Http\Controllers\ActivityController;
+use App\Http\Controllers\Admin\AboutController;
 use App\Http\Controllers\Admin\BackupController;
 use App\Http\Controllers\Admin\CustomFieldDefinitionController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\DocumentTemplateController;
-use App\Http\Controllers\Admin\AboutController;
 use App\Http\Controllers\Admin\LookupController;
-use App\Http\Controllers\Admin\UnmatchedLookupController;
 use App\Http\Controllers\Admin\ObservationTypeController;
 use App\Http\Controllers\Admin\PublishingController;
 use App\Http\Controllers\Admin\ReleaseUploadController;
 use App\Http\Controllers\Admin\SettingsController;
+use App\Http\Controllers\Admin\UnmatchedLookupController;
 use App\Http\Controllers\Admin\UpdaterController;
 use App\Http\Controllers\AnimalControlCaseController;
 use App\Http\Controllers\AnimalController;

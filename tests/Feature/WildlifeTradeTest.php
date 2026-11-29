@@ -6,8 +6,8 @@ use App\Enums\AnimalTab;
 use App\Enums\Article10Scope;
 use App\Enums\CitesAnnex;
 use App\Enums\CitesCertificateType;
+use App\Models\Animal;
 use App\Models\LookupList;
-use App\Models\LookupValue;
 use App\Models\SpeciesAttribute;
 use App\Models\User;
 use App\Services\CitesRegister;
@@ -77,7 +77,7 @@ class WildlifeTradeTest extends TestCase
             ])
             ->assertRedirect();
 
-        $wolf = \App\Models\Animal::query()->where('name', 'Luna')->first();
+        $wolf = Animal::query()->where('name', 'Luna')->first();
         $this->assertNotNull($wolf);
         $this->assertSame(CitesAnnex::A, $wolf->cites_annex);
 
@@ -89,7 +89,7 @@ class WildlifeTradeTest extends TestCase
             ])
             ->assertRedirect();
 
-        $royal = \App\Models\Animal::query()->where('name', 'Monty')->first();
+        $royal = Animal::query()->where('name', 'Monty')->first();
         $this->assertNotNull($royal);
         $this->assertSame(CitesAnnex::B, $royal->cites_annex);
     }
@@ -108,7 +108,7 @@ class WildlifeTradeTest extends TestCase
             ])
             ->assertRedirect();
 
-        $animal = \App\Models\Animal::query()->where('name', 'Bertie')->firstOrFail();
+        $animal = Animal::query()->where('name', 'Bertie')->firstOrFail();
         $this->assertTrue($animal->isPresumedAnnexA());
         $this->assertTrue($animal->isMissingArticleTen());
 
@@ -123,7 +123,7 @@ class WildlifeTradeTest extends TestCase
     {
         $this->seed(LookupSeeder::class);
         $staff = User::factory()->staff()->create();
-        $animal = \App\Models\Animal::factory()->create([
+        $animal = Animal::factory()->create([
             'species' => 'Savannah cat (F1 serval hybrid)',
             'hybrid_generation' => 'F1',
         ]);
@@ -143,7 +143,7 @@ class WildlifeTradeTest extends TestCase
     public function test_article10_certificate_scope_on_register_and_csv(): void
     {
         $staff = User::factory()->staff()->create();
-        $animal = \App\Models\Animal::factory()->create(['cites_annex' => CitesAnnex::A]);
+        $animal = Animal::factory()->create(['cites_annex' => CitesAnnex::A]);
 
         $this->actingAs($staff)
             ->post(route('animals.cites-certificates.store', $animal), [
