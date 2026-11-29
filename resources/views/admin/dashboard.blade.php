@@ -11,6 +11,7 @@
             <h2>Organisation</h2>
             <p class="hint">Shelter name, UK locale, and timezone.</p>
             <a class="button" href="{{ route('admin.settings.edit') }}">Organisation settings</a>
+            <a class="button" href="{{ route('admin.about') }}">About</a>
         </section>
         <section class="card">
             <h2>Lookups and fields</h2>
