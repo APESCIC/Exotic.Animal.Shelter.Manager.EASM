@@ -52,4 +52,16 @@ class LookupList extends Model
     {
         return static::query()->where('key', $key)->first();
     }
+
+    /**
+     * The list key column shares its name with the static finder; read it from attributes.
+     */
+    public function getAttribute($key)
+    {
+        if ($key === 'key') {
+            return $this->attributes['key'] ?? null;
+        }
+
+        return parent::getAttribute($key);
+    }
 }

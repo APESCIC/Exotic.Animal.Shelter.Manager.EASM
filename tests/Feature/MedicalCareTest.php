@@ -9,6 +9,7 @@ use App\Models\Animal;
 use App\Models\Diet;
 use App\Models\MedicalRecord;
 use App\Models\User;
+use Database\Seeders\LookupSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -60,6 +61,7 @@ class MedicalCareTest extends TestCase
 
     public function test_staff_can_record_vaccination_test_diet_and_observation(): void
     {
+        $this->seed(LookupSeeder::class);
         $staff = User::factory()->staff()->create(['name' => 'Alex Staff']);
         $animal = Animal::factory()->create(['name' => 'Polly', 'species' => 'African grey parrot']);
 
@@ -83,7 +85,7 @@ class MedicalCareTest extends TestCase
 
         $this->actingAs($staff)
             ->post(route('animals.diets.store', $animal), [
-                'name' => 'Pellet + fresh veg',
+                'name' => 'Fresh produce',
                 'details' => 'Morning pellets, afternoon greens',
                 'started_on' => '2026-09-01',
             ])
@@ -108,7 +110,7 @@ class MedicalCareTest extends TestCase
         $this->actingAs($staff)
             ->get(AnimalTab::Husbandry->url($animal))
             ->assertOk()
-            ->assertSee('Pellet + fresh veg', false);
+            ->assertSee('Fresh produce', false);
 
         $this->actingAs($staff)
             ->get(AnimalTab::Log->url($animal))
@@ -119,22 +121,23 @@ class MedicalCareTest extends TestCase
 
     public function test_staff_can_end_a_diet(): void
     {
+        $this->seed(LookupSeeder::class);
         $staff = User::factory()->staff()->create();
         $animal = Animal::factory()->create();
         $diet = Diet::factory()->create([
             'animal_id' => $animal->id,
-            'name' => 'Nectar feed',
+            'name' => 'Insects',
             'started_on' => '2026-08-01',
             'ended_on' => null,
         ]);
 
         $this->actingAs($staff)
             ->put(route('diets.update', $diet), [
-                'name' => 'Nectar feed',
+                'name' => 'Insects',
                 'details' => '',
                 'started_on' => '2026-08-01',
                 'ended_on' => '2026-09-01',
-                'notes' => 'Switched to pellets',
+                'notes' => 'Switched to prepared mix',
             ])
             ->assertRedirect(AnimalTab::Husbandry->url($animal));
 
