@@ -2,6 +2,7 @@
 
 namespace Tests\Unit\Recovery;
 
+use Easm\Recovery\AdminRecoveryToken;
 use Easm\Recovery\RecoveryActions;
 use Easm\Recovery\RecoveryToken;
 use PHPUnit\Framework\TestCase;
@@ -35,6 +36,7 @@ class RecoveryPageTest extends TestCase
         foreach ([
             $root.'/install/recovery/EnvFile.php',
             $root.'/install/recovery/RecoveryToken.php',
+            $root.'/install/recovery/AdminRecoveryToken.php',
             $root.'/install/recovery/RecoveryActions.php',
             $root.'/public/recover.php',
         ] as $path) {
@@ -127,10 +129,63 @@ class RecoveryPageTest extends TestCase
         $this->assertSame('0.6.3', trim((string) file_get_contents($this->sandbox.'/VERSION')));
     }
 
+    public function test_admin_recovery_without_token_is_forbidden(): void
+    {
+        $this->seedRecoverScript();
+        $admin = new AdminRecoveryToken($this->sandbox.'/storage/app');
+        $admin->issue();
+
+        $result = $this->runRecover(['token' => 'wrong']);
+        $this->assertSame(403, $result['code']);
+        $this->assertStringContainsString('Forbidden', $result['body']);
+    }
+
+    public function test_admin_recovery_restores_local_password(): void
+    {
+        $this->seedRecoverScript();
+        if (! is_dir($this->sandbox.'/storage/app')) {
+            mkdir($this->sandbox.'/storage/app', 0777, true);
+        }
+        $dbPath = $this->sandbox.'/storage/app/recovery.sqlite';
+        $pdo = new \PDO('sqlite:'.$dbPath);
+        $pdo->exec('CREATE TABLE users (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name TEXT NOT NULL,
+            email TEXT NOT NULL UNIQUE,
+            password TEXT,
+            role TEXT,
+            disabled INTEGER DEFAULT 0,
+            created_at TEXT,
+            updated_at TEXT
+        )');
+        $pdo->exec("INSERT INTO users (name, email, password, role, disabled) VALUES ('Admin', 'admin@easm.test', NULL, 'admin', 1)");
+        file_put_contents($this->sandbox.'/.env', "DB_CONNECTION=sqlite\nDB_DATABASE={$dbPath}\n");
+
+        $admin = new AdminRecoveryToken($this->sandbox.'/storage/app');
+        $value = $admin->issue();
+
+        $result = $this->runRecover([
+            'token' => $value,
+            'action' => 'restore_admin',
+            'admin_email' => 'admin@easm.test',
+            'admin_password' => 'new-secure-password',
+        ], 'POST');
+
+        $this->assertSame(200, $result['code']);
+        $this->assertStringContainsString('Local admin password restored', $result['body']);
+        $this->assertFileDoesNotExist($admin->path());
+
+        $row = $pdo->query("SELECT password, disabled, role FROM users WHERE email = 'admin@easm.test'")->fetch(\PDO::FETCH_ASSOC);
+        $this->assertNotFalse($row);
+        $this->assertTrue(password_verify('new-secure-password', (string) $row['password']));
+        $this->assertSame(0, (int) $row['disabled']);
+        $this->assertSame('admin', $row['role']);
+    }
+
     private function seedRecoverScript(): void
     {
         $root = dirname(__DIR__, 3);
-        foreach (['EnvFile.php', 'RecoveryToken.php', 'RecoveryActions.php'] as $file) {
+        foreach (['EnvFile.php', 'RecoveryToken.php', 'AdminRecoveryToken.php', 'RecoveryActions.php'] as $file) {
             copy($root.'/install/recovery/'.$file, $this->sandbox.'/install/recovery/'.$file);
         }
         copy($root.'/public/recover.php', $this->sandbox.'/public/recover.php');
