@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\CustomFieldDefinitionController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\DocumentTemplateController;
 use App\Http\Controllers\Admin\LookupController;
+use App\Http\Controllers\Admin\UnmatchedLookupController;
 use App\Http\Controllers\Admin\ObservationTypeController;
 use App\Http\Controllers\Admin\PublishingController;
 use App\Http\Controllers\Admin\ReleaseUploadController;
@@ -277,6 +278,7 @@ Route::middleware(['auth', DeduplicateClientRequests::class])->group(function ()
         Route::get('/custom-fields/{customField}/edit', [CustomFieldDefinitionController::class, 'edit'])->name('custom-fields.edit');
         Route::put('/custom-fields/{customField}', [CustomFieldDefinitionController::class, 'update'])->name('custom-fields.update');
         Route::get('/lookups', [LookupController::class, 'index'])->name('lookups.index');
+        Route::get('/lookups/unmatched', UnmatchedLookupController::class)->name('lookups.unmatched');
         Route::get('/lookups/{lookupList}', [LookupController::class, 'show'])->name('lookups.show');
         Route::get('/lookups/{lookupList}/values/create', [LookupController::class, 'create'])->name('lookups.values.create');
         Route::post('/lookups/{lookupList}/values', [LookupController::class, 'store'])->name('lookups.values.store');

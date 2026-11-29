@@ -3,8 +3,15 @@
 @section('title', 'Lookups · '.config('app.name'))
 
 @section('content')
-    <h1>Lookups</h1>
-    <p class="hint">Reusable lists for animal forms and custom fields. Values are retired, not deleted, so existing records keep their text.</p>
+    <div class="page-header">
+        <div>
+            <h1>Lookups</h1>
+            <p class="hint">Reusable lists for animal forms and custom fields. Values are retired, not deleted, so existing records keep their text.</p>
+        </div>
+        <div class="page-actions">
+            <a class="button" href="{{ route('admin.lookups.unmatched') }}">Unmatched values</a>
+        </div>
+    </div>
 
     @if ($lists->isEmpty())
         <p class="hint">No lookup lists yet. Run the lookup seeder to add the UK starter lists.</p>
