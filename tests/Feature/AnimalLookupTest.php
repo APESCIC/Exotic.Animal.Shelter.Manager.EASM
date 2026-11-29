@@ -111,7 +111,7 @@ class AnimalLookupTest extends TestCase
         $this->assertSame([], $animal->fresh()->flags);
     }
 
-    public function test_species_and_location_remain_free_text(): void
+    public function test_other_species_and_location_remain_free_text(): void
     {
         $this->seed(LookupSeeder::class);
         $staff = User::factory()->staff()->create();

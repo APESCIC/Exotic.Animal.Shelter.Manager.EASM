@@ -32,6 +32,8 @@ class StoreAnimalRequest extends FormRequest
 
         return [
             'name' => ['required', 'string', 'max:255'],
+            'species_pick' => ['nullable', 'string', 'max:255'],
+            'species_other' => ['nullable', 'string', 'max:255'],
             'species' => ['required', 'string', 'max:255'],
             'breed_type' => ['nullable', 'string', 'max:255', Rule::in(LookupField::allowedNames('breed_type', $animal?->breed_type))],
             'sex' => ['required', Rule::enum(AnimalSex::class)],
@@ -61,6 +63,20 @@ class StoreAnimalRequest extends FormRequest
     public function withValidator(Validator $validator): void
     {
         $validator->after(function (Validator $validator): void {
+            $pick = (string) $this->input('species_pick', '');
+            if ($pick === '__other__') {
+                if (trim((string) $this->input('species_other', '')) === '') {
+                    $validator->errors()->add('species_other', 'Type the species name when choosing Other.');
+                }
+            } elseif ($pick !== '') {
+                $animal = $this->route('animal');
+                $animal = $animal instanceof Animal ? $animal : null;
+                $allowed = LookupField::allowedNames('species', $animal?->species);
+                if (! in_array($pick, $allowed, true)) {
+                    $validator->errors()->add('species_pick', 'Choose a species from the list, or Other (type in).');
+                }
+            }
+
             $species = (string) $this->input('species', '');
             $isCreate = ! $this->route('animal') instanceof Animal;
 
@@ -108,11 +124,33 @@ class StoreAnimalRequest extends FormRequest
             $flags = $flags === null || $flags === '' ? [] : [$flags];
         }
 
+        $animal = $this->route('animal');
+        $animal = $animal instanceof Animal ? $animal : null;
+
+        if (! $this->filled('species_pick') && $this->filled('species')) {
+            $incoming = trim((string) $this->input('species'));
+            $allowed = LookupField::allowedNames('species', $animal?->species);
+            if (in_array($incoming, $allowed, true)) {
+                $this->merge(['species_pick' => $incoming]);
+            } else {
+                $this->merge([
+                    'species_pick' => '__other__',
+                    'species_other' => $incoming,
+                ]);
+            }
+        }
+
+        $pick = (string) $this->input('species_pick', '');
+        $species = $pick === '__other__'
+            ? trim((string) $this->input('species_other', ''))
+            : ($pick !== '' ? trim($pick) : trim((string) $this->input('species', '')));
+
         $this->merge([
             'non_shelter' => $this->boolean('non_shelter'),
             'is_adoptable' => $this->boolean('is_adoptable'),
             'cites_exempt_annex_x' => $this->boolean('cites_exempt_annex_x'),
             'flags' => array_values(array_filter($flags, static fn ($v): bool => $v !== null && $v !== '')),
+            'species' => $species,
             'breed_type' => $this->blankToNull('breed_type'),
             'colour' => $this->blankToNull('colour'),
             'entry_reason' => $this->blankToNull('entry_reason'),

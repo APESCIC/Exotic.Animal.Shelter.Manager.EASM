@@ -18,6 +18,7 @@ use App\Models\ObservationType;
 use App\Services\CustomFieldSync;
 use App\Services\ShelterView;
 use App\Support\LookupField;
+use App\Support\SpeciesGuidance;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -85,6 +86,7 @@ class AnimalController extends Controller
             'animal' => $animal,
             'enclosures' => $this->enclosureOptions(),
             'lookupOptions' => $this->lookupOptionsFor($animal),
+            'speciesOptions' => SpeciesGuidance::optionsForForm($animal->species),
             'customFieldDefinitions' => $this->customFields->formDefinitions(CustomFieldEntity::Animal, newRecord: true),
         ]);
     }
@@ -158,6 +160,7 @@ class AnimalController extends Controller
             'animal' => $animal,
             'enclosures' => $this->enclosureOptions($animal->enclosure_id),
             'lookupOptions' => $this->lookupOptionsFor($animal),
+            'speciesOptions' => SpeciesGuidance::optionsForForm($animal->species),
             'customFieldDefinitions' => $this->customFields->formDefinitions(CustomFieldEntity::Animal, newRecord: false)
                 ->filter(fn (CustomFieldDefinition $definition): bool => $definition->appliesToSpecies($animal->species))
                 ->values(),
@@ -218,7 +221,7 @@ class AnimalController extends Controller
      */
     private function validatedAnimalData(StoreAnimalRequest $request): array
     {
-        $data = $request->safe()->except(['primary_photo', 'custom_fields']);
+        $data = $request->safe()->except(['primary_photo', 'custom_fields', 'species_pick', 'species_other']);
         $data['non_shelter'] = $request->boolean('non_shelter');
         $data['is_adoptable'] = $request->boolean('is_adoptable');
         $data['cites_exempt_annex_x'] = $request->boolean('cites_exempt_annex_x');

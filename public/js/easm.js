@@ -501,6 +501,80 @@
         });
     }
 
+    function initSpeciesPicker() {
+        var select = document.querySelector('[data-species-picker]');
+        if (!select) {
+            return;
+        }
+        var filter = document.getElementById('species_filter');
+        var otherWrap = document.getElementById('species_other_wrap');
+        var otherInput = document.getElementById('species_other');
+        var guidance = document.getElementById('species_guidance');
+        var allOptions = Array.prototype.slice.call(select.options);
+
+        function setBadge(key, value) {
+            if (!guidance) {
+                return;
+            }
+            var el = guidance.querySelector('[data-badge="' + key + '"] strong');
+            if (el) {
+                el.textContent = value || 'not checked';
+            }
+        }
+
+        function refreshGuidance() {
+            var option = select.options[select.selectedIndex];
+            if (!option || option.value === '' || option.value === '__other__') {
+                setBadge('cites', 'not checked');
+                setBadge('annex', 'not checked');
+                setBadge('dwa', 'not checked');
+                return;
+            }
+            setBadge('cites', option.getAttribute('data-cites'));
+            setBadge('annex', option.getAttribute('data-annex'));
+            setBadge('dwa', option.getAttribute('data-dwa'));
+        }
+
+        function refreshOther() {
+            var isOther = select.value === '__other__';
+            if (otherWrap) {
+                otherWrap.hidden = !isOther;
+            }
+            if (otherInput) {
+                otherInput.required = isOther;
+            }
+            refreshGuidance();
+        }
+
+        select.addEventListener('change', refreshOther);
+
+        if (filter) {
+            filter.addEventListener('input', function () {
+                var q = filter.value.trim().toLowerCase();
+                var selected = select.value;
+                select.innerHTML = '';
+                allOptions.forEach(function (opt) {
+                    var keep = opt.value === '' ||
+                        opt.value === '__other__' ||
+                        q === '' ||
+                        opt.text.toLowerCase().indexOf(q) !== -1;
+                    if (keep) {
+                        select.appendChild(opt);
+                    }
+                });
+                if (selected) {
+                    select.value = selected;
+                    if (select.value !== selected) {
+                        select.value = '';
+                    }
+                }
+                refreshOther();
+            });
+        }
+
+        refreshOther();
+    }
+
     document.addEventListener('DOMContentLoaded', function () {
         initTheme();
         initNavDrawer();
@@ -511,5 +585,6 @@
         initPrintButtons();
         initEnclosureJump();
         initDwaExpiryDefault();
+        initSpeciesPicker();
     });
 })();

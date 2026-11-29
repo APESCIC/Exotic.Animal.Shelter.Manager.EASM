@@ -6,7 +6,7 @@
     <div class="page-header">
         <div>
             <h1>Animals</h1>
-            <p class="hint">Exotic species stay free-text. Search by name, species, code, location, enclosure, CITES, or DWA.</p>
+            <p class="hint">Search by name, species, code, location, enclosure, CITES, or DWA.</p>
         </div>
         @if (auth()->user()?->role?->canManageAnimals())
             <div class="page-actions">

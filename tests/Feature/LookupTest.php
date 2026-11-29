@@ -117,7 +117,7 @@ class LookupTest extends TestCase
 
         $keys = LookupList::query()->orderBy('key')->pluck('key')->all();
         $this->assertSame(
-            ['breed_type', 'colour', 'death_reason', 'entry_reason', 'flags'],
+            ['body_covering', 'breed', 'breed_type', 'colour', 'death_reason', 'diet', 'entry_reason', 'flags', 'person_flags', 'species'],
             $keys,
         );
 
