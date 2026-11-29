@@ -20,6 +20,7 @@ use App\Http\Controllers\AnimalController;
 use App\Http\Controllers\AnimalMediaController;
 use App\Http\Controllers\AnimalObservationController;
 use App\Http\Controllers\ApplicationController;
+use App\Http\Controllers\Auth\CloudronOidcController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\ResetPasswordController;
@@ -76,7 +77,10 @@ Route::middleware(RedirectIfAuthenticated::class)->group(function (): void {
     Route::post('/forgot-password', [ForgotPasswordController::class, 'store'])->name('password.email');
     Route::get('/reset-password/{token}', [ResetPasswordController::class, 'create'])->name('password.reset');
     Route::post('/reset-password', [ResetPasswordController::class, 'store'])->name('password.update');
+    Route::get('/auth/cloudron', [CloudronOidcController::class, 'redirect'])->name('auth.cloudron.redirect');
 });
+
+Route::get('/auth/cloudron/callback', [CloudronOidcController::class, 'callback'])->name('auth.cloudron.callback');
 
 Route::post('/logout', [LoginController::class, 'destroy'])
     ->middleware('auth')

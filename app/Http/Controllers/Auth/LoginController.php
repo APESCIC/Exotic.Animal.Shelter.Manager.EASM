@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Auth;
 
+use App\Auth\Oidc\OidcDiscovery;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\LoginRequest;
 use App\Models\LoginEvent;
@@ -12,9 +13,11 @@ use Illuminate\View\View;
 
 class LoginController extends Controller
 {
-    public function create(): View
+    public function create(OidcDiscovery $oidc): View
     {
-        return view('auth.login');
+        return view('auth.login', [
+            'oidcEnabled' => $oidc->enabled(),
+        ]);
     }
 
     public function store(LoginRequest $request): RedirectResponse
