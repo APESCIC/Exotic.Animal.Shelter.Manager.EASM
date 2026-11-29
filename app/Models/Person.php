@@ -46,7 +46,19 @@ class Person extends Model
             'category' => PersonCategory::class,
             'banned' => 'boolean',
             'homechecked' => 'boolean',
+            'flags' => 'array',
         ];
+    }
+
+    public function flagsLabel(): string
+    {
+        $flags = $this->flags;
+
+        if (! is_array($flags) || $flags === []) {
+            return '';
+        }
+
+        return implode(', ', $flags);
     }
 
     /**
@@ -161,5 +173,19 @@ class Person extends Model
         }
 
         return $query->where('banned', true);
+    }
+
+    /**
+     * @param  Builder<Person>  $query
+     * @return Builder<Person>
+     */
+    public function scopeWithPersonFlag(Builder $query, ?string $flag): Builder
+    {
+        $flag = trim((string) $flag);
+        if ($flag === '') {
+            return $query;
+        }
+
+        return $query->whereJsonContains('flags', $flag);
     }
 }

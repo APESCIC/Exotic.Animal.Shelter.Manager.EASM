@@ -7,6 +7,7 @@ use App\Enums\PersonCategory;
 use App\Enums\UserRole;
 use App\Models\CustomFieldDefinition;
 use App\Models\Person;
+use App\Support\LookupField;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
@@ -38,7 +39,8 @@ class StorePersonRequest extends FormRequest
             'postcode' => ['nullable', 'string', 'max:255'],
             'banned' => ['sometimes', 'boolean'],
             'homechecked' => ['sometimes', 'boolean'],
-            'flags' => ['nullable', 'string', 'max:255'],
+            'flags' => ['nullable', 'array'],
+            'flags.*' => ['string', 'max:255', Rule::in(LookupField::allowedNames('person_flags', $this->route('person') instanceof Person ? $this->route('person')->flags : null))],
             'notes' => ['nullable', 'string', 'max:5000'],
         ];
     }
@@ -80,9 +82,15 @@ class StorePersonRequest extends FormRequest
 
     protected function prepareForValidation(): void
     {
+        $flags = $this->input('flags', []);
+        if (! is_array($flags)) {
+            $flags = $flags === null || $flags === '' ? [] : [$flags];
+        }
+
         $this->merge([
             'banned' => $this->boolean('banned'),
             'homechecked' => $this->boolean('homechecked'),
+            'flags' => array_values(array_filter($flags, static fn ($v): bool => $v !== null && $v !== '')),
         ]);
     }
 }

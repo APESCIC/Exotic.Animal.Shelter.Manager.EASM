@@ -21,6 +21,15 @@
             <input id="q" name="q" type="text" value="{{ $q }}">
         </div>
         <div>
+            <label for="person_flag">Person flag</label>
+            <select id="person_flag" name="person_flag">
+                <option value="">All flags</option>
+                @foreach ($personFlagOptions ?? [] as $option)
+                    <option value="{{ $option->name }}" @selected(($personFlag ?? '') === $option->name)>{{ $option->name }}</option>
+                @endforeach
+            </select>
+        </div>
+        <div>
             <label for="category">Category</label>
             <select id="category" name="category">
                 <option value="">All categories</option>
