@@ -120,4 +120,29 @@ return [
         'role' => env('DEV_AUTO_LOGIN_ROLE', 'admin'),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Cloudron OIDC sign-in (optional)
+    |--------------------------------------------------------------------------
+    |
+    | Stock Cloudron LAMP does not inject CLOUDRON_OIDC_*. The installer or an
+    | admin pastes the client ID and secret from Cloudron Users → OpenID into
+    | these EASM_OIDC_* keys. Leave enabled false on local Herd.
+    |
+    */
+
+    'oidc' => [
+        'enabled' => filter_var(env('EASM_OIDC_ENABLED', false), FILTER_VALIDATE_BOOLEAN),
+        'discovery_url' => env('EASM_OIDC_DISCOVERY_URL'),
+        'client_id' => env('EASM_OIDC_CLIENT_ID'),
+        'client_secret' => env('EASM_OIDC_CLIENT_SECRET'),
+        'admin_email' => env('EASM_OIDC_ADMIN_EMAIL'),
+        'admin_sub' => env('EASM_OIDC_ADMIN_SUB'),
+        'admin_group' => env('EASM_OIDC_ADMIN_GROUP'),
+        // JSON object mapping Cloudron group name → EASM role value, e.g. {"staff":"staff"}
+        'group_role_map' => env('EASM_OIDC_GROUP_ROLE_MAP'),
+        'scopes' => ['openid', 'profile', 'email', 'groups'],
+        'redirect_path' => '/auth/cloudron/callback',
+    ],
+
 ];

@@ -171,7 +171,40 @@
                     @endforeach
                 </select>
             </fieldset>
-            <fieldset>
+            @if ($cloudronDatabase)
+            <fieldset id="oidc-fieldset">
+                <legend>Cloudron sign-in (optional)</legend>
+                <p class="hint">Stock Cloudron LAMP does not create the OpenID client for you. Create it in Cloudron Users → OpenID with callback <code>{{ $oidcCallbackUrl }}</code>, then paste the client ID and secret here. Off by default.</p>
+                <label class="choice"><input type="checkbox" id="oidc_enabled" name="oidc_enabled" value="1"> Enable Cloudron OIDC sign-in</label>
+                <div id="oidc-fields" hidden>
+                    <label for="oidc_discovery_url">OpenID discovery URL</label>
+                    <input id="oidc_discovery_url" name="oidc_discovery_url" value="{{ $oidcSuggestedDiscovery }}" maxlength="500" autocomplete="off">
+                    <button type="button" id="btn-oidc-check" class="secondary">Check discovery</button>
+                    <p class="hint" id="oidc-discovery-status"></p>
+
+                    <label for="oidc_client_id">Client ID</label>
+                    <input id="oidc_client_id" name="oidc_client_id" maxlength="255" autocomplete="off">
+
+                    <label for="oidc_client_secret">Client secret</label>
+                    <input id="oidc_client_secret" name="oidc_client_secret" type="password" maxlength="255" autocomplete="new-password">
+
+                    <label for="oidc_callback">Callback URL (copy into Cloudron)</label>
+                    <div class="copy-row">
+                        <input id="oidc_callback" value="{{ $oidcCallbackUrl }}" readonly>
+                        <button type="button" id="btn-oidc-copy">Copy</button>
+                    </div>
+
+                    <p class="hint">First admin: enter email and/or Cloudron subject, or a group name when the provider returns groups.</p>
+                    <label for="oidc_admin_email">First admin email</label>
+                    <input id="oidc_admin_email" name="oidc_admin_email" type="email" maxlength="255" autocomplete="off">
+                    <label for="oidc_admin_sub">First admin Cloudron subject (sub)</label>
+                    <input id="oidc_admin_sub" name="oidc_admin_sub" maxlength="255" autocomplete="off">
+                    <label for="oidc_admin_group">First admin group</label>
+                    <input id="oidc_admin_group" name="oidc_admin_group" maxlength="255" autocomplete="off">
+                </div>
+            </fieldset>
+            @endif
+            <fieldset id="local-admin-fieldset">
                 <legend>First admin</legend>
                 <label for="admin_name">Name</label>
                 <input id="admin_name" name="admin_name" required maxlength="255" autocomplete="name">
@@ -262,7 +295,52 @@
                 const flash = document.getElementById('flash');
                 const panels = [...document.querySelectorAll('[data-panel]')];
                 const stepItems = [...document.querySelectorAll('#step-list [data-step]')];
+                const oidcEnabled = document.getElementById('oidc_enabled');
+                const oidcFields = document.getElementById('oidc-fields');
+                const localAdmin = document.getElementById('local-admin-fieldset');
                 let current = 'requirements';
+
+                function syncOidcUi() {
+                    if (!oidcEnabled || !oidcFields || !localAdmin) {
+                        return;
+                    }
+                    const on = oidcEnabled.checked;
+                    oidcFields.hidden = !on;
+                    localAdmin.hidden = on;
+                    ['admin_name', 'admin_email', 'admin_password', 'admin_password_confirmation'].forEach((id) => {
+                        const el = document.getElementById(id);
+                        if (el) {
+                            el.required = !on;
+                        }
+                    });
+                }
+                oidcEnabled?.addEventListener('change', syncOidcUi);
+                syncOidcUi();
+
+                document.getElementById('btn-oidc-copy')?.addEventListener('click', async () => {
+                    const input = document.getElementById('oidc_callback');
+                    try {
+                        await navigator.clipboard.writeText(input.value);
+                        showFlash('Callback URL copied.', true);
+                    } catch (error) {
+                        input.select();
+                        showFlash('Select the callback URL and copy it manually.', false);
+                    }
+                });
+
+                document.getElementById('btn-oidc-check')?.addEventListener('click', async () => {
+                    const status = document.getElementById('oidc-discovery-status');
+                    try {
+                        const result = await postJson(routes.oidcDiscovery, {
+                            discovery_url: document.getElementById('oidc_discovery_url').value,
+                        });
+                        status.textContent = result.message + (result.issuer ? (' Issuer: ' + result.issuer) : '');
+                        showFlash(result.message || 'Discovery OK.', true);
+                    } catch (error) {
+                        status.textContent = error.message;
+                        showFlash(error.message, false);
+                    }
+                });
 
                 function showFlash(message, ok) {
                     flash.hidden = !message;
@@ -336,14 +414,24 @@
                 }
 
                 function detailsPayload() {
-                    return {
+                    const payload = {
                         organisation: document.getElementById('organisation').value,
                         timezone: document.getElementById('timezone').value,
                         admin_name: document.getElementById('admin_name').value,
                         admin_email: document.getElementById('admin_email').value,
                         admin_password: document.getElementById('admin_password').value,
                         admin_password_confirmation: document.getElementById('admin_password_confirmation').value,
+                        oidc_enabled: !!(oidcEnabled && oidcEnabled.checked),
                     };
+                    if (payload.oidc_enabled) {
+                        payload.oidc_discovery_url = document.getElementById('oidc_discovery_url')?.value || '';
+                        payload.oidc_client_id = document.getElementById('oidc_client_id')?.value || '';
+                        payload.oidc_client_secret = document.getElementById('oidc_client_secret')?.value || '';
+                        payload.oidc_admin_email = document.getElementById('oidc_admin_email')?.value || '';
+                        payload.oidc_admin_sub = document.getElementById('oidc_admin_sub')?.value || '';
+                        payload.oidc_admin_group = document.getElementById('oidc_admin_group')?.value || '';
+                    }
+                    return payload;
                 }
 
                 async function loadRequirements() {

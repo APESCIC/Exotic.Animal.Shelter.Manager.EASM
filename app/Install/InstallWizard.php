@@ -73,12 +73,22 @@ class InstallWizard
      */
     public function saveDetails(array $input): array
     {
+        $oidcEnabled = (bool) ($input['oidc_enabled'] ?? false);
+
         Session::put(self::SESSION_DETAILS, [
             'organisation' => (string) $input['organisation'],
             'timezone' => (string) $input['timezone'],
-            'admin_name' => (string) $input['admin_name'],
-            'admin_email' => (string) $input['admin_email'],
-            'admin_password' => (string) $input['admin_password'],
+            'admin_name' => (string) ($input['admin_name'] ?? ''),
+            'admin_email' => (string) ($input['admin_email'] ?? ''),
+            'admin_password' => (string) ($input['admin_password'] ?? ''),
+            'oidc_enabled' => $oidcEnabled,
+            'oidc_discovery_url' => (string) ($input['oidc_discovery_url'] ?? ''),
+            'oidc_client_id' => (string) ($input['oidc_client_id'] ?? ''),
+            'oidc_client_secret' => (string) ($input['oidc_client_secret'] ?? ''),
+            'oidc_admin_email' => (string) ($input['oidc_admin_email'] ?? ''),
+            'oidc_admin_sub' => (string) ($input['oidc_admin_sub'] ?? ''),
+            'oidc_admin_group' => (string) ($input['oidc_admin_group'] ?? ''),
+            'oidc_pending_first_admin' => $oidcEnabled,
         ]);
 
         return [
@@ -113,14 +123,19 @@ class InstallWizard
             throw new \RuntimeException('Migrations are not finished yet.');
         }
 
-        User::query()->updateOrCreate(
-            ['email' => $details['admin_email']],
-            [
-                'name' => $details['admin_name'],
-                'password' => $details['admin_password'],
-                'role' => UserRole::Admin,
-            ],
-        );
+        $oidcEnabled = (bool) ($details['oidc_enabled'] ?? false);
+        $oidcPending = (bool) ($details['oidc_pending_first_admin'] ?? false);
+
+        if (! $oidcPending) {
+            User::query()->updateOrCreate(
+                ['email' => $details['admin_email']],
+                [
+                    'name' => $details['admin_name'],
+                    'password' => $details['admin_password'],
+                    'role' => UserRole::Admin,
+                ],
+            );
+        }
 
         $existingSettings = Setting::current();
         if ($existingSettings === null) {
@@ -162,12 +177,29 @@ class InstallWizard
         ]);
 
         $this->state->markInstalled();
-        Session::forget([self::SESSION_DATABASE, self::SESSION_DETAILS]);
+
+        $redirect = url('/');
+        $message = 'Installation complete.';
+
+        if ($oidcPending) {
+            // Keep install.details so the OIDC callback can create the first admin.
+            Session::forget([self::SESSION_DATABASE]);
+            config([
+                'easm.oidc.enabled' => true,
+                'easm.oidc.discovery_url' => (string) ($details['oidc_discovery_url'] ?? ''),
+                'easm.oidc.client_id' => (string) ($details['oidc_client_id'] ?? ''),
+                'easm.oidc.client_secret' => (string) ($details['oidc_client_secret'] ?? ''),
+            ]);
+            $redirect = url('/auth/cloudron');
+            $message = 'Installation complete. Sign in with Cloudron to create the first admin.';
+        } else {
+            Session::forget([self::SESSION_DATABASE, self::SESSION_DETAILS]);
+        }
 
         return [
             'ok' => true,
-            'message' => 'Installation complete.',
-            'redirect' => url('/'),
+            'message' => $message,
+            'redirect' => $redirect,
         ];
     }
 
@@ -249,6 +281,18 @@ class InstallWizard
                 'DB_PASSWORD' => (string) ($input['db_password'] ?? ''),
             ],
         };
+
+        if (! empty($input['oidc_enabled'])) {
+            $values['EASM_OIDC_ENABLED'] = 'true';
+            $values['EASM_OIDC_DISCOVERY_URL'] = (string) ($input['oidc_discovery_url'] ?? '');
+            $values['EASM_OIDC_CLIENT_ID'] = (string) ($input['oidc_client_id'] ?? '');
+            $values['EASM_OIDC_CLIENT_SECRET'] = (string) ($input['oidc_client_secret'] ?? '');
+            $values['EASM_OIDC_ADMIN_EMAIL'] = (string) ($input['oidc_admin_email'] ?? '');
+            $values['EASM_OIDC_ADMIN_SUB'] = (string) ($input['oidc_admin_sub'] ?? '');
+            $values['EASM_OIDC_ADMIN_GROUP'] = (string) ($input['oidc_admin_group'] ?? '');
+        } else {
+            $values['EASM_OIDC_ENABLED'] = 'false';
+        }
 
         if (blank(config('app.key'))) {
             $key = 'base64:'.base64_encode(random_bytes(32));

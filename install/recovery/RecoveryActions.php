@@ -178,18 +178,123 @@ class RecoveryActions
     }
 
     /**
+     * Set or restore a local admin password and re-enable the account (OIDC down path).
+     *
+     * @return array{ok: bool, message: string}
+     */
+    public function restoreAdmin(string $email, string $plainPassword): array
+    {
+        $email = trim($email);
+        $plainPassword = trim($plainPassword);
+        if ($email === '' || ! filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            return ['ok' => false, 'message' => 'Enter a valid admin email.'];
+        }
+        if (strlen($plainPassword) < 8) {
+            return ['ok' => false, 'message' => 'The new password must be at least 8 characters.'];
+        }
+
+        $env = EnvFile::parse($this->basePath.'/.env');
+        $pdo = $this->pdoFromEnv($env);
+        $hash = password_hash($plainPassword, PASSWORD_BCRYPT);
+        if ($hash === false) {
+            return ['ok' => false, 'message' => 'Could not hash the new password.'];
+        }
+
+        $columns = $this->userColumns($pdo);
+        $hasDisabled = in_array('disabled', $columns, true);
+        $hasRole = in_array('role', $columns, true);
+
+        $stmt = $pdo->prepare('SELECT id FROM users WHERE email = :email LIMIT 1');
+        $stmt->execute(['email' => $email]);
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if (is_array($row) && isset($row['id'])) {
+            $sets = ['password = :password'];
+            $params = ['password' => $hash, 'id' => $row['id']];
+            if ($hasDisabled) {
+                $sets[] = 'disabled = 0';
+            }
+            if ($hasRole) {
+                $sets[] = "role = 'admin'";
+            }
+            $sql = 'UPDATE users SET '.implode(', ', $sets).' WHERE id = :id';
+            $pdo->prepare($sql)->execute($params);
+
+            return ['ok' => true, 'message' => 'Local admin password restored for '.$email.'. Sign in with that email and password.'];
+        }
+
+        $insertCols = ['name', 'email', 'password'];
+        $insertVals = [':name', ':email', ':password'];
+        $params = [
+            'name' => 'Recovered admin',
+            'email' => $email,
+            'password' => $hash,
+        ];
+        if ($hasRole) {
+            $insertCols[] = 'role';
+            $insertVals[] = "'admin'";
+        }
+        if ($hasDisabled) {
+            $insertCols[] = 'disabled';
+            $insertVals[] = '0';
+        }
+        $insertCols[] = 'created_at';
+        $insertCols[] = 'updated_at';
+        $insertVals[] = 'CURRENT_TIMESTAMP';
+        $insertVals[] = 'CURRENT_TIMESTAMP';
+
+        $sql = 'INSERT INTO users ('.implode(', ', $insertCols).') VALUES ('.implode(', ', $insertVals).')';
+        $pdo->prepare($sql)->execute($params);
+
+        return ['ok' => true, 'message' => 'Local admin account created for '.$email.'. Sign in with that email and password.'];
+    }
+
+    /**
+     * @return list<string>
+     */
+    private function userColumns(PDO $pdo): array
+    {
+        $driver = $pdo->getAttribute(PDO::ATTR_DRIVER_NAME);
+        if ($driver === 'sqlite') {
+            $rows = $pdo->query('PRAGMA table_info(users)')->fetchAll(PDO::FETCH_ASSOC);
+
+            return array_values(array_map(static fn ($r) => (string) ($r['name'] ?? ''), $rows));
+        }
+
+        $rows = $pdo->query('SHOW COLUMNS FROM users')->fetchAll(PDO::FETCH_ASSOC);
+
+        return array_values(array_map(static fn ($r) => (string) ($r['Field'] ?? ''), $rows));
+    }
+
+    /**
      * @param  array<string, string>  $env
      */
     private function pdoFromEnv(array $env): PDO
     {
-        $host = $env['DB_HOST'] ?? '127.0.0.1';
-        $port = $env['DB_PORT'] ?? '3306';
-        $database = $env['DB_DATABASE'] ?? '';
-        $username = $env['DB_USERNAME'] ?? 'root';
-        $password = $env['DB_PASSWORD'] ?? '';
+        $host = $env['DB_HOST'] ?? ($env['CLOUDRON_MYSQL_HOST'] ?? '127.0.0.1');
+        $port = $env['DB_PORT'] ?? ($env['CLOUDRON_MYSQL_PORT'] ?? '3306');
+        $database = $env['DB_DATABASE'] ?? ($env['CLOUDRON_MYSQL_DATABASE'] ?? '');
+        $username = $env['DB_USERNAME'] ?? ($env['CLOUDRON_MYSQL_USERNAME'] ?? 'root');
+        $password = $env['DB_PASSWORD'] ?? ($env['CLOUDRON_MYSQL_PASSWORD'] ?? '');
+
+        $connection = strtolower((string) ($env['DB_CONNECTION'] ?? 'mysql'));
+        if ($connection === 'sqlite') {
+            $database = $env['DB_DATABASE'] ?? '';
+            if ($database === '') {
+                throw new RuntimeException('DB_DATABASE is missing from .env; cannot restore admin access.');
+            }
+
+            try {
+                return new PDO('sqlite:'.$database, null, null, [
+                    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+                ]);
+            } catch (PDOException $e) {
+                throw new RuntimeException('Could not open SQLite for restore: '.$e->getMessage(), 0, $e);
+            }
+        }
 
         if ($database === '') {
-            throw new RuntimeException('DB_DATABASE is missing from .env; cannot restore the database.');
+            throw new RuntimeException('Database name is missing from .env; cannot restore admin access.');
         }
 
         $dsn = sprintf('mysql:host=%s;port=%s;dbname=%s;charset=utf8mb4', $host, $port, $database);

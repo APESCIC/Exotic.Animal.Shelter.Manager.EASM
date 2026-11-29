@@ -74,7 +74,13 @@
     <body>
         <img class="logo" src="{{ asset('images/easm-logo.svg') }}" alt="EASM" width="160" height="183">
         <h1>Sign in</h1>
-        <p class="hint">Email and password for this shelter. No external SSO.</p>
+        <p class="hint">
+            @if ($oidcEnabled ?? false)
+                Sign in with Cloudron, or use a local email and password for this shelter.
+            @else
+                Email and password for this shelter.
+            @endif
+        </p>
 
         @if (session('status'))
             <div class="status" role="status">{{ session('status') }}</div>
@@ -88,6 +94,13 @@
                     @endforeach
                 </ul>
             </div>
+        @endif
+
+        @if ($oidcEnabled ?? false)
+            <p>
+                <a class="button" href="{{ route('auth.cloudron.redirect') }}">Sign in with Cloudron</a>
+            </p>
+            <p class="hint">Or use a local account:</p>
         @endif
 
         <form method="post" action="{{ route('login.store') }}">
@@ -106,6 +119,8 @@
 
             <button type="submit">Sign in</button>
         </form>
+
+        <p class="hint"><a href="{{ route('password.request') }}">Forgot password?</a></p>
 
         @if ($devLogin->enabled())
             @include('qa._panel')
