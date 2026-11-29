@@ -110,6 +110,33 @@ class LookupTest extends TestCase
         );
     }
 
+    public function test_admin_can_create_a_lookup_list_and_add_values(): void
+    {
+        $admin = User::factory()->admin()->create();
+
+        $this->actingAs($admin)
+            ->post(route('admin.lookups.lists.store'), [
+                'name' => 'Temperament',
+                'key' => 'temperament',
+                'description' => 'Calm or flighty',
+                'active' => '1',
+            ])
+            ->assertRedirect();
+
+        $list = LookupList::query()->where('key', 'temperament')->first();
+        $this->assertNotNull($list);
+
+        $this->actingAs($admin)
+            ->post(route('admin.lookups.values.store', $list), [
+                'name' => 'Calm',
+                'sort_order' => 10,
+                'active' => '1',
+            ])
+            ->assertRedirect(route('admin.lookups.show', $list));
+
+        $this->assertTrue(LookupValue::query()->where('name', 'Calm')->exists());
+    }
+
     public function test_lookup_seeder_is_idempotent_and_seeds_planned_lists(): void
     {
         $this->seed(LookupSeeder::class);

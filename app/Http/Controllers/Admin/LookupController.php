@@ -4,9 +4,12 @@ namespace App\Http\Controllers\Admin;
 
 use App\Enums\CustomFieldType;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\StoreLookupListRequest;
 use App\Http\Requests\StoreLookupValueRequest;
+use App\Http\Requests\UpdateLookupListRequest;
 use App\Http\Requests\UpdateLookupValueRequest;
 use App\Models\Animal;
+use App\Models\Person;
 use App\Models\CustomFieldDefinition;
 use App\Models\CustomFieldValue;
 use App\Models\LookupList;
@@ -27,6 +30,44 @@ class LookupController extends Controller
         return view('admin.lookups.index', [
             'lists' => $lists,
         ]);
+    }
+
+    public function createList(): View
+    {
+        return view('admin.lookups.lists.create', [
+            'list' => new LookupList(['active' => true]),
+        ]);
+    }
+
+    public function storeList(StoreLookupListRequest $request): RedirectResponse
+    {
+        $data = $request->safe()->only(['key', 'name', 'description']);
+        $data['active'] = $request->boolean('active', true);
+
+        $list = LookupList::query()->create($data);
+
+        return redirect()
+            ->route('admin.lookups.show', $list)
+            ->with('status', 'Lookup list created. You can add values next.');
+    }
+
+    public function editList(LookupList $lookupList): View
+    {
+        return view('admin.lookups.lists.edit', [
+            'list' => $lookupList,
+        ]);
+    }
+
+    public function updateList(UpdateLookupListRequest $request, LookupList $lookupList): RedirectResponse
+    {
+        $data = $request->safe()->only(['key', 'name', 'description']);
+        $data['active'] = $request->boolean('active');
+
+        $lookupList->update($data);
+
+        return redirect()
+            ->route('admin.lookups.index')
+            ->with('status', 'Lookup list updated.');
     }
 
     public function show(LookupList $lookupList): View
@@ -199,6 +240,23 @@ class LookupController extends Controller
                         $flags,
                     ));
                     $animal->save();
+                });
+        }
+
+        if ($list->key === 'person_flags') {
+            Person::query()
+                ->whereNotNull('flags')
+                ->orderBy('id')
+                ->each(function (Person $person) use ($oldName, $newName): void {
+                    $flags = $person->flags;
+                    if (! is_array($flags) || ! in_array($oldName, $flags, true)) {
+                        return;
+                    }
+                    $person->flags = array_values(array_map(
+                        static fn (string $flag): string => $flag === $oldName ? $newName : $flag,
+                        $flags,
+                    ));
+                    $person->save();
                 });
         }
 

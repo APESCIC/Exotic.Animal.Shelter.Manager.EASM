@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\BackupController;
 use App\Http\Controllers\Admin\CustomFieldDefinitionController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\DocumentTemplateController;
+use App\Http\Controllers\Admin\AboutController;
 use App\Http\Controllers\Admin\LookupController;
 use App\Http\Controllers\Admin\UnmatchedLookupController;
 use App\Http\Controllers\Admin\ObservationTypeController;
@@ -264,6 +265,7 @@ Route::middleware(['auth', DeduplicateClientRequests::class])->group(function ()
 
     Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function (): void {
         Route::get('/', DashboardController::class)->name('dashboard');
+        Route::get('/about', AboutController::class)->name('about');
         Route::get('/settings', [SettingsController::class, 'edit'])->name('settings.edit');
         Route::put('/settings', [SettingsController::class, 'update'])->name('settings.update');
         Route::get('/observation-types', [ObservationTypeController::class, 'index'])->name('observation-types.index');
@@ -278,7 +280,11 @@ Route::middleware(['auth', DeduplicateClientRequests::class])->group(function ()
         Route::get('/custom-fields/{customField}/edit', [CustomFieldDefinitionController::class, 'edit'])->name('custom-fields.edit');
         Route::put('/custom-fields/{customField}', [CustomFieldDefinitionController::class, 'update'])->name('custom-fields.update');
         Route::get('/lookups', [LookupController::class, 'index'])->name('lookups.index');
+        Route::get('/lookups/lists/create', [LookupController::class, 'createList'])->name('lookups.lists.create');
+        Route::post('/lookups/lists', [LookupController::class, 'storeList'])->name('lookups.lists.store');
         Route::get('/lookups/unmatched', UnmatchedLookupController::class)->name('lookups.unmatched');
+        Route::get('/lookups/{lookupList}/list/edit', [LookupController::class, 'editList'])->name('lookups.lists.edit');
+        Route::put('/lookups/{lookupList}/list', [LookupController::class, 'updateList'])->name('lookups.lists.update');
         Route::get('/lookups/{lookupList}', [LookupController::class, 'show'])->name('lookups.show');
         Route::get('/lookups/{lookupList}/values/create', [LookupController::class, 'create'])->name('lookups.values.create');
         Route::post('/lookups/{lookupList}/values', [LookupController::class, 'store'])->name('lookups.values.store');

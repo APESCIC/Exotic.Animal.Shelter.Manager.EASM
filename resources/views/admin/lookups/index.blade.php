@@ -9,6 +9,7 @@
             <p class="hint">Reusable lists for animal forms and custom fields. Values are retired, not deleted, so existing records keep their text.</p>
         </div>
         <div class="page-actions">
+            <a class="button button-primary" href="{{ route('admin.lookups.lists.create') }}">Add list</a>
             <a class="button" href="{{ route('admin.lookups.unmatched') }}">Unmatched values</a>
         </div>
     </div>
@@ -22,6 +23,7 @@
                     <th>List</th>
                     <th>Key</th>
                     <th>Values</th>
+                    <th>Status</th>
                     <th></th>
                 </tr>
             </thead>
@@ -31,7 +33,12 @@
                         <td>{{ $list->name }}</td>
                         <td><code>{{ $list->key }}</code></td>
                         <td>{{ $list->values_count }}</td>
-                        <td><a href="{{ route('admin.lookups.show', $list) }}">Manage values</a></td>
+                        <td>{{ ($list->active ?? true) ? 'Active' : 'Retired' }}</td>
+                        <td>
+                            <a href="{{ route('admin.lookups.show', $list) }}">Manage values</a>
+                            ·
+                            <a href="{{ route('admin.lookups.lists.edit', $list) }}">Edit list</a>
+                        </td>
                     </tr>
                 @endforeach
             </tbody>

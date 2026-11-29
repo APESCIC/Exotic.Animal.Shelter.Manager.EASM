@@ -19,7 +19,18 @@ class LookupList extends Model
         'key',
         'name',
         'description',
+        'active',
     ];
+
+    /**
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'active' => 'boolean',
+        ];
+    }
 
     /**
      * @return HasMany<LookupValue, $this>
