@@ -1,0 +1,348 @@
+group,common_name,scientific_name,cites_appendix,dwa_listed,gb_wtr_annex,notes
+Reptile - Snake,Corn snake,Pantherophis guttatus,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Reptile - Snake,Royal python (ball python),Python regius,II,no,B,Most common rescued python in UK; EU Annex B
+Reptile - Snake,Burmese python,Python bivittatus,II,no,B,Very large constrictor; specialist housing; EU Annex B
+Reptile - Snake,Reticulated python,Malayopython reticulatus,II,no,B,Very large constrictor; specialist housing; EU Annex B
+Reptile - Snake,Carpet python,Morelia spilota,II,no,B,EU Annex B
+Reptile - Snake,Green tree python,Morelia viridis,II,no,B,EU Annex B
+Reptile - Snake,Children's python,Antaresia childreni,II,no,B,EU Annex B
+Reptile - Snake,Spotted python,Antaresia maculosa,II,no,B,EU Annex B
+Reptile - Snake,Blood python,Python brongersmai,II,no,B,EU Annex B
+Reptile - Snake,African rock python,Python sebae,II,no,B,Very large constrictor; EU Annex B
+Reptile - Snake,Boa constrictor (common boa),Boa constrictor,II; I for B. c. occidentalis,no,B; A for B. c. occidentalis,Argentine boa (B. c. occidentalis) is App I / Annex A; unknown subspecies is presumed Annex A for Article 8 offences (COTES 2018 reg 5); EU Annex A/B
+Reptile - Snake,Brazilian rainbow boa,Epicrates cenchria,II,no,B,EU Annex B
+Reptile - Snake,Kenyan sand boa,Eryx colubrinus,II,no,B,EU Annex B; Species+ name: Gongylophis colubrinus
+Reptile - Snake,Rosy boa,Lichanura trivirgata,II,no,B,EU Annex B
+Reptile - Snake,Dumeril's boa,Acrantophis dumerili,I,no,A,EU Annex A; Annex A: Article 10 certificate needed for commercial use
+Reptile - Snake,Amazon tree boa,Corallus hortulana,II,no,B,EU Annex B; Species+ name: Corallus hortulanus
+Reptile - Snake,California kingsnake,Lampropeltis californiae,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Reptile - Snake,Mexican black kingsnake,Lampropeltis nigrita,none,no,none,Formerly L. getula nigrita; Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Reptile - Snake,Honduran milk snake,Lampropeltis abnorma,none,no,none,Formerly L. triangulum hondurensis; Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Reptile - Snake,Pueblan milk snake,Lampropeltis campbelli,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Reptile - Snake,Grey-banded kingsnake,Lampropeltis alterna,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Reptile - Snake,Western hognose snake,Heterodon nasicus,none,no,none,Mildly venomous saliva; not DWA; Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Reptile - Snake,Common garter snake,Thamnophis sirtalis,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Reptile - Snake,Eastern ribbon snake,Thamnophis saurita,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Reptile - Snake,Western rat snake (Texas rat snake),Pantherophis obsoletus,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Reptile - Snake,Beauty rat snake,Orthriophis taeniurus,none,no,none,Syn. Elaphe taeniura; Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Reptile - Snake,Gopher snake / bull snake,Pituophis catenifer,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Reptile - Snake,Mangrove snake,Boiga dendrophila,none,no,none,"Rear-fanged, mildly venomous; not in DWA 2007 schedule (only Malpolon, Thelotornis and named colubrids)"
+Reptile - Snake,African house snake,Boaedon fuliginosus,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Reptile - Snake,Common egg-eating snake,Dasypeltis scabra,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Reptile - Snake,Rough green snake,Opheodrys aestivus,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Reptile - Snake,Asian vine snake,Ahaetulla prasina,none,no,none,"Rear-fanged; not in DWA 2007 schedule (only Malpolon, Thelotornis and named colubrids)"
+Reptile - Snake,Boomslang,Dispholidus typus,none,yes,none,Venomous: DWA licence needed; Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Reptile - Snake,Monocled cobra,Naja kaouthia,II,yes,B,Venomous: DWA licence needed; EU Annex B
+Reptile - Snake,Indian cobra,Naja naja,II,yes,B,Venomous: DWA licence needed; EU Annex B
+Reptile - Snake,King cobra,Ophiophagus hannah,II,yes,B,Venomous: DWA licence needed; EU Annex B
+Reptile - Snake,Black mamba,Dendroaspis polylepis,none,yes,none,Venomous: DWA licence needed; Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Reptile - Snake,Eastern green mamba,Dendroaspis angusticeps,none,yes,none,Venomous: DWA licence needed; Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Reptile - Snake,Western diamondback rattlesnake,Crotalus atrox,none,yes,none (GB); EU lists in Annex D,Venomous: DWA licence needed; EU Annex D
+Reptile - Snake,Timber rattlesnake,Crotalus horridus,none,yes,none (GB); EU lists in Annex D,Venomous: DWA licence needed; EU Annex D
+Reptile - Snake,Gaboon viper,Bitis gabonica,none,yes,none,Venomous: DWA licence needed; Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Reptile - Snake,Puff adder,Bitis arietans,none,yes,none,Venomous: DWA licence needed; Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Reptile - Snake,Rhinoceros viper,Bitis nasicornis,none,yes,none,Venomous: DWA licence needed; Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Reptile - Snake,Eyelash viper,Bothriechis schlegelii,none,yes,none,Venomous: DWA licence needed
+Reptile - Snake,Eastern copperhead,Agkistrodon contortrix,none,yes,none,Venomous: DWA licence needed; Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Reptile - Snake,Russell's viper,Daboia russelii,III,yes,C,Venomous: DWA licence needed; EU Annex C
+Reptile - Snake,Common European adder,Vipera berus,none,yes,none,Venomous: DWA licence needed; UK native - wildlife law also applies; Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Reptile - Lizard,Central bearded dragon,Pogona vitticeps,none,no,none,Most common rescued lizard in UK; Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Reptile - Lizard,Rankin's dragon,Pogona henrylawsoni,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Reptile - Lizard,Leopard gecko,Eublepharis macularius,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Reptile - Lizard,African fat-tailed gecko,Hemitheconyx caudicinctus,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Reptile - Lizard,Crested gecko,Correlophus ciliatus,none,no,D,EU Annex D; Species+ name: Rhacodactylus ciliatus
+Reptile - Lizard,Gargoyle gecko,Rhacodactylus auriculatus,none,no,D,EU Annex D
+Reptile - Lizard,New Caledonian giant gecko (leachie),Rhacodactylus leachianus,none,no,D,EU Annex D
+Reptile - Lizard,Tokay gecko,Gekko gecko,II,no,B,EU Annex B
+Reptile - Lizard,Giant day gecko,Phelsuma grandis,II,no,B,EU Annex B
+Reptile - Lizard,Veiled chameleon,Chamaeleo calyptratus,II,no,B,EU Annex B
+Reptile - Lizard,Panther chameleon,Furcifer pardalis,II,no,B,EU Annex B
+Reptile - Lizard,Jackson's chameleon,Trioceros jacksonii,II,no,B,EU Annex B
+Reptile - Lizard,Green iguana,Iguana iguana,II,no,B,EU Annex B
+Reptile - Lizard,Rhinoceros iguana,Cyclura cornuta,I,no,A,EU Annex A; Annex A: Article 10 certificate needed for commercial use
+Reptile - Lizard,Chinese water dragon,Physignathus cocincinus,II,no,B,EU Annex B
+Reptile - Lizard,Australian water dragon,Intellagama lesueurii,III,no,C,EU Annex C
+Reptile - Lizard,Northern blue-tongued skink,Tiliqua scincoides,III (Australia) for T. s. scincoides and T. s. intermedia only; T. s. chimaerea not listed,no,C for T. s. scincoides and T. s. intermedia; T. s. chimaerea none,Northern blue-tongue is T. s. intermedia (III / Annex C); EU Annex C/NC
+Reptile - Lizard,Indonesian blue-tongued skink,Tiliqua gigas,none,no,none,
+Reptile - Lizard,Shingleback skink,Tiliqua rugosa,III,no,C,EU Annex C
+Reptile - Lizard,Fire skink,Lepidothyris fernandi,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Reptile - Lizard,Schneider's skink,Eumeces schneideri,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Reptile - Lizard,Red-eyed crocodile skink,Tribolonotus gracilis,none,no,D,EU Annex D
+Reptile - Lizard,Argentine black and white tegu,Salvator merianae,II,no,B,Large lizard; EU Annex B
+Reptile - Lizard,Savannah monitor,Varanus exanthematicus,II,no,B,EU Annex B
+Reptile - Lizard,Asian water monitor,Varanus salvator,II,no,B,Very large lizard; EU Annex B
+Reptile - Lizard,Nile monitor,Varanus niloticus,II,no,B,"Large, defensive lizard; EU Annex B"
+Reptile - Lizard,Ackie monitor (spiny-tailed monitor),Varanus acanthurus,II,no,B,EU Annex B
+Reptile - Lizard,Bengal monitor,Varanus bengalensis,I,no,A,EU Annex A; Annex A: Article 10 certificate needed for commercial use
+Reptile - Lizard,Mali uromastyx,Uromastyx dispar,II,no,B,EU Annex B
+Reptile - Lizard,Ornate uromastyx,Uromastyx ornata,II,no,B,EU Annex B
+Reptile - Lizard,Frilled lizard,Chlamydosaurus kingii,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Reptile - Lizard,Green anole,Anolis carolinensis,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Reptile - Lizard,Knight anole,Anolis equestris,III,no,C,EU Annex C
+Reptile - Lizard,Common collared lizard,Crotaphytus collaris,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Reptile - Lizard,Plumed basilisk,Basiliscus plumifrons,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Reptile - Lizard,Sudan plated lizard,Broadleysaurus major,none,no,none,Syn. Gerrhosaurus major; Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Reptile - Lizard,Sungazer,Smaug giganteus,II,no,B,EU Annex B
+Reptile - Lizard,Armadillo girdled lizard,Ouroborus cataphractus,II,no,B,EU Annex B
+Reptile - Lizard,Black spiny-tailed iguana,Ctenosaura similis,II,no,B,EU Annex B
+Reptile - Lizard,Common chuckwalla,Sauromalus ater,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Reptile - Lizard,Asian grass lizard,Takydromus sexlineatus,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Reptile - Lizard,Ocellated lizard,Timon lepidus,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Reptile - Lizard,Gila monster,Heloderma suspectum,II,yes,B,Venomous: DWA licence needed; EU Annex B
+Reptile - Lizard,Mexican beaded lizard,Heloderma horridum,II; I for H. h. charlesbogerti,yes,B; A for H. h. charlesbogerti,Venomous: DWA licence needed; unknown subspecies presumed Annex A for Article 8 offences (COTES reg 5); EU Annex A/B
+Reptile - Chelonian,Hermann's tortoise,Testudo hermanni,II,no,A,"Annex A: Article 10 certificate needed for commercial use, except captive-born and bred specimens (Reg 865/2006 Annex X, Art 62); EU Annex A"
+Reptile - Chelonian,Spur-thighed tortoise,Testudo graeca,II,no,A,"Annex A: Article 10 certificate needed for commercial use, except captive-born and bred specimens (Reg 865/2006 Annex X, Art 62); EU Annex A"
+Reptile - Chelonian,Marginated tortoise,Testudo marginata,II,no,A,"Annex A: Article 10 certificate needed for commercial use, except captive-born and bred specimens (Reg 865/2006 Annex X, Art 62); EU Annex A"
+Reptile - Chelonian,Horsfield's tortoise (Russian tortoise),Testudo horsfieldii,II,no,B,EU Annex B
+Reptile - Chelonian,Egyptian tortoise,Testudo kleinmanni,I,no,A,EU Annex A; Annex A: Article 10 certificate needed for commercial use
+Reptile - Chelonian,Sulcata tortoise (African spurred),Centrochelys sulcata,II,no,B,Very large; long-lived; EU Annex B
+Reptile - Chelonian,Leopard tortoise,Stigmochelys pardalis,II,no,B,EU Annex B
+Reptile - Chelonian,Red-footed tortoise,Chelonoidis carbonarius,II,no,B,EU Annex B
+Reptile - Chelonian,Yellow-footed tortoise,Chelonoidis denticulatus,II,no,B,EU Annex B
+Reptile - Chelonian,Indian star tortoise,Geochelone elegans,I,no,A,EU Annex A; Annex A: Article 10 certificate needed for commercial use
+Reptile - Chelonian,Aldabra giant tortoise,Aldabrachelys gigantea,II,no,B,EU Annex B
+Reptile - Chelonian,Bell's hinge-back tortoise,Kinixys belliana,II,no,B,EU Annex B
+Reptile - Chelonian,Pancake tortoise,Malacochersus tornieri,I,no,A,EU Annex A; Annex A: Article 10 certificate needed for commercial use
+Reptile - Chelonian,Red-eared slider,Trachemys scripta elegans,none,no,none,"UK invasive alien species list: keeping, breeding, sale and release restricted (check permit/legacy rules)"
+Reptile - Chelonian,Yellow-bellied slider,Trachemys scripta scripta,none,no,none,"UK invasive alien species list: keeping, breeding, sale and release restricted (check permit/legacy rules); Species+ name: Trachemys scripta"
+Reptile - Chelonian,Cumberland slider,Trachemys scripta troostii,none,no,none,"UK invasive alien species list: keeping, breeding, sale and release restricted (check permit/legacy rules); Species+ name: Trachemys scripta"
+Reptile - Chelonian,Common map turtle,Graptemys geographica,III,no,C,EU Annex C
+Reptile - Chelonian,Mississippi map turtle,Graptemys pseudogeographica,III,no,C,EU Annex C
+Reptile - Chelonian,Common musk turtle (stinkpot),Sternotherus odoratus,II,no,none,EU Annex B
+Reptile - Chelonian,Razorback musk turtle,Sternotherus carinatus,II,no,none,EU Annex B
+Reptile - Chelonian,Common snapping turtle,Chelydra serpentina,II,no,B,"Large, dangerous bite; EU Annex B"
+Reptile - Chelonian,Alligator snapping turtle,Macrochelys temminckii,II,no,B,"Large, dangerous bite; EU Annex B"
+Reptile - Chelonian,Chinese softshell turtle,Pelodiscus sinensis,none,no,none,
+Reptile - Chelonian,Spiny softshell turtle,Apalone spinifera,II; I for A. s. atra,no,B; A for A. s. atra,Listed in App II from 23/02/2023; unknown subspecies presumed Annex A for Article 8 offences (COTES reg 5); EU Annex A/B
+Reptile - Chelonian,Reeves' turtle,Mauremys reevesii,III,no,C,EU Annex C
+Reptile - Chelonian,Common box turtle,Terrapene carolina,II,no,B,EU Annex B
+Reptile - Chelonian,Ornate box turtle,Terrapene ornata,II,no,B,EU Annex B
+Reptile - Chelonian,European pond turtle,Emys orbicularis,III,no,C,EU Annex C
+Reptile - Chelonian,Painted turtle,Chrysemys picta,none,no,B (live specimens only; not CITES),EU Annex B
+Reptile - Chelonian,Pink-bellied side-necked turtle,Emydura subglobosa,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Reptile - Chelonian,Mata mata,Chelus fimbriata,II,no,none,EU Annex B
+Reptile - Chelonian,Diamondback terrapin,Malaclemys terrapin,II,no,B,EU Annex B
+Reptile - Crocodilian,Spectacled caiman,Caiman crocodilus,II; I for C. c. apaporiensis,yes,B; A for C. c. apaporiensis,DWA licence needed; unknown subspecies presumed Annex A for Article 8 offences (COTES reg 5); EU Annex A/B
+Reptile - Crocodilian,Cuvier's dwarf caiman,Paleosuchus palpebrosus,II,yes,B,DWA licence needed; EU Annex B
+Reptile - Crocodilian,Smooth-fronted caiman,Paleosuchus trigonatus,II,yes,B,DWA licence needed; EU Annex B
+Reptile - Crocodilian,American alligator,Alligator mississippiensis,II,yes,B,DWA licence needed; EU Annex B
+Reptile - Crocodilian,Nile crocodile,Crocodylus niloticus,"I; II for populations of BW, EG, ET, KE, MG, MW, MZ, NA, TZ, UG, ZA, ZM, ZW",yes,"A; B for populations of BW, EG, ET, KE, MG, MW, MZ, NA, TZ, UG, ZA, ZM, ZW",DWA licence needed; unknown population presumed Annex A for Article 8 offences (COTES reg 5); EU Annex A/B; Annex A: Article 10 certificate needed for commercial use
+Amphibian - Salamander/Newt,Axolotl,Ambystoma mexicanum,II,no,B,EU Annex B
+Amphibian - Salamander/Newt,Eastern tiger salamander,Ambystoma tigrinum,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Amphibian - Salamander/Newt,Fire salamander,Salamandra salamandra,none,no,none,Bsal disease risk - biosecurity; Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Amphibian - Salamander/Newt,Chinese fire-bellied newt,Cynops orientalis,none,no,none,Bsal disease risk - biosecurity; Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Amphibian - Salamander/Newt,Spanish ribbed newt,Pleurodeles waltl,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Amphibian - Salamander/Newt,Emperor newt,Tylototriton shanjing,II,no,B,EU Annex B
+Amphibian - Salamander/Newt,Marbled newt,Triturus marmoratus,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Amphibian - Salamander/Newt,Great crested newt,Triturus cristatus,none,no,none,UK protected native species; licence needed to take or handle; Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Amphibian - Salamander/Newt,Chinese giant salamander,Andrias davidianus,I,no,A,EU Annex A; Annex A: Article 10 certificate needed for commercial use
+Amphibian - Frog/Toad,White's tree frog,Ranoidea caerulea,none,no,none,Syn. Litoria caerulea; Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Amphibian - Frog/Toad,Red-eyed tree frog,Agalychnis callidryas,II,no,B,EU Annex B
+Amphibian - Frog/Toad,Amazon milk frog,Trachycephalus resinifictrix,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Amphibian - Frog/Toad,Argentine horned frog (pacman frog),Ceratophrys ornata,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Amphibian - Frog/Toad,Cranwell's horned frog,Ceratophrys cranwelli,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Amphibian - Frog/Toad,Budgett's frog,Lepidobatrachus laevis,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Amphibian - Frog/Toad,Oriental fire-bellied toad,Bombina orientalis,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Amphibian - Frog/Toad,African bullfrog,Pyxicephalus adspersus,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Amphibian - Frog/Toad,American bullfrog,Lithobates catesbeianus,none,no,none,"UK invasive alien species list: keeping, breeding, sale and release restricted (check permit/legacy rules)"
+Amphibian - Frog/Toad,African clawed frog,Xenopus laevis,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Amphibian - Frog/Toad,Tomato frog,Dyscophus antongilii,II,no,B,EU Annex B
+Amphibian - Frog/Toad,Green and black poison dart frog,Dendrobates auratus,II,no,B,EU Annex B
+Amphibian - Frog/Toad,Dyeing poison dart frog,Dendrobates tinctorius,II,no,B,EU Annex B
+Amphibian - Frog/Toad,Strawberry poison dart frog,Oophaga pumilio,II,no,B,EU Annex B
+Amphibian - Frog/Toad,Golden poison frog,Phyllobates terribilis,II,no,B,EU Annex B
+Amphibian - Frog/Toad,Cane toad,Rhinella marina,none,no,none,Toxic skin secretions; Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Amphibian - Frog/Toad,Golden mantella,Mantella aurantiaca,II,no,B,EU Annex B
+Bird - Parrot,African grey parrot (Congo),Psittacus erithacus,I,no,A,EU Annex A; Annex A: Article 10 certificate needed for commercial use
+Bird - Parrot,Timneh grey parrot,Psittacus timneh,I,no,A,EU Annex A; Species+ name: Psittacus erithacus; Annex A: Article 10 certificate needed for commercial use
+Bird - Parrot,Budgerigar,Melopsittacus undulatus,none,no,B,Exempt from CITES appendices
+Bird - Parrot,Cockatiel,Nymphicus hollandicus,none,no,B,Exempt from CITES appendices
+Bird - Parrot,Rose-ringed parakeet (Indian ringneck),Psittacula krameri,none,no,B,Exempt from CITES appendices
+Bird - Parrot,Alexandrine parakeet,Psittacula eupatria,II,no,B,EU Annex B
+Bird - Parrot,Rosy-faced lovebird (peach-faced),Agapornis roseicollis,none,no,B,Exempt from CITES appendices
+Bird - Parrot,Fischer's lovebird,Agapornis fischeri,II,no,B,EU Annex B
+Bird - Parrot,Yellow-collared lovebird (masked),Agapornis personatus,II,no,B,EU Annex B
+Bird - Parrot,Blue-and-yellow macaw,Ara ararauna,II,no,B,EU Annex B
+Bird - Parrot,Red-and-green macaw (green-winged),Ara chloropterus,II,no,B,EU Annex B
+Bird - Parrot,Scarlet macaw,Ara macao,I,no,A,EU Annex A; Annex A: Article 10 certificate needed for commercial use
+Bird - Parrot,Military macaw,Ara militaris,I,no,A,EU Annex A; Annex A: Article 10 certificate needed for commercial use
+Bird - Parrot,Hyacinth macaw,Anodorhynchus hyacinthinus,I,no,A,Anodorhynchus spp. all App I; Article 10 certificate needed for commercial use; EU Annex A
+Bird - Parrot,Chestnut-fronted macaw (severe),Ara severus,II,no,B,EU Annex B
+Bird - Parrot,Red-shouldered macaw (Hahn's),Diopsittaca nobilis,II,no,B,EU Annex B
+Bird - Parrot,Blue-fronted amazon,Amazona aestiva,II,no,B,EU Annex B
+Bird - Parrot,Orange-winged amazon,Amazona amazonica,II,no,B,EU Annex B
+Bird - Parrot,Yellow-naped amazon,Amazona auropalliata,I,no,A,EU Annex A; Annex A: Article 10 certificate needed for commercial use
+Bird - Parrot,Yellow-headed amazon (double yellow-headed),Amazona oratrix,I,no,A,EU Annex A; Annex A: Article 10 certificate needed for commercial use
+Bird - Parrot,White (umbrella) cockatoo,Cacatua alba,II,no,B,EU Annex B
+Bird - Parrot,Salmon-crested (Moluccan) cockatoo,Cacatua moluccensis,I,no,A,EU Annex A; Annex A: Article 10 certificate needed for commercial use
+Bird - Parrot,Tanimbar corella (Goffin's cockatoo),Cacatua goffiniana,I,no,A,EU Annex A; Annex A: Article 10 certificate needed for commercial use
+Bird - Parrot,Sulphur-crested cockatoo,Cacatua galerita,II,no,B,EU Annex B
+Bird - Parrot,Galah,Eolophus roseicapilla,II,no,B,EU Annex B
+Bird - Parrot,Eclectus parrot,Eclectus roratus,II,no,B,EU Annex B
+Bird - Parrot,Senegal parrot,Poicephalus senegalus,II,no,B,EU Annex B
+Bird - Parrot,Meyer's parrot,Poicephalus meyeri,II,no,B,EU Annex B
+Bird - Parrot,Sun conure (sun parakeet),Aratinga solstitialis,II,no,B,EU Annex B
+Bird - Parrot,Green-cheeked conure,Pyrrhura molinae,II,no,B,EU Annex B
+Bird - Parrot,Nanday conure,Aratinga nenday,II,no,B,EU Annex B; Species+ name: Nandayus nenday
+Bird - Parrot,Monk (Quaker) parakeet,Myiopsitta monachus,II,no,B,Feral UK populations controlled - check release rules; EU Annex B
+Bird - Parrot,Black-headed caique,Pionites melanocephalus,II,no,B,EU Annex B
+Bird - Parrot,Rainbow lorikeet,Trichoglossus moluccanus,II,no,B,EU Annex B; Species+ name: Trichoglossus haematodus
+Bird - Parrot,Red-crowned parakeet (kakariki),Cyanoramphus novaezelandiae,I,no,A,"EU Annex A; Annex A: Article 10 certificate needed for commercial use, except captive-born and bred specimens (Reg 865/2006 Annex X, Art 62)"
+Bird - Parrot,Bourke's parrot,Neopsephotus bourkii,II,no,B,EU Annex B
+Bird - Parrot,Pacific parrotlet,Forpus coelestis,II,no,B,EU Annex B
+Bird - Parrot,Princess parrot,Polytelis alexandrae,II,no,B,EU Annex B
+Bird - Parrot,Red-rumped parrot,Psephotus haematonotus,II,no,B,EU Annex B
+Bird - Parrot,Blue-headed pionus,Pionus menstruus,II,no,B,EU Annex B
+Bird - Raptor/Owl,Barn owl,Tyto alba,II,no,A,Article 10 certificate needed for commercial use; EU Annex A
+Bird - Raptor/Owl,Eurasian eagle-owl,Bubo bubo,II,no,A; B for B. b. bengalensis,EU Annex A/B; Annex A: Article 10 certificate needed for commercial use
+Bird - Raptor/Owl,Tawny owl,Strix aluco,II,no,A,UK native - wildlife law also applies; EU Annex A; Annex A: Article 10 certificate needed for commercial use
+Bird - Raptor/Owl,Little owl,Athene noctua,II,no,A,EU Annex A; Annex A: Article 10 certificate needed for commercial use
+Bird - Raptor/Owl,Snowy owl,Bubo scandiacus,II,no,A,EU Annex A; Species+ name: Nyctea scandiaca; Annex A: Article 10 certificate needed for commercial use
+Bird - Raptor/Owl,Harris's hawk,Parabuteo unicinctus,II,no,none,EU Annex B
+Bird - Raptor/Owl,Common kestrel,Falco tinnunculus,II,no,A,UK native - wildlife law also applies; EU Annex A; Annex A: Article 10 certificate needed for commercial use
+Bird - Raptor/Owl,Peregrine falcon,Falco peregrinus,I,no,A,UK native - Schedule 4 registration may apply (check); EU Annex A; Annex A: Article 10 certificate needed for commercial use
+Bird - Raptor/Owl,Common buzzard,Buteo buteo,II,no,A,UK native - wildlife law also applies; EU Annex A; Annex A: Article 10 certificate needed for commercial use
+Bird - Raptor/Owl,Red-tailed hawk,Buteo jamaicensis,II,no,none,EU Annex B
+Bird - Other,Zebra finch,Taeniopygia castanotis,none,no,none,Syn. Taeniopygia guttata; Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Bird - Other,Society finch (Bengalese finch),Lonchura striata domestica,none,no,none,Domestic form; Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Bird - Other,Gouldian finch,Chloebia gouldiae,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Bird - Other,Java sparrow,Padda oryzivora,II,no,B,EU Annex B; Species+ name: Lonchura oryzivora
+Bird - Other,Domestic canary,Serinus canaria domestica,none,no,none,Domestic form; Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Bird - Other,Common hill myna,Gracula religiosa,II,no,B,EU Annex B
+Bird - Other,Toco toucan,Ramphastos toco,II,no,B,EU Annex B
+Bird - Other,White-cheeked turaco,Tauraco leucotis,II,no,B,EU Annex B
+Bird - Other,Laughing kookaburra,Dacelo novaeguineae,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Bird - Other,Indian peafowl,Pavo cristatus,III,no,C,EU Annex C
+Bird - Other,Diamond dove,Geopelia cuneata,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Bird - Other,King quail (Chinese painted quail),Synoicus chinensis,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Bird - Other,Mandarin duck,Aix galericulata,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Bird - Other,Egyptian goose,Alopochen aegyptiaca,none,no,none,"UK invasive alien species list: keeping, breeding, sale and release restricted (check permit/legacy rules)"
+Bird - Other,Common ostrich,Struthio camelus,"I for populations of DZ, BF, CM, CF, TD, ML, MR, MA, NE, NG, SN, SD only; other populations not listed",yes,A for those 12 populations only; other populations none,DWA licence needed; farmed/domestic ostriches are normally not from listed populations - record origin; EU Annex A/NC; Annex A: Article 10 certificate needed for commercial use
+Bird - Other,Southern cassowary,Casuarius casuarius,none,yes,none,DWA licence needed
+Bird - Other,Emu,Dromaius novaehollandiae,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Bird - Other,Greater rhea,Rhea americana,II,no,B,EU Annex B
+Mammal - Small exotic,Sugar glider,Petaurus breviceps,none,no,none,Social; keep in groups; Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Mammal - Small exotic,Chinchilla,Chinchilla lanigera,I (wild form); domesticated form not listed,no,A (wild form); domesticated form not subject,Pet/captive-bred chinchillas are the domesticated form and are not subject to the Regulation (GB Annex: Chinchilla spp.); EU Annex A
+Mammal - Small exotic,Degu,Octodon degus,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Mammal - Small exotic,African pygmy hedgehog,Atelerix albiventris,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Mammal - Small exotic,Black-tailed prairie dog,Cynomys ludovicianus,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Mammal - Small exotic,Siberian chipmunk,Tamias sibiricus,none,no,none,"UK invasive alien species list: keeping, breeding, sale and release restricted (check permit/legacy rules); Not in Species+ (not CITES or EU-annex listed) on 23/11/2026"
+Mammal - Small exotic,Eastern grey squirrel,Sciurus carolinensis,none,no,none,"UK invasive alien species list: keeping, breeding, sale and release restricted (check permit/legacy rules); licence needed to keep or release"
+Mammal - Small exotic,Mongolian gerbil,Meriones unguiculatus,none,no,none,Small pet often taken by exotic rescues; Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Mammal - Small exotic,Fat-tailed gerbil (duprasi),Pachyuromys duprasi,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Mammal - Small exotic,Syrian hamster,Mesocricetus auratus,none,no,none,Small pet often taken by exotic rescues; Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Mammal - Small exotic,Roborovski dwarf hamster,Phodopus roborovskii,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Mammal - Small exotic,Fancy rat,Rattus norvegicus domestica,none,no,none,Domestic form; Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Mammal - Small exotic,Cairo spiny mouse,Acomys cahirinus,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Mammal - Small exotic,Patagonian mara,Dolichotis patagonum,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Mammal - Small exotic,Capybara,Hydrochoerus hydrochaeris,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Mammal - Small exotic,Grey short-tailed opossum,Monodelphis domestica,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Mammal - Small exotic,Lesser hedgehog tenrec,Echinops telfairi,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Mammal - Small exotic,Egyptian fruit bat,Rousettus aegyptiacus,none,no,none,Bats: rabies/zoonosis precautions - check; Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Mammal - Carnivore,Common raccoon,Procyon lotor,none,no,none,"UK invasive alien species list: keeping, breeding, sale and release restricted (check permit/legacy rules); Not in Species+ (not CITES or EU-annex listed) on 23/11/2026"
+Mammal - Carnivore,South American coati,Nasua nasua,III (Uruguay) for N. n. solitaria only,no,C for N. n. solitaria only; otherwise none,"UK invasive alien species list: keeping, breeding, sale and release restricted (check permit/legacy rules); EU Annex C/NC"
+Mammal - Carnivore,Kinkajou,Potos flavus,III,no,C,EU Annex C
+Mammal - Carnivore,Striped skunk,Mephitis mephitis,none,no,none,Descenting is illegal in the UK; Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Mammal - Carnivore,Meerkat,Suricata suricatta,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Mammal - Carnivore,Fennec fox,Vulpes zerda,II,no,B,EU Annex B
+Mammal - Carnivore,Arctic fox,Vulpes lagopus,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Mammal - Carnivore,Red fox,Vulpes vulpes,"III (India) for V. v. griffithi, V. v. montana, V. v. pusilla only; UK red foxes not listed",no,"D for V. v. griffithi, montana, pusilla only; UK red foxes none",UK native; EU Annex D/NC
+Mammal - Carnivore,Raccoon dog,Nyctereutes procyonoides,none,no,none,"UK invasive alien species list: keeping, breeding, sale and release restricted (check permit/legacy rules); Not in Species+ (not CITES or EU-annex listed) on 23/11/2026"
+Mammal - Carnivore,Common genet,Genetta genetta,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Mammal - Carnivore,Binturong,Arctictis binturong,III,no,C,EU Annex C
+Mammal - Carnivore,Asian palm civet,Paradoxurus hermaphroditus,III,no,C,EU Annex C
+Mammal - Carnivore,Asian small-clawed otter,Aonyx cinereus,I,yes,A,DWA licence needed; EU Annex A; Annex A: Article 10 certificate needed for commercial use
+Mammal - Carnivore,Serval,Leptailurus serval,II,yes,B,DWA licence needed; EU Annex B
+Mammal - Carnivore,Caracal,Caracal caracal,I for Asian population; II for all others,yes,A for Asian population; B for all others,DWA licence needed; unknown population presumed Annex A for Article 8 offences (COTES reg 5); EU Annex A/B; Annex A: Article 10 certificate needed for commercial use
+Mammal - Carnivore,Eurasian lynx,Lynx lynx,II,yes,A,DWA licence needed; EU Annex A; Annex A: Article 10 certificate needed for commercial use
+Mammal - Carnivore,Savannah cat (F1 serval hybrid),Leptailurus serval x Felis catus,II if a serval is in the previous 4 generations (Res. Conf. 10.17); otherwise none,yes (F1); F2+ bred back to domestic cats excepted,B if a serval is in the previous 4 generations (Annex note 11); otherwise none,Record generation (F-number); DWA 2007 Felidae excepted hybrids (c)-(e)
+Mammal - Carnivore,Bengal cat (early-generation leopard cat hybrid),Prionailurus bengalensis x Felis catus,"II if a leopard cat is in the previous 4 generations; I if that ancestor is P. b. bengalensis from BD, IN or TH",yes (F1); F2+ bred back to domestic cats excepted,"B if a leopard cat is in the previous 4 generations; A if that ancestor is P. b. bengalensis (BD, IN, TH) or P. b. euptilurus",Record generation (F-number); DWA 2007 Felidae excepted hybrids (c)-(e); P. bengalensis itself is not an excepted species
+Mammal - Carnivore,Dingo,Canis lupus dingo,none (dingo excluded from the Canis lupus listing),yes,none (dingo excluded),DWA licence needed (Canidae: only domestic dog excepted); EU Annex A/B
+Mammal - Carnivore,Grey wolf,Canis lupus,"II; I for populations of BT, IN, NP, PK",yes,A; B only for Spain north of the Duero and Greece north of the 39th parallel,DWA licence needed; GB Annex A is stricter than App II - Article 10 certificate needed for commercial use; EU Annex A/B
+Mammal - Carnivore,Wolfdog (wolf hybrid),Canis lupus x Canis familiaris,"II if a wolf is in the previous 4 generations (I if that wolf is from BT, IN, NP or PK); otherwise none","yes (F1, F2); F3+ not listed",A if a wolf is in the previous 4 generations (B only if that wolf is from N Spain/N Greece); otherwise none,Record generation (F-number); DWA hybrid clause covers parent-listed and one-parent-hybrid animals only; Annex A: Article 10 certificate needed for commercial use
+Mammal - Primate,Common marmoset,Callithrix jacchus,II,no,B,England: primate licence required from 6 Apr 2026 (Animal Welfare (Primate Licences) (England) Regs 2024) - check; EU Annex B
+Mammal - Primate,Black-tufted marmoset,Callithrix penicillata,II,no,B,England: primate licence required from 6 Apr 2026 (Animal Welfare (Primate Licences) (England) Regs 2024) - check; EU Annex B
+Mammal - Primate,Pygmy marmoset,Cebuella pygmaea,II,no,B,England: primate licence required from 6 Apr 2026 (Animal Welfare (Primate Licences) (England) Regs 2024) - check; EU Annex B; Species+ name: Callithrix pygmaea
+Mammal - Primate,Cotton-top tamarin,Saguinus oedipus,I,no,A,England: primate licence required from 6 Apr 2026 (Animal Welfare (Primate Licences) (England) Regs 2024) - check; EU Annex A; Annex A: Article 10 certificate needed for commercial use
+Mammal - Primate,Emperor tamarin,Saguinus imperator,II,no,B,England: primate licence required from 6 Apr 2026 (Animal Welfare (Primate Licences) (England) Regs 2024) - check; EU Annex B
+Mammal - Primate,Common squirrel monkey,Saimiri sciureus,II,no,B,Saimiri excepted from DWA; England: primate licence required from 6 Apr 2026 (Animal Welfare (Primate Licences) (England) Regs 2024) - check; EU Annex B
+Mammal - Primate,Tufted capuchin,Sapajus apella,II,yes,B,DWA licence needed; England: primate licence required from 6 Apr 2026 (Animal Welfare (Primate Licences) (England) Regs 2024) - check; EU Annex B; Species+ name: Cebus apella
+Mammal - Primate,White-faced capuchin,Cebus capucinus,II,yes,B,DWA licence needed; England: primate licence required from 6 Apr 2026 (Animal Welfare (Primate Licences) (England) Regs 2024) - check; EU Annex B
+Mammal - Primate,Ring-tailed lemur,Lemur catta,I,yes,A,DWA licence needed; England: primate licence required from 6 Apr 2026 (Animal Welfare (Primate Licences) (England) Regs 2024) - check; EU Annex A; Annex A: Article 10 certificate needed for commercial use
+Mammal - Primate,Black-and-white ruffed lemur,Varecia variegata,I,yes,A,DWA licence needed; England: primate licence required from 6 Apr 2026 (Animal Welfare (Primate Licences) (England) Regs 2024) - check; EU Annex A; Annex A: Article 10 certificate needed for commercial use
+Mammal - Primate,Common brown lemur,Eulemur fulvus,I,yes,A,DWA licence needed; England: primate licence required from 6 Apr 2026 (Animal Welfare (Primate Licences) (England) Regs 2024) - check; EU Annex A; Annex A: Article 10 certificate needed for commercial use
+Mammal - Primate,Barbary macaque,Macaca sylvanus,I,yes,A,DWA licence needed; England: primate licence required from 6 Apr 2026 (Animal Welfare (Primate Licences) (England) Regs 2024) - check; EU Annex A; Annex A: Article 10 certificate needed for commercial use
+Mammal - Primate,Long-tailed macaque,Macaca fascicularis,II,yes,B,DWA licence needed; England: primate licence required from 6 Apr 2026 (Animal Welfare (Primate Licences) (England) Regs 2024) - check; EU Annex B
+Mammal - Primate,Rhesus macaque,Macaca mulatta,II,yes,B,DWA licence needed; England: primate licence required from 6 Apr 2026 (Animal Welfare (Primate Licences) (England) Regs 2024) - check; EU Annex B
+Mammal - Primate,Northern lesser galago (bushbaby),Galago senegalensis,II,no,B,Galagidae not on DWA schedule; England: primate licence required from 6 Apr 2026 (Animal Welfare (Primate Licences) (England) Regs 2024) - check; EU Annex B
+Mammal - Primate,Bengal slow loris,Nycticebus bengalensis,I,no,A,Lorisidae not on DWA schedule; venomous bite; England: primate licence required from 6 Apr 2026 (Animal Welfare (Primate Licences) (England) Regs 2024) - check; EU Annex A; Annex A: Article 10 certificate needed for commercial use
+Mammal - Marsupial,Red-necked (Bennett's) wallaby,Notamacropus rufogriseus,none,no,none,Syn. Macropus rufogriseus; Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Mammal - Marsupial,Parma wallaby,Notamacropus parma,none,no,none,Species+ name: Macropus parma
+Mammal - Marsupial,Red kangaroo,Osphranter rufus,none,yes,none,Syn. Macropus rufus; DWA licence needed; Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Mammal - Marsupial,Eastern grey kangaroo,Macropus giganteus,none,yes,none,DWA licence needed; Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Mammal - Marsupial,Common brushtail possum,Trichosurus vulpecula,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Mammal - Other,Linnaeus's two-toed sloth,Choloepus didactylus,II,no,B,EU Annex B
+Mammal - Other,Hoffmann's two-toed sloth,Choloepus hoffmanni,II,no,B,EU Annex B
+Mammal - Other,Six-banded armadillo,Euphractus sexcinctus,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Mammal - Other,Southern three-banded armadillo,Tolypeutes matacus,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Mammal - Other,Wild boar,Sus scrofa,none,yes,none,Wild form is DWA; domestic pig excepted; Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Mammal - Other,Plains zebra,Equus quagga,none,yes,none,DWA licence needed; Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Mammal - Other,Dromedary camel,Camelus dromedarius,none,yes,none,DWA licence needed; Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Invertebrate - Spider,Chilean rose tarantula,Grammostola rosea,II,no,B,EU Annex B
+Invertebrate - Spider,Mexican red-knee tarantula,Brachypelma hamorii,II,no,B,EU Annex B
+Invertebrate - Spider,Mexican red-leg tarantula,Brachypelma emilia,II,no,B,EU Annex B
+Invertebrate - Spider,Honduran curly hair tarantula,Tliltocatl albopilosus,II,no,B,Formerly Brachypelma albopilosum; EU Annex B; Species+ name: Tliltocatl albopilosum
+Invertebrate - Spider,Mexican red-rump tarantula,Tliltocatl vagans,II,no,B,Formerly Brachypelma vagans; EU Annex B
+Invertebrate - Spider,Pink-toe tarantula,Avicularia avicularia,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Invertebrate - Spider,Greenbottle blue tarantula,Chromatopelma cyaneopubescens,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Invertebrate - Spider,Orange baboon tarantula (OBT),Pterinochilus murinus,none,no,none,"Defensive, potent venom; not DWA; Not in Species+ (not CITES or EU-annex listed) on 23/11/2026"
+Invertebrate - Spider,Goliath birdeater,Theraphosa blondi,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Invertebrate - Spider,Indian ornamental tarantula,Poecilotheria regalis,II,no,B,EU Annex B
+Invertebrate - Spider,Gooty sapphire ornamental tarantula,Poecilotheria metallica,II,no,B,EU Annex B
+Invertebrate - Spider,Brazilian black tarantula,Grammostola pulchra,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Invertebrate - Spider,Costa Rican zebra tarantula,Aphonopelma seemanni,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Invertebrate - Spider,Southern black widow,Latrodectus mactans,none,yes,none,Venomous: DWA licence needed; Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Invertebrate - Spider,Brazilian wandering spider,Phoneutria nigriventer,none,yes,none,Venomous: DWA licence needed; Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Invertebrate - Spider,Brown recluse spider,Loxosceles reclusa,none,yes,none,Venomous: DWA licence needed; Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Invertebrate - Scorpion,Emperor scorpion,Pandinus imperator,II,no,B,EU Annex B
+Invertebrate - Scorpion,Asian forest scorpion,Heterometrus spinifer,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Invertebrate - Scorpion,Deathstalker scorpion,Leiurus quinquestriatus,none,yes,none,Buthidae: DWA licence needed; Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Invertebrate - Scorpion,Arabian fat-tailed scorpion,Androctonus crassicauda,none,yes,none,Buthidae: DWA licence needed; Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Invertebrate - Scorpion,Bark scorpion,Centruroides sculpturatus,none,yes,none,Buthidae: DWA licence needed; Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Invertebrate - Scorpion,Giant desert hairy scorpion,Hadrurus arizonensis,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Invertebrate - Other,Giant African land snail,Lissachatina fulica,none,no,none,Syn. Achatina fulica; do not release; Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Invertebrate - Other,West African land snail (tiger snail),Archachatina marginata,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Invertebrate - Other,Giant African millipede,Archispirostreptus gigas,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Invertebrate - Other,Vietnamese giant centipede,Scolopendra subspinipes,none,no,none,Venomous; not on DWA schedule; Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Invertebrate - Other,Tailless whip scorpion,Damon diadema,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Invertebrate - Other,Caribbean hermit crab,Coenobita clypeatus,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Invertebrate - Other,Signal crayfish,Pacifastacus leniusculus,none,no,none,"UK invasive alien species list: keeping, breeding, sale and release restricted (check permit/legacy rules); Not in Species+ (not CITES or EU-annex listed) on 23/11/2026"
+Invertebrate - Other,Marbled crayfish,Procambarus virginalis,none,no,none,"UK invasive alien species list: keeping, breeding, sale and release restricted (check permit/legacy rules); Not in Species+ (not CITES or EU-annex listed) on 23/11/2026"
+Invertebrate - Insect,Madagascar hissing cockroach,Gromphadorhina portentosa,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Invertebrate - Insect,Indian (laboratory) stick insect,Carausius morosus,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Invertebrate - Insect,Jungle nymph stick insect,Heteropteryx dilatata,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Invertebrate - Insect,Giant prickly stick insect,Extatosoma tiaratum,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Invertebrate - Insect,Orchid mantis,Hymenopus coronatus,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Invertebrate - Insect,Giant Asian mantis,Hierodula membranacea,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Invertebrate - Insect,Hercules beetle,Dynastes hercules,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Fish - Freshwater,Goldfish,Carassius auratus,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Fish - Freshwater,Koi carp,Cyprinus carpio,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Fish - Freshwater,Oscar,Astronotus ocellatus,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Fish - Freshwater,Red-tailed catfish,Phractocephalus hemioliopterus,none,no,none,Grows very large; common surrender; Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Fish - Freshwater,Red-bellied pacu,Piaractus brachypomus,none,no,none,Grows very large; common surrender; Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Fish - Freshwater,Red-bellied piranha,Pygocentrus nattereri,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Fish - Freshwater,Common pleco (sailfin),Pterygoplichthys pardalis,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Fish - Freshwater,Zebra pleco,Hypancistrus zebra,II,no,B,EU Annex B
+Fish - Freshwater,Asian arowana,Scleropages formosus,I,no,A,EU Annex A; Annex A: Article 10 certificate needed for commercial use
+Fish - Freshwater,Silver arowana,Osteoglossum bicirrhosum,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Fish - Freshwater,Ocellate river stingray,Potamotrygon motoro,III,no,C,Venomous spine; EU Annex C
+Fish - Freshwater,Arapaima,Arapaima gigas,II,no,B,EU Annex B
+Fish - Freshwater,Alligator gar,Atractosteus spatula,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Fish - Freshwater,Siamese fighting fish,Betta splendens,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Fish - Freshwater,Fahaka pufferfish,Tetraodon lineatus,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Fish - Freshwater,Sterlet sturgeon,Acipenser ruthenus,II,no,B,EU Annex B
+Fish - Freshwater,Senegal bichir,Polypterus senegalus,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Fish - Freshwater,Giant snakehead,Channa micropeltes,none,no,none,Predatory; do not release; Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Fish - Marine,Ocellaris clownfish,Amphiprion ocellaris,none,no,none,Not in Species+ (not CITES or EU-annex listed) on 23/11/2026
+Fish - Marine,Lined seahorse,Hippocampus erectus,II,no,B,EU Annex B
+Fish - Marine,Red lionfish,Pterois volitans,none,no,none,Venomous spines; not on DWA schedule; Not in Species+ (not CITES or EU-annex listed) on 23/11/2026

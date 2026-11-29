@@ -21,7 +21,7 @@ class StoreLookupValueRequest extends FormRequest
         /** @var LookupList $list */
         $list = $this->route('lookupList');
 
-        return [
+        $rules = [
             'name' => [
                 'required',
                 'string',
@@ -34,6 +34,20 @@ class StoreLookupValueRequest extends FormRequest
             'sort_order' => ['nullable', 'integer', 'min:0', 'max:9999'],
             'active' => ['sometimes', 'boolean'],
         ];
+
+        if ($list->key === 'species') {
+            $rules = array_merge($rules, [
+                'scientific_name' => ['nullable', 'string', 'max:255', Rule::unique('species_attributes', 'scientific_name')],
+                'taxonomic_group' => ['nullable', 'string', 'max:255'],
+                'cites_appendix' => ['nullable', 'string', 'max:255'],
+                'dwa_listed' => ['nullable', 'string', 'max:255'],
+                'gb_wtr_annex' => ['nullable', 'string', 'max:255'],
+                'notes' => ['nullable', 'string', 'max:5000'],
+                'checked_on' => ['nullable', 'date'],
+            ]);
+        }
+
+        return $rules;
     }
 
     protected function prepareForValidation(): void

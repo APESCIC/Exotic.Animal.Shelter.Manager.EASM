@@ -41,6 +41,7 @@
 
     <p>
         <a class="button" href="{{ route('admin.lookups.values.create', $list) }}">Add value</a>
+        <a class="button" href="{{ route('admin.lookups.lists.edit', $list) }}">Edit list</a>
         <a class="button" href="{{ route('admin.lookups.index') }}">All lists</a>
     </p>
 @endsection

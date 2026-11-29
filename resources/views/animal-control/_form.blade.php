@@ -12,8 +12,7 @@
     <label for="location_area">Location / area</label>
     <input id="location_area" name="location_area" type="text" value="{{ old('location_area', $case->location_area) }}" required>
 
-    <label for="species">Species</label>
-    <input id="species" name="species" type="text" value="{{ old('species', $case->species) }}" placeholder="Free-text exotic species">
+    <x-species-picker :current="old('species', $case->species)" :required="false" />
 
     <label for="summary">Summary</label>
     <input id="summary" name="summary" type="text" value="{{ old('summary', $case->summary) }}" required maxlength="255">

@@ -13,6 +13,9 @@
         <th>CITES Annex</th>
         <td>
             {{ $animal->cites_annex?->label() ?? 'Not recorded' }}
+            @if ($animal->isPresumedAnnexA())
+                <x-badge tone="cites" data-presumed-annex-a>Presumed Annex A</x-badge>
+            @endif
             @if ($animal->isMissingArticleTen())
                 <x-badge tone="dwa" data-missing-article-10>{{ CitesRegister::NO_ARTICLE_TEN }}</x-badge>
             @elseif ($animal->isAnnexXExempt())
@@ -41,11 +44,26 @@
         <th>DWA</th>
         <td>
             {{ $animal->dwa ?: '—' }}
+            @if ($suggestedDwa = $animal->suggestedDwaDisplay())
+                <span class="hint">Generation guidance: {{ $suggestedDwa }}</span>
+            @endif
             @if ($animal->hasDwaListing())
                 <x-badge tone="dwa">Licensed</x-badge>
             @endif
         </td>
     </tr>
+    @if ($animal->subspecies_or_population)
+        <tr><th>Subspecies / population</th><td>{{ $animal->subspecies_or_population }}</td></tr>
+    @endif
+    @if ($animal->wildlife_source)
+        <tr><th>Source</th><td>{{ $animal->wildlife_source->label() }}</td></tr>
+    @endif
+    @if ($animal->hybrid_generation)
+        <tr><th>Hybrid generation</th><td>{{ $animal->hybrid_generation }}</td></tr>
+    @endif
+    @if ($animal->microchip_or_ring)
+        <tr><th>Microchip or ring</th><td>{{ $animal->microchip_or_ring }}</td></tr>
+    @endif
 </table>
 
 @if ($role?->canManageAnimals())
@@ -83,12 +101,13 @@
 @else
     <table>
         <thead>
-            <tr><th>Certificate</th><th>Number</th><th>Issued</th><th>File</th><th>Notes</th><th><span class="visually-hidden">Actions</span></th></tr>
+            <tr><th>Certificate</th><th>Scope</th><th>Number</th><th>Issued</th><th>File</th><th>Notes</th><th><span class="visually-hidden">Actions</span></th></tr>
         </thead>
         <tbody>
             @foreach ($animal->citesCertificates as $certificate)
                 <tr data-certificate="{{ $certificate->id }}">
                     <td>{{ $certificate->type->label() }}</td>
+                    <td>{{ $certificate->article10_scope?->label() ?? '—' }}</td>
                     <td>{{ $certificate->certificate_number }}</td>
                     <td>{{ $certificate->issued_on ? UkDate::format($certificate->issued_on) : '—' }}</td>
                     <td>
@@ -125,6 +144,14 @@
             <select id="certificate_type" name="type" required>
                 @foreach (CitesCertificateType::cases() as $type)
                     <option value="{{ $type->value }}" @selected(old('type', CitesCertificateType::Article10->value) === $type->value)>{{ $type->label() }}</option>
+                @endforeach
+            </select>
+
+            <label for="article10_scope">Article 10 scope</label>
+            <select id="article10_scope" name="article10_scope">
+                <option value="">— Not set —</option>
+                @foreach (\App\Enums\Article10Scope::cases() as $scope)
+                    <option value="{{ $scope->value }}" @selected(old('article10_scope') === $scope->value)>{{ $scope->label() }}</option>
                 @endforeach
             </select>
 

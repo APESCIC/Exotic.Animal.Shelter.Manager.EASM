@@ -4,8 +4,10 @@ namespace App\Http\Requests;
 
 use App\Enums\LostFoundType;
 use App\Enums\UserRole;
+use App\Support\SpeciesForm;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Validator;
 
 class StoreLostFoundReportRequest extends FormRequest
 {
@@ -23,6 +25,8 @@ class StoreLostFoundReportRequest extends FormRequest
     {
         return [
             'type' => ['required', Rule::enum(LostFoundType::class)],
+            'species_pick' => ['nullable', 'string', 'max:255'],
+            'species_other' => ['nullable', 'string', 'max:255'],
             'species' => ['required', 'string', 'max:255'],
             'colour' => ['nullable', 'string', 'max:255'],
             'markings' => ['nullable', 'string', 'max:255'],
@@ -33,5 +37,15 @@ class StoreLostFoundReportRequest extends FormRequest
             'matched_animal_id' => ['nullable', 'integer', 'exists:animals,id'],
             'notes' => ['nullable', 'string', 'max:5000'],
         ];
+    }
+
+    public function withValidator(Validator $validator): void
+    {
+        $validator->after(fn (Validator $v) => SpeciesForm::validatePick($v, $this));
+    }
+
+    protected function prepareForValidation(): void
+    {
+        SpeciesForm::prepare($this);
     }
 }

@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class LookupValue extends Model
 {
@@ -25,6 +26,7 @@ class LookupValue extends Model
         'description',
         'sort_order',
         'active',
+        'applies_to_species_value_id',
     ];
 
     /**
@@ -44,6 +46,24 @@ class LookupValue extends Model
     public function list(): BelongsTo
     {
         return $this->belongsTo(LookupList::class, 'lookup_list_id');
+    }
+
+    /**
+     * @return HasOne<SpeciesAttribute, $this>
+     */
+    public function speciesAttribute(): HasOne
+    {
+        return $this->hasOne(SpeciesAttribute::class);
+    }
+
+    /**
+     * For breed/morph values: the species this applies to (null = any species).
+     *
+     * @return BelongsTo<LookupValue, $this>
+     */
+    public function appliesToSpecies(): BelongsTo
+    {
+        return $this->belongsTo(self::class, 'applies_to_species_value_id');
     }
 
     /**

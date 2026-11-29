@@ -501,6 +501,201 @@
         });
     }
 
+    function initSpeciesPicker() {
+        var select = document.querySelector('[data-species-picker]');
+        if (!select) {
+            return;
+        }
+        var filter = document.getElementById('species_filter');
+        var otherWrap = document.getElementById('species_other_wrap');
+        var otherInput = document.getElementById('species_other');
+        var guidance = document.getElementById('species_guidance');
+        var annexSelect = document.querySelector('[data-annex-select]');
+        var wildlifeFields = document.getElementById('wildlife_trade_fields');
+        var splitRule = document.getElementById('split_annex_rule');
+        var splitRuleText = document.getElementById('split_annex_rule_text');
+        var dwaHint = document.getElementById('dwa_generation_hint');
+        var dwaHintText = document.getElementById('dwa_generation_hint_text');
+        var hybridInput = document.getElementById('hybrid_generation');
+        var allOptions = Array.prototype.slice.call(select.options);
+
+        function setBadge(key, value) {
+            if (!guidance) {
+                return;
+            }
+            var el = guidance.querySelector('[data-badge="' + key + '"] strong');
+            if (el) {
+                el.textContent = value || 'not checked';
+            }
+        }
+
+        function refreshWildlifeFields(option) {
+            var show = option && option.getAttribute('data-wildlife-listing') === '1';
+            if (wildlifeFields) {
+                wildlifeFields.hidden = !show;
+            }
+            if (splitRule && splitRuleText) {
+                var split = option ? option.getAttribute('data-split-annex') : '';
+                if (split) {
+                    splitRule.hidden = false;
+                    splitRuleText.textContent = split;
+                } else {
+                    splitRule.hidden = true;
+                }
+            }
+        }
+
+        function maybeDefaultAnnex(option) {
+            if (!annexSelect || !option || annexSelect.dataset.userTouched === '1') {
+                return;
+            }
+            var letter = option.getAttribute('data-default-annex');
+            if (letter) {
+                annexSelect.value = letter;
+            }
+        }
+
+        function refreshDwaGenerationHint() {
+            if (!dwaHint || !dwaHintText || !hybridInput) {
+                return;
+            }
+            var option = select.options[select.selectedIndex];
+            var species = option && option.value !== '__other__' ? option.value : '';
+            var gen = (hybridInput.value || '').trim().toUpperCase();
+            if (!species || species.toLowerCase().indexOf('savannah cat') === -1 || !gen) {
+                dwaHint.hidden = true;
+                return;
+            }
+            if (gen === 'F1') {
+                dwaHintText.textContent = 'yes';
+                dwaHint.hidden = false;
+            } else if (/^F([2-9]|\d{2,})\+?$/.test(gen)) {
+                dwaHintText.textContent = 'no';
+                dwaHint.hidden = false;
+            } else {
+                dwaHint.hidden = true;
+            }
+        }
+
+        function refreshGuidance() {
+            var option = select.options[select.selectedIndex];
+            if (!option || option.value === '' || option.value === '__other__') {
+                setBadge('cites', 'not checked');
+                setBadge('annex', 'not checked');
+                setBadge('dwa', 'not checked');
+                refreshWildlifeFields(null);
+                return;
+            }
+            setBadge('cites', option.getAttribute('data-cites'));
+            setBadge('annex', option.getAttribute('data-annex'));
+            setBadge('dwa', option.getAttribute('data-dwa'));
+            refreshWildlifeFields(option);
+            maybeDefaultAnnex(option);
+            refreshDwaGenerationHint();
+        }
+
+        function refreshOther() {
+            var isOther = select.value === '__other__';
+            if (otherWrap) {
+                otherWrap.hidden = !isOther;
+            }
+            if (otherInput) {
+                otherInput.required = isOther;
+            }
+            refreshGuidance();
+        }
+
+        select.addEventListener('change', refreshOther);
+
+        if (annexSelect) {
+            annexSelect.addEventListener('change', function () {
+                annexSelect.dataset.userTouched = '1';
+            });
+        }
+
+        if (hybridInput) {
+            hybridInput.addEventListener('input', refreshDwaGenerationHint);
+        }
+
+        if (filter) {
+            filter.addEventListener('input', function () {
+                var q = filter.value.trim().toLowerCase();
+                var selected = select.value;
+                select.innerHTML = '';
+                allOptions.forEach(function (opt) {
+                    var keep = opt.value === '' ||
+                        opt.value === '__other__' ||
+                        q === '' ||
+                        opt.text.toLowerCase().indexOf(q) !== -1;
+                    if (keep) {
+                        select.appendChild(opt);
+                    }
+                });
+                if (selected) {
+                    select.value = selected;
+                    if (select.value !== selected) {
+                        select.value = '';
+                    }
+                }
+                refreshOther();
+            });
+        }
+
+        refreshOther();
+    }
+
+    function initBreedPicker() {
+        var breedSelect = document.querySelector('[data-breed-picker]');
+        var speciesSelect = document.querySelector('[data-species-picker]');
+        var catalogEl = document.getElementById('breed-catalog');
+        var mapEl = document.getElementById('species-id-map');
+        if (!breedSelect || !speciesSelect || !catalogEl || !mapEl) {
+            return;
+        }
+
+        var catalog = [];
+        var speciesMap = {};
+        try {
+            catalog = JSON.parse(catalogEl.textContent || '[]');
+            speciesMap = JSON.parse(mapEl.textContent || '{}');
+        } catch (e) {
+            return;
+        }
+
+        function rebuildBreeds() {
+            var speciesName = speciesSelect.value;
+            var speciesId = speciesMap[speciesName] || null;
+            var previous = breedSelect.value;
+            var keep = previous;
+
+            breedSelect.innerHTML = '';
+            var blank = document.createElement('option');
+            blank.value = '';
+            blank.textContent = '— Not set —';
+            breedSelect.appendChild(blank);
+
+            catalog.forEach(function (row) {
+                var matches = row.species_id === null || row.species_id === '' ||
+                    (speciesId !== null && String(row.species_id) === String(speciesId));
+                if (!matches) {
+                    return;
+                }
+                var opt = document.createElement('option');
+                opt.value = row.name;
+                opt.textContent = row.name;
+                opt.setAttribute('data-species-id', row.species_id === null ? '' : row.species_id);
+                breedSelect.appendChild(opt);
+            });
+
+            var stillValid = Array.prototype.some.call(breedSelect.options, function (opt) {
+                return opt.value === keep && keep !== '';
+            });
+            breedSelect.value = stillValid ? keep : '';
+        }
+
+        speciesSelect.addEventListener('change', rebuildBreeds);
+    }
+
     document.addEventListener('DOMContentLoaded', function () {
         initTheme();
         initNavDrawer();
@@ -511,5 +706,7 @@
         initPrintButtons();
         initEnclosureJump();
         initDwaExpiryDefault();
+        initSpeciesPicker();
+        initBreedPicker();
     });
 })();

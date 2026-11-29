@@ -114,6 +114,57 @@ class LookupSeeder extends Seeder
                     'Venomous',
                 ],
             ],
+            [
+                'key' => 'species',
+                'name' => 'Species',
+                'description' => 'Common names for animals in care. Guidance badges come from species attributes.',
+                'values' => [],
+            ],
+            [
+                'key' => 'breed',
+                'name' => 'Breed / morph',
+                'description' => 'Breeds, morphs and localities linked to a species (or any species).',
+                'values' => [],
+            ],
+            [
+                'key' => 'body_covering',
+                'name' => 'Body covering',
+                'description' => 'Skin, scale, feather or fur type.',
+                'values' => [
+                    'Scales',
+                    'Feathers',
+                    'Fur',
+                    'Smooth skin',
+                    'Exoskeleton',
+                    'Unknown',
+                ],
+            ],
+            [
+                'key' => 'diet',
+                'name' => 'Diet',
+                'description' => 'Named diets that can be assigned to animals with a start date.',
+                'values' => [
+                    'Insects',
+                    'Rodents',
+                    'Fresh produce',
+                    'Prepared mix',
+                    'Fish',
+                    'Special diet',
+                    'Unknown',
+                ],
+            ],
+            [
+                'key' => 'person_flags',
+                'name' => 'Person flags',
+                'description' => 'Short factual tags for people (for example fosterer or volunteer).',
+                'values' => [
+                    'Fosterer',
+                    'Volunteer',
+                    'DWA licence holder',
+                    'Adopter',
+                    'Donor',
+                ],
+            ],
         ];
     }
 }

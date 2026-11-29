@@ -17,7 +17,9 @@ use App\Models\Enclosure;
 use App\Models\ObservationType;
 use App\Services\CustomFieldSync;
 use App\Services\ShelterView;
+use App\Support\BreedGuidance;
 use App\Support\LookupField;
+use App\Support\SpeciesGuidance;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -36,11 +38,13 @@ class AnimalController extends Controller
         $q = $request->string('q')->toString();
         $location = $request->string('location')->toString();
         $filter = AnimalListFilter::tryFrom($request->string('filter')->toString());
+        $diet = $request->string('diet')->toString();
 
         $query = Animal::query()
             ->with(['latestMovement', 'enclosure'])
             ->search($q !== '' ? $q : null)
-            ->atLocation($location !== '' ? $location : null);
+            ->atLocation($location !== '' ? $location : null)
+            ->withCurrentDiet($diet);
 
         if ($filter !== null) {
             $filter->apply($query);
@@ -61,8 +65,10 @@ class AnimalController extends Controller
         return view('animals.index', [
             'animals' => $animals,
             'locations' => $locations,
+            'dietOptions' => LookupField::options('diet'),
             'q' => $q,
             'location' => $location,
+            'diet' => $diet,
             'filter' => $filter,
         ]);
     }
@@ -85,6 +91,9 @@ class AnimalController extends Controller
             'animal' => $animal,
             'enclosures' => $this->enclosureOptions(),
             'lookupOptions' => $this->lookupOptionsFor($animal),
+            'speciesOptions' => SpeciesGuidance::optionsForForm($animal->species),
+            'breedOptions' => BreedGuidance::optionsForSpecies($animal->species, $animal->breed_type),
+            'breedCatalog' => BreedGuidance::catalog(),
             'customFieldDefinitions' => $this->customFields->formDefinitions(CustomFieldEntity::Animal, newRecord: true),
         ]);
     }
@@ -158,6 +167,9 @@ class AnimalController extends Controller
             'animal' => $animal,
             'enclosures' => $this->enclosureOptions($animal->enclosure_id),
             'lookupOptions' => $this->lookupOptionsFor($animal),
+            'speciesOptions' => SpeciesGuidance::optionsForForm($animal->species),
+            'breedOptions' => BreedGuidance::optionsForSpecies($animal->species, $animal->breed_type),
+            'breedCatalog' => BreedGuidance::catalog(),
             'customFieldDefinitions' => $this->customFields->formDefinitions(CustomFieldEntity::Animal, newRecord: false)
                 ->filter(fn (CustomFieldDefinition $definition): bool => $definition->appliesToSpecies($animal->species))
                 ->values(),
@@ -218,7 +230,7 @@ class AnimalController extends Controller
      */
     private function validatedAnimalData(StoreAnimalRequest $request): array
     {
-        $data = $request->safe()->except(['primary_photo', 'custom_fields']);
+        $data = $request->safe()->except(['primary_photo', 'custom_fields', 'species_pick', 'species_other']);
         $data['non_shelter'] = $request->boolean('non_shelter');
         $data['is_adoptable'] = $request->boolean('is_adoptable');
         $data['cites_exempt_annex_x'] = $request->boolean('cites_exempt_annex_x');
@@ -238,6 +250,7 @@ class AnimalController extends Controller
             'entry_reason' => LookupField::options('entry_reason', $animal->entry_reason),
             'death_reason' => LookupField::options('death_reason', $animal->death_reason),
             'flags' => LookupField::options('flags', $animal->flags),
+            'body_covering' => LookupField::options('body_covering', $animal->body_covering),
         ];
     }
 

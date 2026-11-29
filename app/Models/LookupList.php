@@ -19,7 +19,18 @@ class LookupList extends Model
         'key',
         'name',
         'description',
+        'active',
     ];
+
+    /**
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'active' => 'boolean',
+        ];
+    }
 
     /**
      * @return HasMany<LookupValue, $this>
@@ -40,5 +51,17 @@ class LookupList extends Model
     public static function key(string $key): ?self
     {
         return static::query()->where('key', $key)->first();
+    }
+
+    /**
+     * The list key column shares its name with the static finder; read it from attributes.
+     */
+    public function getAttribute($key)
+    {
+        if ($key === 'key') {
+            return $this->attributes['key'] ?? null;
+        }
+
+        return parent::getAttribute($key);
     }
 }

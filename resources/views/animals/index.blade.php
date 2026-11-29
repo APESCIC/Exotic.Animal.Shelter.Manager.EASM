@@ -6,7 +6,7 @@
     <div class="page-header">
         <div>
             <h1>Animals</h1>
-            <p class="hint">Exotic species stay free-text. Search by name, species, code, location, enclosure, CITES, or DWA.</p>
+            <p class="hint">Search by name, species, code, location, enclosure, CITES, or DWA.</p>
         </div>
         @if (auth()->user()?->role?->canManageAnimals())
             <div class="page-actions">
@@ -31,6 +31,15 @@
         <div>
             <label for="q">Find</label>
             <input id="q" name="q" type="text" value="{{ $q }}">
+        </div>
+        <div>
+            <label for="diet">Current diet</label>
+            <select id="diet" name="diet">
+                <option value="">All diets</option>
+                @foreach ($dietOptions ?? [] as $option)
+                    <option value="{{ $option->name }}" @selected(($diet ?? '') === $option->name)>{{ $option->name }}</option>
+                @endforeach
+            </select>
         </div>
         <div>
             <label for="location">Location</label>

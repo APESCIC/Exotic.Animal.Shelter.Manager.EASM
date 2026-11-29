@@ -6,7 +6,9 @@ use App\Enums\AnimalSex;
 use App\Enums\CitesAnnex;
 use App\Enums\CitesCertificateType;
 use App\Enums\MovementType;
+use App\Enums\WildlifeSource;
 use App\Models\Concerns\RecordsAudit;
+use App\Support\WildlifeTrade;
 use Carbon\CarbonInterface;
 use Database\Factories\AnimalFactory;
 use Illuminate\Database\Eloquent\Builder;
@@ -41,7 +43,12 @@ class Animal extends Model
         'date_of_birth',
         'age_years',
         'colour',
+        'body_covering',
+        'subspecies_or_population',
+        'wildlife_source',
+        'hybrid_generation',
         'identifying_code',
+        'microchip_or_ring',
         'flags',
         'location',
         'bonded_animals',
@@ -74,6 +81,7 @@ class Animal extends Model
             'is_adoptable' => 'boolean',
             'age_years' => 'integer',
             'flags' => 'array',
+            'wildlife_source' => WildlifeSource::class,
         ];
     }
 
@@ -241,8 +249,18 @@ class Animal extends Model
     {
         return $query
             ->inCare()
-            ->where('cites_annex', CitesAnnex::A->value)
             ->where('cites_exempt_annex_x', false)
+            ->where(function (Builder $annex): void {
+                $annex->where('cites_annex', CitesAnnex::A->value)
+                    ->orWhere(function (Builder $presumed): void {
+                        $presumed
+                            ->where(function (Builder $blank): void {
+                                $blank->whereNull('subspecies_or_population')
+                                    ->orWhere('subspecies_or_population', '');
+                            })
+                            ->whereIn('species', WildlifeTrade::splitListedSpeciesNames());
+                    });
+            })
             ->whereDoesntHave('citesCertificates', function (Builder $certificates): void {
                 $certificates->where('type', CitesCertificateType::Article10->value)
                     ->orWhere(function (Builder $permit): void {
@@ -270,10 +288,36 @@ class Animal extends Model
 
     public function isMissingArticleTen(): bool
     {
-        return $this->cites_annex === CitesAnnex::A
+        return WildlifeTrade::isEffectivelyAnnexA($this)
             && ! $this->isAnnexXExempt()
             && ! $this->citesCertificates->contains('type', CitesCertificateType::Article10)
             && $this->articleTenCoverUntil() === null;
+    }
+
+    public function isPresumedAnnexA(): bool
+    {
+        return WildlifeTrade::isPresumedAnnexA($this);
+    }
+
+    public function suggestedDwaDisplay(): ?string
+    {
+        return WildlifeTrade::suggestedDwaDisplay($this->species, $this->hybrid_generation);
+    }
+
+    /**
+     * @param  Builder<Animal>  $query
+     * @return Builder<Animal>
+     */
+    public function scopeWithCurrentDiet(Builder $query, ?string $dietName): Builder
+    {
+        $dietName = trim((string) $dietName);
+        if ($dietName === '') {
+            return $query;
+        }
+
+        return $query->whereHas('diets', function (Builder $diets) use ($dietName): void {
+            $diets->where('name', $dietName)->whereNull('ended_on');
+        });
     }
 
     /**

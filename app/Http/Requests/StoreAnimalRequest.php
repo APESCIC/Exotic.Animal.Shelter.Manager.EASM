@@ -6,9 +6,12 @@ use App\Enums\AnimalSex;
 use App\Enums\CitesAnnex;
 use App\Enums\CustomFieldType;
 use App\Enums\UserRole;
+use App\Enums\WildlifeSource;
 use App\Models\Animal;
 use App\Models\CustomFieldDefinition;
+use App\Support\BreedGuidance;
 use App\Support\LookupField;
+use App\Support\WildlifeTrade;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
@@ -32,13 +35,20 @@ class StoreAnimalRequest extends FormRequest
 
         return [
             'name' => ['required', 'string', 'max:255'],
+            'species_pick' => ['nullable', 'string', 'max:255'],
+            'species_other' => ['nullable', 'string', 'max:255'],
             'species' => ['required', 'string', 'max:255'],
-            'breed_type' => ['nullable', 'string', 'max:255', Rule::in(LookupField::allowedNames('breed_type', $animal?->breed_type))],
+            'breed_type' => ['nullable', 'string', 'max:255'],
             'sex' => ['required', Rule::enum(AnimalSex::class)],
             'date_of_birth' => ['nullable', 'date'],
             'age_years' => ['nullable', 'integer', 'min:0', 'max:200'],
             'colour' => ['nullable', 'string', 'max:255', Rule::in(LookupField::allowedNames('colour', $animal?->colour))],
+            'body_covering' => ['nullable', 'string', 'max:255', Rule::in(LookupField::allowedNames('body_covering', $animal?->body_covering))],
+            'subspecies_or_population' => ['nullable', 'string', 'max:255'],
+            'wildlife_source' => ['nullable', Rule::enum(WildlifeSource::class)],
+            'hybrid_generation' => ['nullable', 'string', 'max:32'],
             'identifying_code' => ['nullable', 'string', 'max:255'],
+            'microchip_or_ring' => ['nullable', 'string', 'max:255'],
             'flags' => ['nullable', 'array'],
             'flags.*' => ['string', 'max:255', Rule::in(LookupField::allowedNames('flags', $animal?->flags))],
             'location' => ['nullable', 'string', 'max:255'],
@@ -61,7 +71,33 @@ class StoreAnimalRequest extends FormRequest
     public function withValidator(Validator $validator): void
     {
         $validator->after(function (Validator $validator): void {
+            $animal = $this->route('animal');
+            $animal = $animal instanceof Animal ? $animal : null;
+
+            $pick = (string) $this->input('species_pick', '');
+            if ($pick === '__other__') {
+                if (trim((string) $this->input('species_other', '')) === '') {
+                    $validator->errors()->add('species_other', 'Type the species name when choosing Other.');
+                }
+            } elseif ($pick !== '') {
+                $allowed = LookupField::allowedNames('species', $animal?->species);
+                if (! in_array($pick, $allowed, true)) {
+                    $validator->errors()->add('species_pick', 'Choose a species from the list, or Other (type in).');
+                }
+            }
+
             $species = (string) $this->input('species', '');
+            $breed = $this->input('breed_type');
+            if ($breed !== null && $breed !== '') {
+                $keepCurrent = $animal !== null && strcasecmp((string) $animal->species, $species) === 0
+                    ? $animal->breed_type
+                    : null;
+                $allowedBreeds = BreedGuidance::allowedNames($species, $keepCurrent);
+                if (! in_array($breed, $allowedBreeds, true)) {
+                    $validator->errors()->add('breed_type', 'Choose a breed that fits the selected species.');
+                }
+            }
+
             $isCreate = ! $this->route('animal') instanceof Animal;
 
             $definitions = CustomFieldDefinition::query()
@@ -108,16 +144,55 @@ class StoreAnimalRequest extends FormRequest
             $flags = $flags === null || $flags === '' ? [] : [$flags];
         }
 
-        $this->merge([
+        $animal = $this->route('animal');
+        $animal = $animal instanceof Animal ? $animal : null;
+
+        if (! $this->filled('species_pick') && $this->filled('species')) {
+            $incoming = trim((string) $this->input('species'));
+            $allowed = LookupField::allowedNames('species', $animal?->species);
+            if (in_array($incoming, $allowed, true)) {
+                $this->merge(['species_pick' => $incoming]);
+            } else {
+                $this->merge([
+                    'species_pick' => '__other__',
+                    'species_other' => $incoming,
+                ]);
+            }
+        }
+
+        $pick = (string) $this->input('species_pick', '');
+        $species = $pick === '__other__'
+            ? trim((string) $this->input('species_other', ''))
+            : ($pick !== '' ? trim($pick) : trim((string) $this->input('species', '')));
+
+        $isCreate = ! $this->route('animal') instanceof Animal;
+        $annexDefault = null;
+        if ($isCreate && ! $this->filled('cites_annex') && $species !== '') {
+            $annexDefault = WildlifeTrade::defaultCitesAnnex($species)?->value;
+        }
+
+        $merge = [
             'non_shelter' => $this->boolean('non_shelter'),
             'is_adoptable' => $this->boolean('is_adoptable'),
             'cites_exempt_annex_x' => $this->boolean('cites_exempt_annex_x'),
             'flags' => array_values(array_filter($flags, static fn ($v): bool => $v !== null && $v !== '')),
+            'species' => $species,
             'breed_type' => $this->blankToNull('breed_type'),
             'colour' => $this->blankToNull('colour'),
+            'body_covering' => $this->blankToNull('body_covering'),
+            'subspecies_or_population' => $this->blankToNull('subspecies_or_population'),
+            'hybrid_generation' => $this->blankToNull('hybrid_generation'),
+            'microchip_or_ring' => $this->blankToNull('microchip_or_ring'),
+            'wildlife_source' => $this->blankToNull('wildlife_source'),
             'entry_reason' => $this->blankToNull('entry_reason'),
             'death_reason' => $this->blankToNull('death_reason'),
-        ]);
+        ];
+
+        if ($annexDefault !== null) {
+            $merge['cites_annex'] = $annexDefault;
+        }
+
+        $this->merge($merge);
     }
 
     private function blankToNull(string $key): ?string

@@ -27,7 +27,7 @@
         </td></tr>
         <tr><th>Banned</th><td>{{ $person->banned ? 'Yes' : 'No' }}</td></tr>
         <tr><th>Homechecked</th><td>{{ $person->homechecked ? 'Yes' : 'No' }}</td></tr>
-        <tr><th>Other flags</th><td>{{ $person->flags ?: '—' }}</td></tr>
+        <tr><th>Person flags</th><td>{{ $person->flagsLabel() !== '' ? $person->flagsLabel() : '—' }}</td></tr>
         <tr><th>Notes</th><td>{{ $person->notes ?: '—' }}</td></tr>
     </table>
 

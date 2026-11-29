@@ -17,7 +17,7 @@ class CitesCertificateController extends Controller
         $file = $request->file('certificate_file');
 
         $animal->citesCertificates()->create([
-            ...$request->safe()->only(['type', 'certificate_number', 'issued_on', 'notes']),
+            ...$request->safe()->only(['type', 'article10_scope', 'certificate_number', 'issued_on', 'notes']),
             'file_path' => $file?->store('cites/'.$animal->id, CitesCertificate::DISK),
             'original_name' => $file?->getClientOriginalName(),
             'uploaded_by' => $request->user()->id,

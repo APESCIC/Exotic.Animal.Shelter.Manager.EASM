@@ -54,8 +54,21 @@
         Homechecked
     </label>
 
-    <label for="flags">Other flags</label>
-    <input id="flags" name="flags" type="text" value="{{ old('flags', $person->flags) }}">
+    <label for="flags">Person flags</label>
+    @php
+        $selectedFlags = old('flags', $person->flags ?? []);
+        if (! is_array($selectedFlags)) {
+            $selectedFlags = $selectedFlags ? [$selectedFlags] : [];
+        }
+    @endphp
+    <select id="flags" name="flags[]" multiple size="5">
+        @foreach (($personFlagOptions ?? collect()) as $option)
+            <option value="{{ $option->name }}" @selected(in_array($option->name, $selectedFlags, true))>
+                {{ $option->name }}@if (! $option->active) (retired)@endif
+            </option>
+        @endforeach
+    </select>
+    <p class="hint">Hold Ctrl (or Cmd) to select more than one factual tag.</p>
 
     <label for="notes">Notes</label>
     <textarea id="notes" name="notes">{{ old('notes', $person->notes) }}</textarea>

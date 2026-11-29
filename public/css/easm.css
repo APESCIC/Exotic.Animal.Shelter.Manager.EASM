@@ -1906,3 +1906,23 @@ button.m-button {
     max-width: 9rem;
     font-size: 0.9rem;
 }
+
+.species-guidance {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    margin: 0.35rem 0 0;
+    font-size: 0.9rem;
+}
+
+.species-badge {
+    display: inline-block;
+    padding: 0.15rem 0.45rem;
+    border-radius: 0.25rem;
+    background: color-mix(in srgb, var(--colour-accent, #2f6f5e) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--colour-accent, #2f6f5e) 35%, transparent);
+}
+
+#species_filter {
+    margin-bottom: 0.35rem;
+}

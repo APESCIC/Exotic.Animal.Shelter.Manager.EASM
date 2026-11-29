@@ -14,6 +14,12 @@
                     @if ($animal->identifying_code) · {{ $animal->identifying_code }}@endif
                     @if ($animal->isPubliclyAdoptable()) · Available for adoption @endif
                 </p>
+                @php $speciesBadges = \App\Support\SpeciesGuidance::badgesForName($animal->species); @endphp
+                <p class="species-guidance" aria-label="Species guidance">
+                    <span class="species-badge">CITES: <strong>{{ $speciesBadges['cites'] }}</strong></span>
+                    <span class="species-badge">GB annex: <strong>{{ $speciesBadges['annex'] }}</strong></span>
+                    <span class="species-badge">DWA: <strong>{{ $speciesBadges['dwa'] }}</strong></span>
+                </p>
             </div>
         </div>
         @if (auth()->user()?->role?->canManageAnimals())

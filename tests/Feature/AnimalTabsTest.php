@@ -14,6 +14,7 @@ use App\Models\Enclosure;
 use App\Models\MedicalRecord;
 use App\Models\Movement;
 use App\Models\User;
+use Database\Seeders\LookupSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
@@ -28,9 +29,9 @@ class AnimalTabsTest extends TestCase
     public static function tabs(): array
     {
         return [
-            'overview' => [AnimalTab::Overview, ['Date of birth', 'Tab Colour'], ['Tab Ivermectin', 'Tab Pellets', 'Tab Bright']],
-            'health' => [AnimalTab::Health, ['Tab Ivermectin', 'Add medical record'], ['Tab Pellets', 'Tab Bright']],
-            'husbandry' => [AnimalTab::Husbandry, ['Tab Pellets', 'ENC-77', 'Add diet'], ['Tab Ivermectin']],
+            'overview' => [AnimalTab::Overview, ['Date of birth', 'Tab Colour'], ['Tab Ivermectin', 'Prepared mix', 'Tab Bright']],
+            'health' => [AnimalTab::Health, ['Tab Ivermectin', 'Add medical record'], ['Prepared mix', 'Tab Bright']],
+            'husbandry' => [AnimalTab::Husbandry, ['Prepared mix', 'ENC-77', 'Add diet'], ['Tab Ivermectin']],
             'movements' => [AnimalTab::Movements, ['Tab intake reason', 'Record movement'], ['Tab Ivermectin']],
             'legal' => [AnimalTab::Legal, ['Appendix II', 'DWA-TAB-1'], ['Tab Ivermectin']],
             'media' => [AnimalTab::Media, ['tab-photo.jpg', 'Upload media'], ['Tab Ivermectin']],
@@ -98,6 +99,7 @@ class AnimalTabsTest extends TestCase
 
     public function test_actions_return_to_the_matching_tab(): void
     {
+        $this->seed(LookupSeeder::class);
         $animal = Animal::factory()->create();
         $staff = User::factory()->staff()->create();
 
@@ -106,7 +108,7 @@ class AnimalTabsTest extends TestCase
             ->assertRedirect(AnimalTab::Health->url($animal));
 
         $this->actingAs($staff)
-            ->post(route('animals.diets.store', $animal), ['name' => 'Crickets'])
+            ->post(route('animals.diets.store', $animal), ['name' => 'Insects'])
             ->assertRedirect(AnimalTab::Husbandry->url($animal));
 
         $this->actingAs($staff)
@@ -144,6 +146,8 @@ class AnimalTabsTest extends TestCase
 
     private function animalWithRecords(): Animal
     {
+        $this->seed(LookupSeeder::class);
+
         $animal = Animal::factory()->create([
             'colour' => 'Tab Colour',
             'enclosure_id' => Enclosure::factory()->create(['name' => 'ENC-77'])->id,
@@ -152,7 +156,7 @@ class AnimalTabsTest extends TestCase
         ]);
 
         MedicalRecord::factory()->for($animal)->create(['name' => 'Tab Ivermectin', 'notes' => null]);
-        Diet::factory()->for($animal)->create(['name' => 'Tab Pellets', 'details' => null]);
+        Diet::factory()->for($animal)->create(['name' => 'Prepared mix', 'details' => null]);
         Movement::factory()->for($animal)->create(['type' => MovementType::Intake, 'reason' => 'Tab intake reason', 'notes' => null]);
         AnimalMedia::factory()->for($animal)->create(['original_name' => 'tab-photo.jpg']);
         DiaryTask::factory()->for($animal)->create(['title' => 'Tab weigh-in', 'body' => null]);
