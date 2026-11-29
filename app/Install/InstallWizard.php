@@ -177,12 +177,29 @@ class InstallWizard
         ]);
 
         $this->state->markInstalled();
-        Session::forget([self::SESSION_DATABASE, self::SESSION_DETAILS]);
+
+        $redirect = url('/');
+        $message = 'Installation complete.';
+
+        if ($oidcPending) {
+            // Keep install.details so the OIDC callback can create the first admin.
+            Session::forget([self::SESSION_DATABASE]);
+            config([
+                'easm.oidc.enabled' => true,
+                'easm.oidc.discovery_url' => (string) ($details['oidc_discovery_url'] ?? ''),
+                'easm.oidc.client_id' => (string) ($details['oidc_client_id'] ?? ''),
+                'easm.oidc.client_secret' => (string) ($details['oidc_client_secret'] ?? ''),
+            ]);
+            $redirect = url('/auth/cloudron');
+            $message = 'Installation complete. Sign in with Cloudron to create the first admin.';
+        } else {
+            Session::forget([self::SESSION_DATABASE, self::SESSION_DETAILS]);
+        }
 
         return [
             'ok' => true,
-            'message' => 'Installation complete.',
-            'redirect' => url('/'),
+            'message' => $message,
+            'redirect' => $redirect,
         ];
     }
 
