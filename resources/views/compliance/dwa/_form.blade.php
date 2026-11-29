@@ -4,8 +4,8 @@
 <label for="issuing_authority">Issuing council</label>
 <input id="issuing_authority" type="text" name="issuing_authority" value="{{ old('issuing_authority', $licence->issuing_authority) }}" required maxlength="255" placeholder="Bristol City Council">
 
-<label for="species_covered">Species covered</label>
-<textarea id="species_covered" name="species_covered" maxlength="2000">{{ old('species_covered', $licence->species_covered) }}</textarea>
+<x-species-picker :current="old('species_covered', $licence->species_covered)" field="species_covered" label="Species covered" :required="false" :show-badges="false" />
+<p class="hint">Pick from the shared species list, or Other to type a coverage note.</p>
 
 <label for="conditions">Conditions</label>
 <textarea id="conditions" name="conditions" maxlength="10000" rows="6">{{ old('conditions', $licence->conditions) }}</textarea>

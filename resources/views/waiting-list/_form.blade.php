@@ -13,8 +13,7 @@
 </select>
 <p class="hint">Urgent: animal welfare at risk or a deadline (eviction, owner in hospital). High: needs a place within weeks.</p>
 
-<label for="species">Species</label>
-<input id="species" type="text" name="species" value="{{ old('species', $entry->species) }}" required maxlength="255" placeholder="Free text, e.g. Burmese python, Sulcata tortoise">
+<x-species-picker :current="old('species', $entry->species)" />
 
 <label for="person_id">Contact</label>
 <select id="person_id" name="person_id">

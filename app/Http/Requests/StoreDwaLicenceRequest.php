@@ -3,10 +3,12 @@
 namespace App\Http\Requests;
 
 use App\Models\DwaLicence;
+use App\Support\SpeciesForm;
 use Carbon\Exceptions\InvalidFormatException;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Carbon;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Validator;
 
 class StoreDwaLicenceRequest extends FormRequest
 {
@@ -23,6 +25,8 @@ class StoreDwaLicenceRequest extends FormRequest
         return [
             'licence_number' => ['required', 'string', 'max:255'],
             'issuing_authority' => ['required', 'string', 'max:255'],
+            'species_pick' => ['nullable', 'string', 'max:255'],
+            'species_other' => ['nullable', 'string', 'max:2000'],
             'species_covered' => ['nullable', 'string', 'max:2000'],
             'conditions' => ['nullable', 'string', 'max:10000'],
             'issued_on' => ['nullable', 'date', 'before_or_equal:today'],
@@ -33,12 +37,19 @@ class StoreDwaLicenceRequest extends FormRequest
         ];
     }
 
+    public function withValidator(Validator $validator): void
+    {
+        $validator->after(fn (Validator $v) => SpeciesForm::validatePick($v, $this));
+    }
+
     /**
      * New licences default to the same calendar date two years after issue (DWA Act 1976 s.1(3));
      * edits never change an existing expiry.
      */
     protected function prepareForValidation(): void
     {
+        SpeciesForm::prepare($this, 'species_covered');
+
         if (! $this->routeIs('compliance.dwa.store') || $this->filled('expires_on') || ! $this->filled('issued_on')) {
             return;
         }

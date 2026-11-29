@@ -11,8 +11,7 @@
         @endforeach
     </select>
 
-    <label for="species">Species</label>
-    <input id="species" name="species" type="text" value="{{ old('species', $report->species) }}" required placeholder="Free-text exotic species">
+    <x-species-picker :current="old('species', $report->species)" />
 
     <label for="colour">Colour</label>
     <input id="colour" name="colour" type="text" value="{{ old('colour', $report->colour) }}">
