@@ -42,6 +42,7 @@ class LayoutTest extends TestCase
 
         $parameters = [
             'animal' => $animal,
+            'user' => User::factory()->staff()->create(),
             'medicalRecord' => MedicalRecord::factory()->for($animal)->create(),
             'observation' => AnimalObservation::factory()->for($animal)->create(),
             'observationType' => ObservationType::factory()->create(),
