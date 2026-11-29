@@ -65,6 +65,7 @@ Route::post('/install', [InstallerController::class, 'store'])->name('install.st
 Route::get('/install/requirements', [InstallerController::class, 'requirements'])->name('install.requirements');
 Route::post('/install/database', [InstallerController::class, 'database'])->name('install.database');
 Route::post('/install/details', [InstallerController::class, 'details'])->name('install.details');
+Route::post('/install/oidc-discovery', [InstallerController::class, 'oidcDiscovery'])->name('install.oidc-discovery');
 Route::post('/install/migrate', [InstallerController::class, 'migrate'])->name('install.migrate');
 Route::post('/install/finish', [InstallerController::class, 'finish'])->name('install.finish');
 

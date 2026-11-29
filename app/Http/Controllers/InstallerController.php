@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Auth\Oidc\OidcDiscovery;
 use App\Http\Requests\InstallDatabaseRequest;
 use App\Http\Requests\InstallDetailsRequest;
 use App\Http\Requests\InstallRequest;
@@ -11,6 +12,7 @@ use App\Install\Installer;
 use App\Install\InstallWizard;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 use Throwable;
 
@@ -19,7 +21,7 @@ class InstallerController extends Controller
     /**
      * Show the first-run installer wizard.
      */
-    public function show(CloudronDatabase $cloudron): View
+    public function show(CloudronDatabase $cloudron, OidcDiscovery $oidc): View
     {
         return view('installer', [
             'timezones' => timezone_identifiers_list(),
@@ -37,14 +39,36 @@ class InstallerController extends Controller
                 'database' => (string) config('database.connections.mysql.database', 'easm'),
                 'username' => (string) config('database.connections.mysql.username', 'root'),
             ],
+            'oidcSuggestedDiscovery' => $cloudron->available() ? $oidc->suggestedUrl() : '',
+            'oidcCallbackUrl' => $oidc->callbackUrl(),
             'routes' => [
                 'requirements' => route('install.requirements'),
                 'database' => route('install.database'),
                 'details' => route('install.details'),
+                'oidcDiscovery' => route('install.oidc-discovery'),
                 'migrate' => route('install.migrate'),
                 'finish' => route('install.finish'),
                 'store' => route('install.store'),
             ],
+        ]);
+    }
+
+    public function oidcDiscovery(Request $request, OidcDiscovery $oidc): JsonResponse
+    {
+        $request->validate([
+            'discovery_url' => ['required', 'string', 'max:500'],
+        ]);
+
+        try {
+            $document = $oidc->fetch((string) $request->input('discovery_url'));
+        } catch (Throwable $e) {
+            return response()->json(['ok' => false, 'message' => $e->getMessage()], 422);
+        }
+
+        return response()->json([
+            'ok' => true,
+            'message' => 'Discovery document looks valid.',
+            'issuer' => $document['issuer'],
         ]);
     }
 
