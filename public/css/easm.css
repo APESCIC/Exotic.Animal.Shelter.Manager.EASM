@@ -1888,6 +1888,18 @@ button.m-button {
     border-color: #b45309;
 }
 
+.bulk-obs-filters {
+    margin-bottom: var(--space-4);
+}
+
+.bulk-obs-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    margin: var(--space-3) 0;
+}
+
 .bulk-obs-scroll {
     margin: var(--space-4) 0;
     overflow-x: auto;
@@ -1897,6 +1909,20 @@ button.m-button {
 
 .bulk-obs-table {
     min-width: 20rem;
+    border-collapse: collapse;
+}
+
+.bulk-obs-table th,
+.bulk-obs-table td {
+    padding: 0.4rem 0.5rem;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.bulk-obs-table th:nth-child(2),
+.bulk-obs-table td:nth-child(2) {
+    white-space: normal;
+    min-width: 8rem;
 }
 
 .bulk-obs-table select,
@@ -1905,6 +1931,23 @@ button.m-button {
     min-width: 5.5rem;
     max-width: 9rem;
     font-size: 0.9rem;
+}
+
+@media (max-width: 40rem) {
+    .bulk-obs-table {
+        font-size: 0.85rem;
+    }
+
+    .bulk-obs-table select,
+    .bulk-obs-table input[type="text"] {
+        min-width: 4.5rem;
+        max-width: 7rem;
+        font-size: 0.85rem;
+    }
+
+    .bulk-obs-table .check {
+        font-size: 0.8rem;
+    }
 }
 
 .species-guidance {

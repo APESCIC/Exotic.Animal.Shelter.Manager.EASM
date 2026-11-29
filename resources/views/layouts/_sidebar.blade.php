@@ -32,6 +32,14 @@
         ],
     ];
 
+    if ($role?->canRecordObservations()) {
+        array_splice($groups['Care'], 1, 0, [[
+            'label' => 'Daily observations',
+            'route' => 'observations.bulk',
+            'active' => ['observations.*'],
+        ]]);
+    }
+
     $groups['Compliance'] = [
         ['label' => 'DWA licences', 'route' => 'compliance.dwa.index', 'active' => ['compliance.dwa.*']],
     ];
