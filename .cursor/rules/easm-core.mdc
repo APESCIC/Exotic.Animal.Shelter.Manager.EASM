@@ -11,7 +11,7 @@ Durable facts and commands live in `AGENTS.md`. Shipping detail is `docs/shippin
 
 - Run the live preview gate with the `local-setup` skill, and again after every branch switch. Do not edit, install or commit until both sites have loaded in Cursor's browser and you have said "Preview ready, starting work".
 - Laravel Herd on Windows is the only local set-up (`https://easm.test`, PHP 8.3 through FastCGI, MySQL 8.4). Never suggest containers, virtual machines, `php artisan serve`, Laragon or any other local stack.
-- Ask before running migrations or changing Herd's sites, services or `.env`.
+- Additive local migrations run automatically via `scripts\preview.ps1` / `scripts\local-ready.ps1` when `APP_ENV=local`. Ask before `migrate:fresh` / `demo:reset`, changing Herd's sites, services or `.env`.
 
 ## Ship once (by version number)
 

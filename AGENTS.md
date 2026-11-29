@@ -27,8 +27,9 @@ Laravel Herd on Windows is the only local set-up. Use fake demo data only ([docs
 | Clone | `C:\Users\BambieMurphy\Documents\GitHub\Exotic.Animal.Shelter.Manager.EASM` |
 | Herd site | `easm` (linked and secured; PHP 8.3 isolated, through FastCGI) |
 | Preview URL | `https://easm.test`, with live reload at <https://easm.test:5176> |
-| Preview command | `scripts\preview.ps1` (starts Browsersync, `npm run dev`, on Herd's Node 22) |
-| Live reload port | 5176 (Browsersync with Herd's certificate from `bs-config.cjs`; EASM has no Vite) |
+| Preview command | `scripts\preview.ps1` (starts Browsersync, `npm run dev`, on Herd's Node 22; runs `scripts\local-ready.ps1`) |
+| Local ready | `scripts\local-ready.ps1` — when `APP_ENV=local`, installs stale deps and applies pending additive migrations (`migrate --force`); also run after milestone close-out (`git switch main` + repo-sync) so the next version is not blocked |
+| Live reload port | 5176 (Browsersync with Herd's certificate from `bs-config.cjs`; EASM has no Vite)
 | Env file | `.env.herd.example`, copied to `.env` by `scripts\herd-setup.ps1`; existing `.env` gets missing `QA_LOGIN_*` / `DEV_AUTO_*` keys merged in (never overwritten; key names only in git) |
 | Database | MySQL, `easm_local` by default (Herd MySQL 8.4 on 127.0.0.1:3306, `root`, empty password) |
 | Mail | Herd mail catcher (`MAIL_MAILER=smtp`, `MAIL_HOST=127.0.0.1`, `MAIL_PORT=2525`) |
@@ -46,6 +47,7 @@ Laravel Herd on Windows is the only local set-up. Use fake demo data only ([docs
 - The tests use SQLite in memory (`phpunit.xml`), so they need no local database.
 - Herd's status table can show MySQL as `error` while it is listening on 3306; `scripts\preview.ps1` checks the port instead.
 - Stop Herd's own `php artisan serve` / `dev` stack for this site if it is running; `scripts\preview.ps1` owns live reload.
+- Additive local migrations run automatically via `preview.ps1` / `local-ready.ps1` when `APP_ENV=local`. Ask before `migrate:fresh`, `demo:reset`, changing Herd's sites/services, or editing `.env`.
 - Debug with Herd: `herd site:info`, `herd site:error`, `herd logs:read`, `herd mail:wait`, `herd insights:analyze`.
 
 ## Tests and checks

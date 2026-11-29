@@ -86,6 +86,7 @@ gh run watch <id> --exit-status
 1. `composer milestone:status -- vX.Y.Z`. It lists any open issues and refuses (exit 1) while one is open. If it refuses, list those issues and stop: never close a milestone with open issues.
 2. Post the **Release summary** comment on the Epic (see [reports.md](reports.md)). Close any "[Task] Ship the milestone" issue with the same summary, then the Epic, then the milestone: `gh api -X PATCH repos/APESCIC/Exotic.Animal.Shelter.Manager.EASM/milestones/<number> -f state=closed`.
 3. Merge `origin/main` into `dependencies`.
+4. `git switch main`, run Cursor's `repo-sync`, then `powershell -NoProfile -ExecutionPolicy Bypass -File scripts\local-ready.ps1` so the next version's preview gate is not blocked by pending local migrations.
 
 ## The ship gate
 
