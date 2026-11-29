@@ -68,6 +68,7 @@ class DemoSeeder extends Seeder
 
         $this->call(DevUserSeeder::class);
         $this->call(LookupSeeder::class);
+        $this->call(LookupCsvSeeder::class);
 
         $settings = [
             'organisation_name' => 'Demo Exotic Rescue (fake data)',

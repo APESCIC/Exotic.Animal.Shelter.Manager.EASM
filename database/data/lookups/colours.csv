@@ -1,0 +1,83 @@
+colour,applies_to,notes
+Unknown,all,Existing EASM seed value (LookupSeeder)
+Normal,all,Existing EASM seed value (LookupSeeder); wild-type colour. Kept as 'Normal' so #257's existing values stay unchanged
+Mixed,all,Existing EASM seed value (LookupSeeder)
+Patterned,all,Existing EASM seed value (LookupSeeder); consider replacing with a specific pattern
+Black,all,
+White,all,
+Grey,all,Existing EASM seed value (LookupSeeder)
+Silver,all,
+Charcoal,all,
+Brown,all,
+Chocolate,all,
+Tan,all,
+Beige,all,
+Cream,all,
+Sandy,all,
+Fawn,all,
+Cinnamon,all,
+Copper,all,
+Gold,all,
+Yellow,all,Existing EASM seed value (LookupSeeder)
+Orange,all,Existing EASM seed value (LookupSeeder)
+Red,all,Existing EASM seed value (LookupSeeder)
+Pink,all,
+Lavender / purple,all,
+Blue,all,
+Turquoise,all,
+Green,all,Existing EASM seed value (LookupSeeder)
+Olive,all,
+Multicoloured,all,
+Black and white,all,
+Black and yellow,all,
+"Red, black and yellow (tricolour)",reptile,Milk/king snake style banding
+Albino,all,"Existing EASM seed value (LookupSeeder); lacks melanin, pink/red eyes"
+Leucistic,all,"Reduced pigment of all types, dark eyes"
+Melanistic,all,Excess dark pigment
+Hypomelanistic (hypo),reptile,Reduced dark pigment
+Amelanistic (amel),reptile,No black pigment
+Anerythristic (anery),reptile,No red pigment
+Axanthic,all,Existing EASM seed value (LookupSeeder); no yellow pigment
+Translucent,reptile,
+Lutino,bird,Yellow with red eyes
+Pied / piebald,all,"Patches of unpigmented skin, scales or feathers"
+Banded,all,
+Striped,all,
+Spotted,all,
+Blotched,reptile,
+Reticulated,reptile,Net-like pattern
+Mottled,all,
+Speckled,all,
+Brindle,mammal,
+Tiger / barred,all,
+Patternless,reptile,
+Harlequin,reptile,Crested gecko pattern
+Flame,reptile,Crested gecko pattern
+Dalmatian,all,Spotted pattern
+Calico,all,
+Bicolour,all,
+Tricolour,all,
+Aberrant,reptile,Irregular version of normal pattern
+Agouti,mammal,"Banded hairs, wild colouring"
+Salt and pepper,mammal,African pygmy hedgehog standard
+Pinto,mammal,
+Sable,mammal,
+Roan,mammal,
+Hooded,mammal,Rat marking
+Ticked,mammal,
+Opaline,bird,Budgerigar/lovebird variety
+Pearl,bird,Cockatiel variety
+Spangle,bird,Budgerigar variety
+Cobalt,bird,
+Mauve,bird,
+Violet,bird,
+Skyblue,bird,
+Whiteface,bird,Cockatiel variety
+Cinnamon (bird),bird,Brown-toned melanin in birds
+Leucistic (axolotl),amphibian,Pink-white with dark eyes
+Golden albino,amphibian,
+Melanoid,amphibian,
+Iridescent / metallic,fish,
+Calico (fish),fish,Goldfish/koi patterning
+Rose / salmon,invertebrate,e.g. Chilean rose tarantula
+Blue-black,invertebrate,

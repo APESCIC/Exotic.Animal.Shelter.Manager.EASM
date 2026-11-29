@@ -26,6 +26,7 @@ class LookupValue extends Model
         'description',
         'sort_order',
         'active',
+        'applies_to_species_value_id',
     ];
 
     /**
@@ -53,6 +54,16 @@ class LookupValue extends Model
     public function speciesAttribute(): HasOne
     {
         return $this->hasOne(SpeciesAttribute::class);
+    }
+
+    /**
+     * For breed/morph values: the species this applies to (null = any species).
+     *
+     * @return BelongsTo<LookupValue, $this>
+     */
+    public function appliesToSpecies(): BelongsTo
+    {
+        return $this->belongsTo(self::class, 'applies_to_species_value_id');
     }
 
     /**
