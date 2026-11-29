@@ -4,6 +4,8 @@ namespace App\Http\Requests;
 
 use App\Enums\AnimalSex;
 use App\Enums\CitesAnnex;
+use App\Enums\WildlifeSource;
+use App\Support\WildlifeTrade;
 use App\Enums\CustomFieldType;
 use App\Enums\UserRole;
 use App\Models\Animal;
@@ -41,7 +43,12 @@ class StoreAnimalRequest extends FormRequest
             'date_of_birth' => ['nullable', 'date'],
             'age_years' => ['nullable', 'integer', 'min:0', 'max:200'],
             'colour' => ['nullable', 'string', 'max:255', Rule::in(LookupField::allowedNames('colour', $animal?->colour))],
+            'body_covering' => ['nullable', 'string', 'max:255', Rule::in(LookupField::allowedNames('body_covering', $animal?->body_covering))],
+            'subspecies_or_population' => ['nullable', 'string', 'max:255'],
+            'wildlife_source' => ['nullable', Rule::enum(WildlifeSource::class)],
+            'hybrid_generation' => ['nullable', 'string', 'max:32'],
             'identifying_code' => ['nullable', 'string', 'max:255'],
+            'microchip_or_ring' => ['nullable', 'string', 'max:255'],
             'flags' => ['nullable', 'array'],
             'flags.*' => ['string', 'max:255', Rule::in(LookupField::allowedNames('flags', $animal?->flags))],
             'location' => ['nullable', 'string', 'max:255'],
@@ -158,7 +165,13 @@ class StoreAnimalRequest extends FormRequest
             ? trim((string) $this->input('species_other', ''))
             : ($pick !== '' ? trim($pick) : trim((string) $this->input('species', '')));
 
-        $this->merge([
+        $isCreate = ! $this->route('animal') instanceof Animal;
+        $annexDefault = null;
+        if ($isCreate && ! $this->filled('cites_annex') && $species !== '') {
+            $annexDefault = WildlifeTrade::defaultCitesAnnex($species)?->value;
+        }
+
+        $merge = [
             'non_shelter' => $this->boolean('non_shelter'),
             'is_adoptable' => $this->boolean('is_adoptable'),
             'cites_exempt_annex_x' => $this->boolean('cites_exempt_annex_x'),
@@ -166,9 +179,20 @@ class StoreAnimalRequest extends FormRequest
             'species' => $species,
             'breed_type' => $this->blankToNull('breed_type'),
             'colour' => $this->blankToNull('colour'),
+            'body_covering' => $this->blankToNull('body_covering'),
+            'subspecies_or_population' => $this->blankToNull('subspecies_or_population'),
+            'hybrid_generation' => $this->blankToNull('hybrid_generation'),
+            'microchip_or_ring' => $this->blankToNull('microchip_or_ring'),
+            'wildlife_source' => $this->blankToNull('wildlife_source'),
             'entry_reason' => $this->blankToNull('entry_reason'),
             'death_reason' => $this->blankToNull('death_reason'),
-        ]);
+        ];
+
+        if ($annexDefault !== null) {
+            $merge['cites_annex'] = $annexDefault;
+        }
+
+        $this->merge($merge);
     }
 
     private function blankToNull(string $key): ?string

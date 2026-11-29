@@ -1,6 +1,10 @@
 @php
     use App\Enums\AnimalSex;
     use App\Enums\CitesAnnex;
+    use App\Enums\WildlifeSource;
+    use App\Support\SpeciesGuidance;
+    use App\Support\WildlifeTrade;
+    $showWildlife = WildlifeTrade::speciesHasWildlifeListingByName(old('species', $animal->species));
 @endphp
 
 <fieldset>
@@ -27,6 +31,9 @@
                 data-cites="{{ $option['cites'] }}"
                 data-annex="{{ $option['annex'] }}"
                 data-dwa="{{ $option['dwa'] }}"
+                data-default-annex="{{ $option['default_annex'] ?? '' }}"
+                data-split-annex="{{ $option['split_annex'] ?? '' }}"
+                data-wildlife-listing="{{ ! empty($option['wildlife_listing']) ? '1' : '0' }}"
                 data-scientific="{{ $option['scientific_name'] }}"
                 @selected($speciesPick === $option['name'])
             >
@@ -80,6 +87,16 @@
     <label for="age_years">Age (years)</label>
     <input id="age_years" name="age_years" type="number" min="0" max="200" value="{{ old('age_years', $animal->age_years) }}">
 
+    <label for="body_covering">Body covering</label>
+    <select id="body_covering" name="body_covering">
+        <option value="">— Not set —</option>
+        @foreach (($lookupOptions['body_covering'] ?? collect()) as $option)
+            <option value="{{ $option->name }}" @selected(old('body_covering', $animal->body_covering) === $option->name)>
+                {{ $option->name }}@if (! $option->active) (retired)@endif
+            </option>
+        @endforeach
+    </select>
+
     <label for="colour">Colour</label>
     <select id="colour" name="colour">
         <option value="">— Not set —</option>
@@ -92,6 +109,35 @@
 
     <label for="identifying_code">Identifying code</label>
     <input id="identifying_code" name="identifying_code" type="text" value="{{ old('identifying_code', $animal->identifying_code) }}">
+
+    <label for="microchip_or_ring">Microchip or ring</label>
+    <input id="microchip_or_ring" name="microchip_or_ring" type="text" value="{{ old('microchip_or_ring', $animal->microchip_or_ring) }}" maxlength="255">
+</fieldset>
+
+<fieldset id="wildlife_trade_fields" data-wildlife-trade @if (! $showWildlife) hidden @endif>
+    <legend>Wildlife trade details</legend>
+    <p id="split_annex_rule" class="hint" @if (! WildlifeTrade::speciesHasWildlifeListingByName(old('species', $animal->species)) || ! (SpeciesGuidance::attributesForName(old('species', $animal->species))?->isSplitListedAnnex())) hidden @endif>
+        GB annex rule: <strong id="split_annex_rule_text">{{ SpeciesGuidance::attributesForName(old('species', $animal->species))?->annexBadge() }}</strong>
+        — choose the annex that applies to this animal.
+    </p>
+
+    <label for="subspecies_or_population">Subspecies or population of origin</label>
+    <input id="subspecies_or_population" name="subspecies_or_population" type="text" value="{{ old('subspecies_or_population', $animal->subspecies_or_population) }}" maxlength="255" placeholder="e.g. B. c. occidentalis">
+
+    <label for="wildlife_source">Source</label>
+    <select id="wildlife_source" name="wildlife_source">
+        <option value="">— Not set —</option>
+        @foreach (WildlifeSource::cases() as $source)
+            <option value="{{ $source->value }}" @selected(old('wildlife_source', $animal->wildlife_source?->value) === $source->value)>{{ $source->label() }}</option>
+        @endforeach
+    </select>
+
+    <label for="hybrid_generation">Hybrid generation</label>
+    <input id="hybrid_generation" name="hybrid_generation" type="text" value="{{ old('hybrid_generation', $animal->hybrid_generation) }}" maxlength="32" placeholder="e.g. F1">
+
+    <p id="dwa_generation_hint" class="hint" @if ($animal->suggestedDwaDisplay() === null) hidden @endif>
+        DWA guidance from generation: <strong id="dwa_generation_hint_text">{{ $animal->suggestedDwaDisplay() ?? '' }}</strong>
+    </p>
 </fieldset>
 
 <fieldset>
@@ -110,8 +156,8 @@
     </select>
     <p class="hint">Manage the list under <a href="{{ route('enclosures.index') }}">Enclosures</a>. You can place an animal in a full enclosure; EASM shows a warning.</p>
 
-    <label for="cites_annex">CITES Annex</label>
-    <select id="cites_annex" name="cites_annex">
+    <label for="cites_annex">GB wildlife trade annex</label>
+    <select id="cites_annex" name="cites_annex" data-annex-select>
         <option value="">— Not recorded —</option>
         @foreach (CitesAnnex::cases() as $annex)
             <option value="{{ $annex->value }}" @selected(old('cites_annex', $animal->cites_annex?->value) === $annex->value)>{{ $annex->label() }}</option>

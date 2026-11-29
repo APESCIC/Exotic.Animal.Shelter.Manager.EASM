@@ -510,6 +510,13 @@
         var otherWrap = document.getElementById('species_other_wrap');
         var otherInput = document.getElementById('species_other');
         var guidance = document.getElementById('species_guidance');
+        var annexSelect = document.querySelector('[data-annex-select]');
+        var wildlifeFields = document.getElementById('wildlife_trade_fields');
+        var splitRule = document.getElementById('split_annex_rule');
+        var splitRuleText = document.getElementById('split_annex_rule_text');
+        var dwaHint = document.getElementById('dwa_generation_hint');
+        var dwaHintText = document.getElementById('dwa_generation_hint_text');
+        var hybridInput = document.getElementById('hybrid_generation');
         var allOptions = Array.prototype.slice.call(select.options);
 
         function setBadge(key, value) {
@@ -522,17 +529,69 @@
             }
         }
 
+        function refreshWildlifeFields(option) {
+            var show = option && option.getAttribute('data-wildlife-listing') === '1';
+            if (wildlifeFields) {
+                wildlifeFields.hidden = !show;
+            }
+            if (splitRule && splitRuleText) {
+                var split = option ? option.getAttribute('data-split-annex') : '';
+                if (split) {
+                    splitRule.hidden = false;
+                    splitRuleText.textContent = split;
+                } else {
+                    splitRule.hidden = true;
+                }
+            }
+        }
+
+        function maybeDefaultAnnex(option) {
+            if (!annexSelect || !option || annexSelect.dataset.userTouched === '1') {
+                return;
+            }
+            var letter = option.getAttribute('data-default-annex');
+            if (letter) {
+                annexSelect.value = letter;
+            }
+        }
+
+        function refreshDwaGenerationHint() {
+            if (!dwaHint || !dwaHintText || !hybridInput) {
+                return;
+            }
+            var option = select.options[select.selectedIndex];
+            var species = option && option.value !== '__other__' ? option.value : '';
+            var gen = (hybridInput.value || '').trim().toUpperCase();
+            if (!species || species.toLowerCase().indexOf('savannah cat') === -1 || !gen) {
+                dwaHint.hidden = true;
+                return;
+            }
+            if (gen === 'F1') {
+                dwaHintText.textContent = 'yes';
+                dwaHint.hidden = false;
+            } else if (/^F([2-9]|\d{2,})\+?$/.test(gen)) {
+                dwaHintText.textContent = 'no';
+                dwaHint.hidden = false;
+            } else {
+                dwaHint.hidden = true;
+            }
+        }
+
         function refreshGuidance() {
             var option = select.options[select.selectedIndex];
             if (!option || option.value === '' || option.value === '__other__') {
                 setBadge('cites', 'not checked');
                 setBadge('annex', 'not checked');
                 setBadge('dwa', 'not checked');
+                refreshWildlifeFields(null);
                 return;
             }
             setBadge('cites', option.getAttribute('data-cites'));
             setBadge('annex', option.getAttribute('data-annex'));
             setBadge('dwa', option.getAttribute('data-dwa'));
+            refreshWildlifeFields(option);
+            maybeDefaultAnnex(option);
+            refreshDwaGenerationHint();
         }
 
         function refreshOther() {
@@ -547,6 +606,16 @@
         }
 
         select.addEventListener('change', refreshOther);
+
+        if (annexSelect) {
+            annexSelect.addEventListener('change', function () {
+                annexSelect.dataset.userTouched = '1';
+            });
+        }
+
+        if (hybridInput) {
+            hybridInput.addEventListener('input', refreshDwaGenerationHint);
+        }
 
         if (filter) {
             filter.addEventListener('input', function () {

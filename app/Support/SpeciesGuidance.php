@@ -38,6 +38,9 @@ class SpeciesGuidance
             'cites' => $attr?->citesBadge() ?? 'not checked',
             'annex' => $attr?->annexBadge() ?? 'not checked',
             'dwa' => $attr?->dwaBadge() ?? 'not checked',
+            'default_annex' => $attr?->singleLetterAnnex() ?? '',
+            'split_annex' => $attr?->isSplitListedAnnex() ? ($attr->annexBadge()) : '',
+            'wildlife_listing' => $attr !== null && WildlifeTrade::speciesHasWildlifeListing($attr),
             'active' => $value->active,
         ];
     }

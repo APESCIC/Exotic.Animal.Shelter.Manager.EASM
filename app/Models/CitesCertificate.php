@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\Article10Scope;
 use App\Enums\CitesCertificateType;
 use Carbon\CarbonInterface;
 use Database\Factories\CitesCertificateFactory;
@@ -31,6 +32,7 @@ class CitesCertificate extends Model
     protected $fillable = [
         'animal_id',
         'type',
+        'article10_scope',
         'certificate_number',
         'issued_on',
         'notes',
@@ -46,6 +48,7 @@ class CitesCertificate extends Model
     {
         return [
             'type' => CitesCertificateType::class,
+            'article10_scope' => Article10Scope::class,
             'issued_on' => 'date',
         ];
     }
@@ -92,6 +95,12 @@ class CitesCertificate extends Model
 
     public function summary(): string
     {
-        return $this->type->label().' '.$this->certificate_number;
+        $parts = [$this->type->label()];
+        if ($this->type === CitesCertificateType::Article10 && $this->article10_scope !== null) {
+            $parts[] = $this->article10_scope->label();
+        }
+        $parts[] = $this->certificate_number;
+
+        return implode(' ', $parts);
     }
 }
