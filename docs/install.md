@@ -1,6 +1,6 @@
 # Install EASM on a host
 
-How a shelter installs EASM on its own web hosting. **Browser-only shared hosting (cPanel / Plesk File Manager):** start with [INSTALL.md](../INSTALL.md). **Upgrades:** [UPGRADING.md](../UPGRADING.md). **Cloudron LAMP:** [hosting/cloudron-lamp.md](hosting/cloudron-lamp.md). Developing EASM locally is different: see [Start here in AGENTS.md](../AGENTS.md#start-here). Terms are in the [glossary](glossary.md).
+How a shelter installs EASM on its own web hosting. **Browser-only shared hosting (cPanel / Plesk File Manager):** start with [INSTALL.md](../INSTALL.md). **Upgrades:** [UPGRADING.md](../UPGRADING.md). **Cloudron LAMP:** [hosting/cloudron-lamp.md](hosting/cloudron-lamp.md). **Optional Cloudron OIDC:** [hosting/cloudron-oidc.md](hosting/cloudron-oidc.md). Developing EASM locally is different: see [Start here in AGENTS.md](../AGENTS.md#start-here). Terms are in the [glossary](glossary.md).
 
 ## Hosting
 

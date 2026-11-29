@@ -6,7 +6,7 @@ To install it, see [install.md](install.md). For the order features arrive in, s
 
 ## Sign-in and roles
 
-Sign in at `/login` with the admin email and password. Roles are admin, staff, volunteer and readonly. Only admins can open `/admin` and change organisation settings (name, locale, timezone). Successful logins are written to `login_events`. There is no external SSO; sign-in uses EASM's own admin and staff accounts.
+Sign in at `/login` with the admin email and password, or (when enabled) with Cloudron OIDC. Roles are admin, staff, volunteer and readonly. Only admins can open `/admin`, manage users, and change organisation settings (name, locale, timezone). Successful logins are written to `login_events`. See [Cloudron OIDC](hosting/cloudron-oidc.md).
 
 ## Animals and care
 
@@ -103,6 +103,6 @@ Permissions: only **admin** manages lookups and custom-field definitions. **Admi
 
 ## What EASM does not include
 
-- External SSO or a shared sign-in with other APES apps; EASM uses its own local accounts.
+- Shared sign-in with other APES apps beyond optional Cloudron OIDC on this install.
 - Integrations built for specific partner sites, microchip registry updates and automatic social posting. The generic partner feed covers publishing; see [publishing.md](publishing.md).
 - Public lost and found intake forms. Staff lost and found matching already ships.

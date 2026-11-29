@@ -5,7 +5,7 @@
 - Self-hosted PHP/MySQL app for ordinary web hosting. One Composer install step. One shelter per install.
 - Stack: **Laravel + PHP 8 + MySQL/MariaDB**.
 - APES runs its own instance on a Cloudron LAMP app (since v0.6.1), deployed from each release tag by `deploy-cloudron.yml`; the custom Cloudron package was removed in v0.6.3. Nothing about it may change how ordinary hosting installs work.
-- No OIDC or external staff login. Local admin must work on day one on every host. Do **not** copy MyAPES-Account's platform login.
+- Local admin must work on day one on every host. Optional Cloudron OIDC staff sign-in is available from v1.7.0 (off by default; Herd stays local-only). Do **not** copy MyAPES-Account's platform login.
 - Do **not** fork Animal Shelter Manager (ASM / [sheltermanager.com](https://sheltermanager.com)). Use it as a feature baseline only.
 - Species on animal records use the shared lookup list with **Other (type in)** for one-offs; waiting list, lost and found, and DWA forms use the same pattern. Public apply forms stay free-text. Animal records get a **primary photo** plus enclosure/CITES/DWA on #12 (the primary photo does not wait for v0.3 media / #18).
 - Animal control (#24) is municipal ASM; it must **not** block v1.0.0.
