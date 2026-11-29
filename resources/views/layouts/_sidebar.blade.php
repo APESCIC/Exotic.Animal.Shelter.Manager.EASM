@@ -63,6 +63,7 @@
     if ($role?->isAdmin()) {
         $groups['Admin'] = [
             ['label' => 'Administration', 'route' => 'admin.dashboard', 'active' => ['admin.dashboard']],
+            ['label' => 'Users', 'route' => 'admin.users.index', 'active' => ['admin.users.*']],
             ['label' => 'Settings', 'route' => 'admin.settings.edit', 'active' => ['admin.settings.*']],
             ['label' => 'Lookups', 'route' => 'admin.lookups.index', 'active' => ['admin.lookups.*']],
             ['label' => 'Observation types', 'route' => 'admin.observation-types.index', 'active' => ['admin.observation-types.*']],

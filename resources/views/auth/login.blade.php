@@ -107,6 +107,8 @@
             <button type="submit">Sign in</button>
         </form>
 
+        <p class="hint"><a href="{{ route('password.request') }}">Forgot password?</a></p>
+
         @if ($devLogin->enabled())
             @include('qa._panel')
         @endif

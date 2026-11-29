@@ -30,10 +30,20 @@ class LoginController extends Controller
                 ]);
         }
 
-        $request->session()->regenerate();
-
         $user = $request->user();
         assert($user !== null);
+
+        if ($user->isDisabled()) {
+            Auth::logout();
+
+            return back()
+                ->withInput($request->only('email'))
+                ->withErrors([
+                    'email' => 'This account is disabled.',
+                ]);
+        }
+
+        $request->session()->regenerate();
 
         LoginEvent::query()->create([
             'user_id' => $user->id,

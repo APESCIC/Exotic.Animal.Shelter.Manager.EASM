@@ -14,12 +14,15 @@ use App\Http\Controllers\Admin\ReleaseUploadController;
 use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Admin\UnmatchedLookupController;
 use App\Http\Controllers\Admin\UpdaterController;
+use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\AnimalControlCaseController;
 use App\Http\Controllers\AnimalController;
 use App\Http\Controllers\AnimalMediaController;
 use App\Http\Controllers\AnimalObservationController;
 use App\Http\Controllers\ApplicationController;
+use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\ResetPasswordController;
 use App\Http\Controllers\BulkAnimalObservationController;
 use App\Http\Controllers\CitesCertificateController;
 use App\Http\Controllers\CitesRegisterController;
@@ -68,6 +71,10 @@ Route::post('/install/finish', [InstallerController::class, 'finish'])->name('in
 Route::middleware(RedirectIfAuthenticated::class)->group(function (): void {
     Route::get('/login', [LoginController::class, 'create'])->name('login');
     Route::post('/login', [LoginController::class, 'store'])->name('login.store');
+    Route::get('/forgot-password', [ForgotPasswordController::class, 'create'])->name('password.request');
+    Route::post('/forgot-password', [ForgotPasswordController::class, 'store'])->name('password.email');
+    Route::get('/reset-password/{token}', [ResetPasswordController::class, 'create'])->name('password.reset');
+    Route::post('/reset-password', [ResetPasswordController::class, 'store'])->name('password.update');
 });
 
 Route::post('/logout', [LoginController::class, 'destroy'])
@@ -266,6 +273,11 @@ Route::middleware(['auth', DeduplicateClientRequests::class])->group(function ()
     Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function (): void {
         Route::get('/', DashboardController::class)->name('dashboard');
         Route::get('/about', AboutController::class)->name('about');
+        Route::get('/users', [UserController::class, 'index'])->name('users.index');
+        Route::get('/users/create', [UserController::class, 'create'])->name('users.create');
+        Route::post('/users', [UserController::class, 'store'])->name('users.store');
+        Route::get('/users/{user}/edit', [UserController::class, 'edit'])->name('users.edit');
+        Route::put('/users/{user}', [UserController::class, 'update'])->name('users.update');
         Route::get('/settings', [SettingsController::class, 'edit'])->name('settings.edit');
         Route::put('/settings', [SettingsController::class, 'update'])->name('settings.update');
         Route::get('/observation-types', [ObservationTypeController::class, 'index'])->name('observation-types.index');
