@@ -33,6 +33,15 @@
             <input id="q" name="q" type="text" value="{{ $q }}">
         </div>
         <div>
+            <label for="diet">Current diet</label>
+            <select id="diet" name="diet">
+                <option value="">All diets</option>
+                @foreach ($dietOptions ?? [] as $option)
+                    <option value="{{ $option->name }}" @selected(($diet ?? '') === $option->name)>{{ $option->name }}</option>
+                @endforeach
+            </select>
+        </div>
+        <div>
             <label for="location">Location</label>
             <select id="location" name="location">
                 <option value="">All locations</option>

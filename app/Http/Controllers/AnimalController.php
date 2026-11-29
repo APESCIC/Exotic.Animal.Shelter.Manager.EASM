@@ -38,11 +38,13 @@ class AnimalController extends Controller
         $q = $request->string('q')->toString();
         $location = $request->string('location')->toString();
         $filter = AnimalListFilter::tryFrom($request->string('filter')->toString());
+        $diet = $request->string('diet')->toString();
 
         $query = Animal::query()
             ->with(['latestMovement', 'enclosure'])
             ->search($q !== '' ? $q : null)
-            ->atLocation($location !== '' ? $location : null);
+            ->atLocation($location !== '' ? $location : null)
+            ->withCurrentDiet($diet);
 
         if ($filter !== null) {
             $filter->apply($query);
@@ -63,8 +65,10 @@ class AnimalController extends Controller
         return view('animals.index', [
             'animals' => $animals,
             'locations' => $locations,
+            'dietOptions' => LookupField::options('diet'),
             'q' => $q,
             'location' => $location,
+            'diet' => $diet,
             'filter' => $filter,
         ]);
     }
@@ -246,6 +250,7 @@ class AnimalController extends Controller
             'entry_reason' => LookupField::options('entry_reason', $animal->entry_reason),
             'death_reason' => LookupField::options('death_reason', $animal->death_reason),
             'flags' => LookupField::options('flags', $animal->flags),
+            'body_covering' => LookupField::options('body_covering', $animal->body_covering),
         ];
     }
 

@@ -8,8 +8,15 @@
     };
 @endphp
 
-<label for="name">Name</label>
-<input id="name" type="text" name="name" value="{{ old('name', $diet->name) }}" required maxlength="255" placeholder="e.g. Insectivore mix">
+<label for="name">Diet</label>
+<select id="name" name="name" required>
+    <option value="">— Choose diet —</option>
+    @foreach (($dietOptions ?? collect()) as $option)
+        <option value="{{ $option->name }}" @selected(old('name', $diet->name) === $option->name)>
+            {{ $option->name }}@if (! $option->active) (retired)@endif
+        </option>
+    @endforeach
+</select>
 
 <label for="details">Details</label>
 <textarea id="details" name="details" maxlength="5000">{{ old('details', $diet->details) }}</textarea>
