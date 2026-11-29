@@ -17,6 +17,7 @@ use App\Models\Enclosure;
 use App\Models\ObservationType;
 use App\Services\CustomFieldSync;
 use App\Services\ShelterView;
+use App\Support\BreedGuidance;
 use App\Support\LookupField;
 use App\Support\SpeciesGuidance;
 use Illuminate\Database\Eloquent\Collection;
@@ -87,6 +88,8 @@ class AnimalController extends Controller
             'enclosures' => $this->enclosureOptions(),
             'lookupOptions' => $this->lookupOptionsFor($animal),
             'speciesOptions' => SpeciesGuidance::optionsForForm($animal->species),
+            'breedOptions' => BreedGuidance::optionsForSpecies($animal->species, $animal->breed_type),
+            'breedCatalog' => BreedGuidance::catalog(),
             'customFieldDefinitions' => $this->customFields->formDefinitions(CustomFieldEntity::Animal, newRecord: true),
         ]);
     }
@@ -161,6 +164,8 @@ class AnimalController extends Controller
             'enclosures' => $this->enclosureOptions($animal->enclosure_id),
             'lookupOptions' => $this->lookupOptionsFor($animal),
             'speciesOptions' => SpeciesGuidance::optionsForForm($animal->species),
+            'breedOptions' => BreedGuidance::optionsForSpecies($animal->species, $animal->breed_type),
+            'breedCatalog' => BreedGuidance::catalog(),
             'customFieldDefinitions' => $this->customFields->formDefinitions(CustomFieldEntity::Animal, newRecord: false)
                 ->filter(fn (CustomFieldDefinition $definition): bool => $definition->appliesToSpecies($animal->species))
                 ->values(),

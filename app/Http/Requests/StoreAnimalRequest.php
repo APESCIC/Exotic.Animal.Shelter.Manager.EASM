@@ -8,6 +8,7 @@ use App\Enums\CustomFieldType;
 use App\Enums\UserRole;
 use App\Models\Animal;
 use App\Models\CustomFieldDefinition;
+use App\Support\BreedGuidance;
 use App\Support\LookupField;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -35,7 +36,7 @@ class StoreAnimalRequest extends FormRequest
             'species_pick' => ['nullable', 'string', 'max:255'],
             'species_other' => ['nullable', 'string', 'max:255'],
             'species' => ['required', 'string', 'max:255'],
-            'breed_type' => ['nullable', 'string', 'max:255', Rule::in(LookupField::allowedNames('breed_type', $animal?->breed_type))],
+            'breed_type' => ['nullable', 'string', 'max:255'],
             'sex' => ['required', Rule::enum(AnimalSex::class)],
             'date_of_birth' => ['nullable', 'date'],
             'age_years' => ['nullable', 'integer', 'min:0', 'max:200'],
@@ -63,14 +64,15 @@ class StoreAnimalRequest extends FormRequest
     public function withValidator(Validator $validator): void
     {
         $validator->after(function (Validator $validator): void {
+            $animal = $this->route('animal');
+            $animal = $animal instanceof Animal ? $animal : null;
+
             $pick = (string) $this->input('species_pick', '');
             if ($pick === '__other__') {
                 if (trim((string) $this->input('species_other', '')) === '') {
                     $validator->errors()->add('species_other', 'Type the species name when choosing Other.');
                 }
             } elseif ($pick !== '') {
-                $animal = $this->route('animal');
-                $animal = $animal instanceof Animal ? $animal : null;
                 $allowed = LookupField::allowedNames('species', $animal?->species);
                 if (! in_array($pick, $allowed, true)) {
                     $validator->errors()->add('species_pick', 'Choose a species from the list, or Other (type in).');
@@ -78,6 +80,17 @@ class StoreAnimalRequest extends FormRequest
             }
 
             $species = (string) $this->input('species', '');
+            $breed = $this->input('breed_type');
+            if ($breed !== null && $breed !== '') {
+                $keepCurrent = $animal !== null && strcasecmp((string) $animal->species, $species) === 0
+                    ? $animal->breed_type
+                    : null;
+                $allowedBreeds = BreedGuidance::allowedNames($species, $keepCurrent);
+                if (! in_array($breed, $allowedBreeds, true)) {
+                    $validator->errors()->add('breed_type', 'Choose a breed that fits the selected species.');
+                }
+            }
+
             $isCreate = ! $this->route('animal') instanceof Animal;
 
             $definitions = CustomFieldDefinition::query()

@@ -575,6 +575,58 @@
         refreshOther();
     }
 
+    function initBreedPicker() {
+        var breedSelect = document.querySelector('[data-breed-picker]');
+        var speciesSelect = document.querySelector('[data-species-picker]');
+        var catalogEl = document.getElementById('breed-catalog');
+        var mapEl = document.getElementById('species-id-map');
+        if (!breedSelect || !speciesSelect || !catalogEl || !mapEl) {
+            return;
+        }
+
+        var catalog = [];
+        var speciesMap = {};
+        try {
+            catalog = JSON.parse(catalogEl.textContent || '[]');
+            speciesMap = JSON.parse(mapEl.textContent || '{}');
+        } catch (e) {
+            return;
+        }
+
+        function rebuildBreeds() {
+            var speciesName = speciesSelect.value;
+            var speciesId = speciesMap[speciesName] || null;
+            var previous = breedSelect.value;
+            var keep = previous;
+
+            breedSelect.innerHTML = '';
+            var blank = document.createElement('option');
+            blank.value = '';
+            blank.textContent = '— Not set —';
+            breedSelect.appendChild(blank);
+
+            catalog.forEach(function (row) {
+                var matches = row.species_id === null || row.species_id === '' ||
+                    (speciesId !== null && String(row.species_id) === String(speciesId));
+                if (!matches) {
+                    return;
+                }
+                var opt = document.createElement('option');
+                opt.value = row.name;
+                opt.textContent = row.name;
+                opt.setAttribute('data-species-id', row.species_id === null ? '' : row.species_id);
+                breedSelect.appendChild(opt);
+            });
+
+            var stillValid = Array.prototype.some.call(breedSelect.options, function (opt) {
+                return opt.value === keep && keep !== '';
+            });
+            breedSelect.value = stillValid ? keep : '';
+        }
+
+        speciesSelect.addEventListener('change', rebuildBreeds);
+    }
+
     document.addEventListener('DOMContentLoaded', function () {
         initTheme();
         initNavDrawer();
@@ -586,5 +638,6 @@
         initEnclosureJump();
         initDwaExpiryDefault();
         initSpeciesPicker();
+        initBreedPicker();
     });
 })();

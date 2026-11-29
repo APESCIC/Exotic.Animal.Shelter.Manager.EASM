@@ -46,15 +46,26 @@
     </p>
     <p class="hint">Guidance only (checked 23/11/2026). Not legal status. Sources: docs/legal-checks.md.</p>
 
-    <label for="breed_type">Breed / type</label>
-    <select id="breed_type" name="breed_type">
+    <label for="breed_type">Breed / morph</label>
+    <select id="breed_type" name="breed_type" data-breed-picker>
         <option value="">— Not set —</option>
-        @foreach (($lookupOptions['breed_type'] ?? collect()) as $option)
-            <option value="{{ $option->name }}" @selected(old('breed_type', $animal->breed_type) === $option->name)>
+        @foreach (($breedOptions ?? ($lookupOptions['breed_type'] ?? collect())) as $option)
+            <option
+                value="{{ $option->name }}"
+                data-species-id="{{ $option->applies_to_species_value_id ?? '' }}"
+                @selected(old('breed_type', $animal->breed_type) === $option->name)
+            >
                 {{ $option->name }}@if (! $option->active) (retired)@endif
             </option>
         @endforeach
     </select>
+    <script type="application/json" id="breed-catalog">@json($breedCatalog ?? [])</script>
+    <script type="application/json" id="species-id-map">@json(
+        collect($speciesOptions ?? [])->mapWithKeys(function ($option) {
+            $value = \App\Support\SpeciesGuidance::findByCommonName($option['name'] ?? '');
+            return [$option['name'] => $value?->id];
+        })
+    )</script>
 
     <label for="sex">Sex</label>
     <select id="sex" name="sex" required>

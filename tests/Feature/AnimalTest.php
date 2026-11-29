@@ -27,7 +27,7 @@ class AnimalTest extends TestCase
         $response = $this->actingAs($staff)->post(route('animals.store'), [
             'name' => 'Spike',
             'species' => 'Bearded dragon',
-            'breed_type' => 'Morph',
+            'breed_type' => null,
             'sex' => 'male',
             'date_of_birth' => '2020-05-01',
             'age_years' => 6,
