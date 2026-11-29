@@ -6,11 +6,13 @@ use App\Enums\AnimalTab;
 use App\Enums\ObservationTypeKind;
 use App\Models\Animal;
 use App\Models\AnimalObservation;
+use App\Models\DiaryTask;
 use App\Models\Enclosure;
 use App\Models\LookupList;
 use App\Models\LookupValue;
 use App\Models\ObservationType;
 use App\Models\User;
+use App\Services\ObservationConcernSync;
 use Database\Seeders\ObservationTypeSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
@@ -44,6 +46,61 @@ class StructuredObservationTest extends TestCase
                 'kind' => ObservationTypeKind::FreeText->value,
             ])
             ->assertForbidden();
+    }
+
+    public function test_admin_can_set_sheet_values_and_suppress_blanks(): void
+    {
+        $admin = User::factory()->admin()->create();
+
+        $this->actingAs($admin)
+            ->post(route('admin.observation-types.store'), [
+                'name' => 'Seen',
+                'kind' => ObservationTypeKind::FreeText->value,
+                'sort_order' => 5,
+                'sheet_values' => 'Seen|Not seen',
+                'suppress_blanks' => '1',
+                'active' => '1',
+            ])
+            ->assertRedirect(route('admin.observation-types.index'));
+
+        $type = ObservationType::query()->where('name', 'Seen')->sole();
+        $this->assertSame('Seen|Not seen', $type->sheet_values);
+        $this->assertSame(['Seen', 'Not seen'], $type->sheetValueOptions());
+        $this->assertTrue($type->suppress_blanks);
+
+        $this->actingAs($admin)
+            ->put(route('admin.observation-types.update', $type), [
+                'name' => 'Seen',
+                'kind' => ObservationTypeKind::FreeText->value,
+                'sort_order' => 5,
+                'sheet_values' => 'Seen|Not seen|Unsure',
+                'suppress_blanks' => '0',
+                'creates_concern_task' => '0',
+                'active' => '1',
+            ])
+            ->assertRedirect(route('admin.observation-types.index'));
+
+        $type->refresh();
+        $this->assertSame('Seen|Not seen|Unsure', $type->sheet_values);
+        $this->assertFalse($type->suppress_blanks);
+        $this->assertFalse($type->creates_concern_task);
+    }
+
+    public function test_observation_type_sort_order_sets_sheet_column_order(): void
+    {
+        $staff = User::factory()->staff()->create();
+        $enclosure = Enclosure::factory()->create();
+        Animal::factory()->create(['enclosure_id' => $enclosure->id]);
+        ObservationType::factory()->create(['name' => 'SheetColLate', 'sort_order' => 20]);
+        ObservationType::factory()->create(['name' => 'SheetColEarly', 'sort_order' => 10]);
+
+        $ordered = ObservationType::query()->active()->ordered()->pluck('name')->all();
+        $this->assertSame(['SheetColEarly', 'SheetColLate'], array_values(array_intersect($ordered, ['SheetColEarly', 'SheetColLate'])));
+
+        $this->actingAs($staff)
+            ->get(route('observations.bulk', ['enclosure_id' => $enclosure->id]))
+            ->assertOk()
+            ->assertSeeInOrder(['SheetColEarly', 'SheetColLate']);
     }
 
     public function test_value_list_and_free_text_render_on_create_form(): void
@@ -193,6 +250,131 @@ class StructuredObservationTest extends TestCase
 
         $this->assertSame(3, AnimalObservation::query()->count());
         $this->assertSame(0, $skipped->observations()->count());
+    }
+
+    public function test_bulk_sheet_defaults_to_whole_shelter_and_enclosure_filter(): void
+    {
+        $staff = User::factory()->staff()->create();
+        $reptile = Enclosure::factory()->create(['name' => 'Reptile house']);
+        $bird = Enclosure::factory()->create(['name' => 'Aviary']);
+        $inReptile = Animal::factory()->create(['enclosure_id' => $reptile->id, 'name' => 'SheetPython']);
+        $inBird = Animal::factory()->create(['enclosure_id' => $bird->id, 'name' => 'SheetParrot']);
+
+        $this->actingAs($staff)
+            ->get(route('observations.bulk'))
+            ->assertOk()
+            ->assertSee('SheetPython', false)
+            ->assertSee('SheetParrot', false)
+            ->assertSee('Daily observations', false);
+
+        $this->actingAs($staff)
+            ->get(route('observations.bulk', ['enclosure_id' => $reptile->id]))
+            ->assertOk()
+            ->assertSee('SheetPython', false)
+            ->assertDontSee('SheetParrot', false);
+    }
+
+    public function test_concern_column_creates_one_diary_task_and_edit_does_not_duplicate(): void
+    {
+        $staff = User::factory()->staff()->create();
+        $enclosure = Enclosure::factory()->create();
+        $animal = Animal::factory()->create(['enclosure_id' => $enclosure->id, 'name' => 'ConcernSnake']);
+        $type = ObservationType::factory()->create([
+            'name' => 'Concern',
+            'kind' => ObservationTypeKind::FreeText,
+            'creates_concern_task' => true,
+            'suppress_blanks' => true,
+        ]);
+
+        $this->actingAs($staff)
+            ->post(route('observations.bulk.store'), [
+                'observed_on' => '2026-11-21',
+                'enclosure_id' => $enclosure->id,
+                'rows' => [
+                    $animal->id => [
+                        'include' => '1',
+                        'types' => [$type->id => 'Looks lethargic'],
+                    ],
+                ],
+            ])
+            ->assertRedirect();
+
+        $this->assertSame(1, DiaryTask::query()->count());
+        $task = DiaryTask::query()->sole();
+        $this->assertSame($animal->id, $task->animal_id);
+        $this->assertStringContainsString('Looks lethargic', (string) $task->body);
+        $this->assertSame(
+            app(ObservationConcernSync::class)->reminderKey($animal->id, $type->id, '2026-11-21'),
+            $task->reminder_key,
+        );
+
+        $this->actingAs($staff)
+            ->post(route('observations.bulk.store'), [
+                'observed_on' => '2026-11-21',
+                'enclosure_id' => $enclosure->id,
+                'rows' => [
+                    $animal->id => [
+                        'include' => '1',
+                        'types' => [$type->id => 'Still lethargic, not eating'],
+                    ],
+                ],
+            ])
+            ->assertRedirect();
+
+        $this->assertSame(1, DiaryTask::query()->count());
+        $this->assertStringContainsString('Still lethargic, not eating', (string) DiaryTask::query()->sole()->body);
+    }
+
+    public function test_bulk_sheet_values_and_suppress_blanks(): void
+    {
+        $staff = User::factory()->staff()->create();
+        $enclosure = Enclosure::factory()->create();
+        $animal = Animal::factory()->create(['enclosure_id' => $enclosure->id]);
+        $seen = ObservationType::factory()->create([
+            'name' => 'Presence',
+            'kind' => ObservationTypeKind::FreeText,
+            'sheet_values' => 'Seen|Not seen',
+            'suppress_blanks' => true,
+        ]);
+        $notes = ObservationType::factory()->create([
+            'name' => 'Notes',
+            'kind' => ObservationTypeKind::FreeText,
+            'suppress_blanks' => false,
+        ]);
+
+        $this->actingAs($staff)
+            ->get(route('observations.bulk', ['enclosure_id' => $enclosure->id]))
+            ->assertOk()
+            ->assertSee('Seen', false)
+            ->assertSee('Not seen', false);
+
+        $this->actingAs($staff)
+            ->post(route('observations.bulk.store'), [
+                'observed_on' => '2026-11-21',
+                'enclosure_id' => $enclosure->id,
+                'rows' => [
+                    $animal->id => [
+                        'include' => '1',
+                        'types' => [
+                            $seen->id => 'Seen',
+                            $notes->id => '',
+                        ],
+                    ],
+                ],
+            ])
+            ->assertRedirect();
+
+        $this->assertDatabaseHas('animal_observations', [
+            'animal_id' => $animal->id,
+            'observation_type_id' => $seen->id,
+            'value_text' => 'Seen',
+        ]);
+        $this->assertDatabaseHas('animal_observations', [
+            'animal_id' => $animal->id,
+            'observation_type_id' => $notes->id,
+            'value_text' => null,
+        ]);
+        $this->assertSame(2, AnimalObservation::query()->count());
     }
 
     public function test_bulk_save_same_animal_type_date_updates_instead_of_duplicating(): void

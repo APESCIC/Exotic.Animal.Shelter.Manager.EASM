@@ -27,6 +27,9 @@ class StoreObservationTypeRequest extends FormRequest
             'sort_order' => ['nullable', 'integer', 'min:0', 'max:9999'],
             'active' => ['sometimes', 'boolean'],
             'species_filter' => ['nullable', 'string', 'max:5000'],
+            'sheet_values' => ['nullable', 'string', 'max:1000'],
+            'suppress_blanks' => ['sometimes', 'boolean'],
+            'creates_concern_task' => ['sometimes', 'boolean'],
         ];
     }
 
@@ -52,6 +55,9 @@ class StoreObservationTypeRequest extends FormRequest
             'sort_order' => (int) ($this->input('sort_order') ?? 0),
             'active' => $this->boolean('active', true),
             'species_filter' => ObservationType::parseSpeciesFilterInput($this->input('species_filter')),
+            'sheet_values' => ObservationType::normaliseSheetValuesInput($this->input('sheet_values')),
+            'suppress_blanks' => $this->boolean('suppress_blanks', true),
+            'creates_concern_task' => $this->boolean('creates_concern_task', false),
         ];
     }
 
@@ -59,6 +65,8 @@ class StoreObservationTypeRequest extends FormRequest
     {
         $this->merge([
             'active' => $this->boolean('active', true),
+            'suppress_blanks' => $this->boolean('suppress_blanks', true),
+            'creates_concern_task' => $this->boolean('creates_concern_task', false),
             'lookup_list_id' => $this->filled('lookup_list_id') ? (int) $this->input('lookup_list_id') : null,
         ]);
     }

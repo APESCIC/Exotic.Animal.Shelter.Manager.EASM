@@ -8,6 +8,7 @@ use App\Http\Requests\UpdateAnimalObservationRequest;
 use App\Models\Animal;
 use App\Models\AnimalObservation;
 use App\Models\ObservationType;
+use App\Services\ObservationConcernSync;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
@@ -28,7 +29,7 @@ class AnimalObservationController extends Controller
         ]);
     }
 
-    public function store(StoreAnimalObservationRequest $request, Animal $animal): RedirectResponse
+    public function store(StoreAnimalObservationRequest $request, Animal $animal, ObservationConcernSync $concerns): RedirectResponse
     {
         $data = $request->validated();
         $data['user_id'] = $request->user()?->id;
@@ -37,7 +38,9 @@ class AnimalObservationController extends Controller
             $data['observation_type_id'] = null;
         }
 
-        $animal->observations()->create($data);
+        $observation = $animal->observations()->create($data);
+        $observation->setRelation('animal', $animal);
+        $concerns->sync($observation, $request->user()?->id);
 
         return redirect()
             ->to(AnimalTab::Log->url($animal))
@@ -58,11 +61,13 @@ class AnimalObservationController extends Controller
         ]);
     }
 
-    public function update(UpdateAnimalObservationRequest $request, Animal $animal, AnimalObservation $observation): RedirectResponse
+    public function update(UpdateAnimalObservationRequest $request, Animal $animal, AnimalObservation $observation, ObservationConcernSync $concerns): RedirectResponse
     {
         abort_unless($observation->animal_id === $animal->id, 404);
 
         $observation->update($request->validated());
+        $observation->setRelation('animal', $animal);
+        $concerns->sync($observation->fresh(['observationType', 'lookupValue']), $request->user()?->id);
 
         return redirect()
             ->to(AnimalTab::Log->url($animal))

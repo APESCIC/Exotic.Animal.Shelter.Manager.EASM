@@ -26,6 +26,9 @@ class ObservationType extends Model
         'sort_order',
         'active',
         'species_filter',
+        'sheet_values',
+        'suppress_blanks',
+        'creates_concern_task',
     ];
 
     /**
@@ -39,6 +42,8 @@ class ObservationType extends Model
             'active' => 'boolean',
             'species_filter' => 'array',
             'lookup_list_id' => 'integer',
+            'suppress_blanks' => 'boolean',
+            'creates_concern_task' => 'boolean',
         ];
     }
 
@@ -136,5 +141,44 @@ class ObservationType extends Model
         $filter = $this->species_filter;
 
         return is_array($filter) && $filter !== [] ? implode("\n", $filter) : '';
+    }
+
+    /**
+     * Pipe-separated options for the daily sheet. Empty means free text on the sheet.
+     *
+     * @return list<string>
+     */
+    public function sheetValueOptions(): array
+    {
+        return self::parseSheetValues($this->sheet_values);
+    }
+
+    public function usesSheetValues(): bool
+    {
+        return $this->sheetValueOptions() !== [];
+    }
+
+    /**
+     * @return list<string>
+     */
+    public static function parseSheetValues(?string $raw): array
+    {
+        if ($raw === null || trim($raw) === '') {
+            return [];
+        }
+
+        $parts = array_map(
+            static fn (string $part): string => trim($part),
+            explode('|', $raw),
+        );
+
+        return array_values(array_filter($parts, static fn (string $part): bool => $part !== ''));
+    }
+
+    public static function normaliseSheetValuesInput(?string $raw): ?string
+    {
+        $options = self::parseSheetValues($raw);
+
+        return $options === [] ? null : implode('|', $options);
     }
 }

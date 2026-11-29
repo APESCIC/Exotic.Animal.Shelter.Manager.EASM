@@ -9,9 +9,8 @@
     1. Stops if tracked files have uncommitted changes. Fetches origin, fast-
        forwards the branch, and merges origin/main into it (a merge commit, never
        a rebase; a conflict is aborted and reported). Nothing is pushed.
-    2. Runs composer install or npm ci when a lock file is newer than the
-       installed dependencies, and reports migrations that have not run (it
-       never runs them).
+    2. Runs scripts/local-ready.ps1: installs stale composer/npm deps and applies
+       pending additive migrations when APP_ENV=local (never demo:seed/reset).
     3. Checks Herd's nginx and MySQL are listening and /health shows the
        checked-out revision through FastCGI on the profile's PHP. Removes
        APP_VERSION from .env, so the preview reports the version in VERSION.
@@ -145,26 +144,14 @@ try {
     $short = $head.Substring(0, 12)
     Write-Ok "$branch at $short"
 
-    # 2. Dependencies and migrations --------------------------------------------
-    Write-Step 'Dependencies'
-    $installed = Join-Path $repo 'vendor\composer\installed.json'
-    if (-not (Test-Path $installed) -or (Get-Item 'composer.lock').LastWriteTime -gt (Get-Item $installed).LastWriteTime) {
-        $run = Invoke-Native { php "$HerdBin\composer.phar" install --no-interaction --no-progress }
-        if ($run.Code -ne 0) { Stop-Preview 1 "composer install failed: $($run.Output)" }
-        # Composer leaves installed.json alone when nothing changed.
-        (Get-Item $installed).LastWriteTime = Get-Date
-        Write-Ok 'Ran composer install'
-    } else { Write-Ok 'Composer dependencies are current' }
-    $npmMarker = Join-Path $repo 'node_modules\.package-lock.json'
-    if (-not (Test-Path $npmMarker) -or (Get-Item 'package-lock.json').LastWriteTime -gt (Get-Item $npmMarker).LastWriteTime) {
-        $run = Invoke-Native { npm ci --no-audit --no-fund }
-        if ($run.Code -ne 0) { Stop-Preview 1 "npm ci failed: $($run.Output)" }
-        Write-Ok 'Ran npm ci (restart the dev server if it was running)'
-    } else { Write-Ok 'npm dependencies are current' }
-    $pending = Invoke-Native { php artisan migrate:status --pending --no-ansi }
-    if ($pending.Code -eq 0 -and $pending.Output -match '\bPending\b' -and $pending.Output -notmatch 'No pending migrations') {
-        Write-Warn 'There are migrations that have not run. Ask before running php artisan migrate.'
-    } else { Write-Ok 'No pending migrations' }
+    # 2. Dependencies and migrations (local-ready) ------------------------------
+    Write-Step 'Local ready'
+    $readyScript = Join-Path $PSScriptRoot 'local-ready.ps1'
+    $ready = Invoke-Native {
+        powershell -NoProfile -ExecutionPolicy Bypass -File $readyScript -HerdBin $HerdBin
+    }
+    if ($ready.Output) { Write-Host $ready.Output }
+    if ($ready.Code -ne 0) { Stop-Preview 1 "local-ready.ps1 failed (exit $($ready.Code)). Fix the message above, then run this again." }
 
     # 3. Herd and the preview ----------------------------------------------------
     Write-Step "Herd preview $($p.appUrl)"

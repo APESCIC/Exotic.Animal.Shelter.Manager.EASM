@@ -8,7 +8,6 @@ use App\Models\Animal;
 use App\Models\ObservationType;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
-use Illuminate\Validation\Validator;
 
 class StoreBulkAnimalObservationRequest extends FormRequest
 {
@@ -33,17 +32,6 @@ class StoreBulkAnimalObservationRequest extends FormRequest
             'rows.*.types' => ['nullable', 'array'],
             'rows.*.types.*' => ['nullable'],
         ];
-    }
-
-    public function withValidator(Validator $validator): void
-    {
-        $validator->after(function (Validator $validator): void {
-            $enclosureId = $this->filled('enclosure_id') ? (int) $this->input('enclosure_id') : null;
-            $location = trim((string) $this->input('location'));
-            if ($enclosureId === null && $location === '') {
-                $validator->errors()->add('enclosure_id', 'Choose an enclosure or enter a location.');
-            }
-        });
     }
 
     /**
@@ -71,35 +59,72 @@ class StoreBulkAnimalObservationRequest extends FormRequest
             $typeInputs = is_array($row['types'] ?? null) ? $row['types'] : [];
 
             foreach ($types as $type) {
-                if (! array_key_exists($type->id, $typeInputs)) {
+                $raw = $typeInputs[$type->id] ?? null;
+                $parsed = $this->parseCell($type, $raw);
+                if ($parsed === null) {
                     continue;
-                }
-
-                $raw = $typeInputs[$type->id];
-                if ($raw === null || $raw === '') {
-                    continue;
-                }
-
-                $lookupId = null;
-                $valueText = null;
-                if ($type->kind === ObservationTypeKind::ValueList) {
-                    $lookupId = (int) $raw;
-                } else {
-                    $valueText = trim((string) $raw);
-                    if ($valueText === '') {
-                        continue;
-                    }
                 }
 
                 $entries[] = [
                     'animal' => $animal,
                     'type' => $type,
-                    'lookup_value_id' => $lookupId,
-                    'value_text' => $valueText,
+                    'lookup_value_id' => $parsed['lookup_value_id'],
+                    'value_text' => $parsed['value_text'],
                 ];
             }
         }
 
         return $entries;
+    }
+
+    /**
+     * @return array{lookup_value_id: ?int, value_text: ?string}|null
+     */
+    private function parseCell(ObservationType $type, mixed $raw): ?array
+    {
+        $blank = $raw === null || $raw === '';
+
+        if ($blank) {
+            if ($type->suppress_blanks) {
+                return null;
+            }
+
+            return [
+                'lookup_value_id' => null,
+                'value_text' => null,
+            ];
+        }
+
+        if ($type->usesSheetValues()) {
+            $valueText = trim((string) $raw);
+            if (! in_array($valueText, $type->sheetValueOptions(), true)) {
+                return null;
+            }
+
+            return [
+                'lookup_value_id' => null,
+                'value_text' => $valueText,
+            ];
+        }
+
+        if ($type->kind === ObservationTypeKind::ValueList) {
+            return [
+                'lookup_value_id' => (int) $raw,
+                'value_text' => null,
+            ];
+        }
+
+        $valueText = trim((string) $raw);
+        if ($valueText === '') {
+            return $type->suppress_blanks ? null : [
+                'lookup_value_id' => null,
+                'value_text' => null,
+            ];
+        }
+
+        return [
+            'lookup_value_id' => null,
+            'value_text' => $valueText,
+        ];
     }
 }

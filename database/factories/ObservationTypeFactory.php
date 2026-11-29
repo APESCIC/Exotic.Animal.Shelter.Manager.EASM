@@ -26,6 +26,9 @@ class ObservationTypeFactory extends Factory
             'sort_order' => 10,
             'active' => true,
             'species_filter' => null,
+            'sheet_values' => null,
+            'suppress_blanks' => true,
+            'creates_concern_task' => false,
         ];
     }
 

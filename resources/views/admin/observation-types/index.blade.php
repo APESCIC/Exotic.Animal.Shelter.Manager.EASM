@@ -14,6 +14,7 @@
                 <tr>
                     <th>Name</th>
                     <th>Kind</th>
+                    <th>Sheet values</th>
                     <th>Order</th>
                     <th>Species filter</th>
                     <th>Active</th>
@@ -28,6 +29,13 @@
                             {{ $type->kind->label() }}
                             @if ($type->lookupList)
                                 <span class="hint">({{ $type->lookupList->name }})</span>
+                            @endif
+                        </td>
+                        <td>
+                            @if ($type->usesSheetValues())
+                                {{ $type->sheet_values }}
+                            @else
+                                <span class="hint">Free text</span>
                             @endif
                         </td>
                         <td>{{ $type->sort_order }}</td>

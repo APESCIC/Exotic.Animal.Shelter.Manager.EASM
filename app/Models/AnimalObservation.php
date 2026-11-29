@@ -83,13 +83,13 @@ class AnimalObservation extends Model
             return '—';
         }
 
-        if ($type->kind === ObservationTypeKind::ValueList) {
-            return $this->lookupValue?->name ?? '—';
+        if ($type->usesSheetValues() || $type->kind !== ObservationTypeKind::ValueList) {
+            $text = trim((string) $this->value_text);
+
+            return $text !== '' ? $text : '—';
         }
 
-        $text = trim((string) $this->value_text);
-
-        return $text !== '' ? $text : '—';
+        return $this->lookupValue?->name ?? '—';
     }
 
     public function canBeModifiedBy(?User $user): bool
