@@ -49,6 +49,7 @@ use App\Http\Controllers\Public\AdoptableAnimalController;
 use App\Http\Controllers\Public\PartnerFeedController;
 use App\Http\Controllers\Public\PublicApplicationController;
 use App\Http\Controllers\ReportController;
+use App\Http\Controllers\QuickLinkController;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\SponsorshipController;
 use App\Http\Controllers\StockItemController;
@@ -122,6 +123,9 @@ Route::middleware(['auth', DeduplicateClientRequests::class])->group(function ()
 
     Route::get('/search', [SearchController::class, 'index'])->name('search');
     Route::get('/search.json', [SearchController::class, 'json'])->name('search.json');
+
+    Route::get('/quick-links', [QuickLinkController::class, 'edit'])->name('quick-links.edit');
+    Route::put('/quick-links', [QuickLinkController::class, 'update'])->name('quick-links.update');
 
     Route::get('/animals', [AnimalController::class, 'index'])->name('animals.index');
     Route::get('/animals/shelter', [AnimalController::class, 'shelter'])->name('animals.shelter');

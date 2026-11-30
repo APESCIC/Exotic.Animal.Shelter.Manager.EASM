@@ -106,6 +106,14 @@
     <div class="sidebar-backdrop" data-nav-close></div>
 </header>
 
-<div class="quick-links" data-quick-links>
-    {{-- Filled by #278 Quick links strip --}}
-</div>
+@auth
+    @php
+        $quickLinkItems = app(\App\Support\QuickLinks::class)->forUser(auth()->user());
+    @endphp
+    <div class="quick-links" data-quick-links>
+        @foreach ($quickLinkItems as $link)
+            <a class="quick-link" href="{{ $link['url'] }}">{{ $link['label'] }}</a>
+        @endforeach
+        <a class="quick-link quick-link-edit" href="{{ route('quick-links.edit') }}">Edit quick links</a>
+    </div>
+@endauth

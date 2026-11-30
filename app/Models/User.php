@@ -13,7 +13,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['name', 'email', 'password', 'role', 'disabled', 'oidc_sub'])]
+#[Fillable(['name', 'email', 'password', 'role', 'disabled', 'oidc_sub', 'quick_links'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable implements CanResetPasswordContract
 {
@@ -32,6 +32,7 @@ class User extends Authenticatable implements CanResetPasswordContract
             'password' => 'hashed',
             'role' => UserRole::class,
             'disabled' => 'boolean',
+            'quick_links' => 'array',
         ];
     }
 
