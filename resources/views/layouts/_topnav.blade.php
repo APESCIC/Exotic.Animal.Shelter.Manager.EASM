@@ -10,7 +10,7 @@
 <header class="menubar" data-menubar>
     <div class="menubar-inner">
         <a class="menubar-brand" href="{{ route('home') }}">
-            <img class="menubar-brand-icon" src="{{ asset('images/pwa/easm.svg') }}" alt="" width="28" height="28">
+            <img class="menubar-brand-icon" src="{{ asset('images/pwa/easm.svg') }}" alt="EASM" width="28" height="28">
             <span>EASM</span>
         </a>
 

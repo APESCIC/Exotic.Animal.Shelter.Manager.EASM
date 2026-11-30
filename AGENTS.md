@@ -131,6 +131,8 @@ Operator Cloudron LAMP guide: [docs/hosting/cloudron-lamp.md](docs/hosting/cloud
 - Do not run `php artisan config:cache` on Cloudron (MySQL credentials can rotate).
 - Minisign public key id `0263FE993EE2A87C`.
 - CodeQL uses free default setup on this public repo via the organisation's **GitHub recommended** code security configuration (not a `codeql.yml` workflow). Attaching **APESCIC Security Off** disables scanning and causes `startup_failure`.
+- From v2.0.0 the signed-in shell is the Option A green top bar (`App\Support\MainMenu`, `layouts/_topnav.blade.php`), not a sidebar. Per-user quick links live in `users.quick_links` (null = defaults).
+- Rota was removed in v2.0.0: `App\Update\RotaShiftRemover` backs up, writes `rota_shifts.csv` under `storage/app/backups/<id>/`, then drops the table. `DatabaseDumper::tables()` keeps only the current database's bare table names (MySQL can otherwise list other schemas on the same server).
 
 ## Where to find things
 

@@ -3,11 +3,11 @@
 namespace Tests\Feature;
 
 use App\Models\Animal;
+use App\Models\Enclosure;
 use App\Models\Person;
 use App\Models\User;
 use App\Services\GlobalSearch;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Testing\Fluent\AssertableJson;
 use Tests\TestCase;
 
 class GlobalSearchTest extends TestCase
@@ -163,7 +163,7 @@ class GlobalSearchTest extends TestCase
 
     public function test_enclosure_prefix_finds_enclosures(): void
     {
-        $tank = \App\Models\Enclosure::factory()->create(['name' => 'Rainforest tank', 'zone' => 'House A']);
+        $tank = Enclosure::factory()->create(['name' => 'Rainforest tank', 'zone' => 'House A']);
 
         $this->actingAs(User::factory()->staff()->create())
             ->getJson(route('search.json', ['q' => 'e: rainforest']))
