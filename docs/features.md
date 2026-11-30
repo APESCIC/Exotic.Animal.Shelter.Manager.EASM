@@ -8,6 +8,12 @@ To install it, see [install.md](install.md). For the order features arrive in, s
 
 Sign in at `/login` with the admin email and password, or (when enabled) with Cloudron OIDC. Roles are admin, staff, volunteer and readonly. Only admins can open `/admin`, manage users, and change organisation settings (name, locale, timezone). Successful logins are written to `login_events`. See [Cloudron OIDC](hosting/cloudron-oidc.md).
 
+## Navigation and search
+
+- **Top bar (Option A):** a green menubar with mega-menus for Home, Animals, Husbandry, Medical, People, Compliance, Reports and Admin. Each role only sees items it can open. Arrow keys move through menus; Enter opens; Esc closes.
+- **Quick links:** a personal strip under the bar for daily screens. New users get a default set; **Edit quick links** saves choices per user.
+- **Search:** the top bar and Ctrl/⌘K palette find animals and people. Prefixes narrow results: `a:` animals, `p:` people, `e:` enclosures, `cites:` the CITES register (admin, staff and read-only only). Alt+Shift shortcuts open common pages from the menu hints.
+
 ## Animals and care
 
 - **Animals:** admin and staff manage animal records at `/animals` (free-text species, primary photo, enclosure, CITES and DWA details, find and filter). Public photos use `public/storage` when a symlink is available, or the `/storage/{path}` route on hosts that block `symlink()`.
@@ -15,7 +21,7 @@ Sign in at `/login` with the admin email and password, or (when enabled) with Cl
   - When lookups first ship, existing free-text values are copied into the lists so records keep their colour, breed, reasons and flags.
 - **Shelter view:** `/animals/shelter` is a photo-tile grid (with a list layout still available) of animals in care. Group by enclosure, location, species or status. Each tile shows photo (or a clear placeholder), name, sex, species, and DWA / CITES / quarantine badges. Empty enclosures show free spaces against capacity. Animals without an enclosure appear under **No enclosure**. This upgrades the location list from the earlier shelter view.
 - **Movements:** admin and staff record movements on an animal (intake, hold, quarantine, foster, trial adoption, adoption, reclaim, transfer, deceased), with history on the animal record. A deceased movement updates the animal's deceased date and death reason. Optional contact links use people from `/people`. Creating, updating and deleting a movement is audited.
-- **Medical care:** admin and staff record vaccinations, tests, treatments and diets from the animal record. **Daily observations** (structured types and free-text notes) can be recorded by admin, staff and volunteers on a single animal or on the **daily observations sheet** (**Care → Daily observations**: whole shelter by default, enclosure or location filter, date picker, Select all). Admins set sheet columns under **Observation types** (pipe-separated values, order, suppress blanks, optional concern → diary task) — see [observations.md](observations.md). Creating, updating and deleting an observation is audited.
+- **Medical care:** admin and staff record vaccinations, tests, treatments and diets from the animal record. **Daily observations** (structured types and free-text notes) can be recorded by admin, staff and volunteers on a single animal or on the **daily observations sheet** (**Animals / Husbandry → Daily observations**: whole shelter by default, enclosure or location filter, date picker, Select all). Admins set sheet columns under **Observation types** (pipe-separated values, order, suppress blanks, optional concern → diary task) — see [observations.md](observations.md). Creating, updating and deleting an observation is audited.
 - **Media:** admin and staff upload extra photos and PDFs to an animal (Media section), separate from the primary photo.
 - **Audit:** create, update and delete on animals, people, medical records, movements and observations write rows to `audit_logs`. The animal **Audit** tab shows that animal's related entries. Summary text on the change timeline omits personal fields (addresses, emails, phone numbers, dates of birth and similar).
 - **Lookups:** admins manage reusable lists at `/admin/lookups` (colour, breed/type, entry reason, death reason, flags, and any lists used by custom fields). Values are retired, not deleted. Creating, updating and retiring a value is audited. Only admins can open or change lookups; staff, volunteers and read-only users get 403.
@@ -83,7 +89,7 @@ Local only (`https://easm.test` / live reload on `:5176`). Sign in as `admin@eas
 
 1. **Photo shelter view:** Animals → Shelter view. Switch Group by (enclosure, location, species, status) and Layout (photo grid / list). Confirm tiles show photo or “No photo”, name, sex, species and badges; empty enclosures show free spaces.
 2. **Dashboard counts:** open Dashboard. Confirm the four Shelter counts, the compact shelter panel, and **Recently changed animals**. Confirm existing alert cards still appear.
-3. **Recent changes (admin/staff):** open Recent changes in the sidebar (`/activity`). Filter by text, type and user. Confirm today / yesterday headings and links into animal records. Confirm the home **Recent changes** widget shows the latest events.
+3. **Recent changes (admin/staff):** open Recent changes from **Animals → Recently changed** (`/activity`). Filter by text, type and user. Confirm today / yesterday headings and links into animal records. Confirm the home **Recent changes** widget shows the latest events.
 4. **Permissions:** switch QA role to Volunteer or Read only. Confirm `/activity` returns 403, the widget is hidden, and Shelter view / dashboard counts still work.
 5. **Care-stay report unchanged:** Reports → Timeline still shows stays in care at `/reports/timeline`, separate from `/activity`.
 

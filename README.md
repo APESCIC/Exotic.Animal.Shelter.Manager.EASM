@@ -9,6 +9,7 @@ EASM is free, self-hosted web software for running one exotic-animal shelter. It
 - **People and adoption:** contacts, a waiting list, public adoption pages, online applications and a partner feed.
 - **Documents and finance:** signed PDF documents, donations, fees and sponsorship.
 - **Reports and mobile:** CSV reports and a phone-friendly task screen that works offline.
+- **Navigation:** green top bar with role-aware mega-menus, editable quick links, and prefixed global search (`a:`, `p:`, `e:`, `cites:`).
 
 The full list is in [docs/features.md](docs/features.md).
 

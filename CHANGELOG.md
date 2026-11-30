@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Version numbers come from the `VERSION` file (set with `composer milestone:bump -- vX.Y.Z`). The git tag must be `v` plus that value.
 
+## [2.0.0] - Unreleased
+
+### Removed
+
+- Staff rota (`/rota` and `rota_shifts`). Upgrading takes a full backup, exports every shift row to `rota_shifts.csv` under `storage/app/backups/<id>/`, then drops the table.
+
+### Changed
+
+- Replaced the left sidebar with the Option A green top bar (mega-menus, keyboard navigation, light and dark).
+- Added a per-user quick links strip under the top bar (defaults for new users).
+- Global search accepts prefixes `a:`, `p:`, `e:` and `cites:`; CITES results respect the user's role. Alt+Shift shortcuts open common pages.
+
 ## [1.4.1] - 2026-11-23
 
 ### Fixed
