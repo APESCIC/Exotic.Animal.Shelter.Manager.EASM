@@ -1380,39 +1380,6 @@ button[type="submit"].linkish:hover {
     border-bottom-right-radius: 0;
 }
 
-/* Rota */
-
-.rota-week {
-    display: grid;
-    gap: var(--space-3);
-    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
-}
-
-.rota-day h2 {
-    font-size: var(--font-size-base);
-}
-
-.rota-day.is-today {
-    border-color: var(--color-primary);
-}
-
-.rota-shift {
-    display: grid;
-    gap: 0.1rem;
-    padding: var(--space-2) 0;
-    border-top: 1px solid var(--color-border);
-}
-
-.rota-shift.is-mine {
-    padding-left: var(--space-2);
-    border-left: 4px solid var(--color-primary);
-}
-
-.rota-shift .hint {
-    margin: 0;
-    font-size: var(--font-size-sm);
-}
-
 /* Mobile tasks: touch-first, 44px minimum targets */
 
 .m-page {
@@ -1541,12 +1508,6 @@ button.m-button {
 .m-search input,
 .m-search select {
     flex: 1;
-}
-
-.m-shift {
-    padding: var(--space-3);
-    background: var(--color-success-bg);
-    border-radius: var(--radius-md);
 }
 
 .m-scan-video {

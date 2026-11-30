@@ -69,14 +69,13 @@ Sign in at `/login` with the admin email and password, or (when enabled) with Cl
 - **Recent changes** (`/activity`): admin and staff only. Groups `audit_logs` by date (today, yesterday, earlier), with text, record type and user filters. Each entry links to the record when it still exists. A home widget shows the latest 10 events; volunteers and read-only users get 403 on `/activity` and do not see the widget.
 - `/activity` is **not** the care-stay report at `/reports/timeline` (animals' stays in care). Do not confuse the two.
 
-## Reports, mobile and rota
+## Reports and mobile
 
 - **Reports:** admin, staff and read-only users run reports at `/reports`: occupancy on a chosen date (by species and enclosure), intake and outcome counts over a date range, and an animal **care-stay** timeline at `/reports/timeline`. Each downloads as CSV. The change log is at `/activity`, not here.
-- **Mobile tasks:** staff and volunteers on a phone use **Mobile tasks** at `/m`. It shows today's shifts, tasks and medication due (with large Done and Given buttons), a quick log entry or camera photo per animal, documents to sign with a finger, and enclosure pages for environment readings.
+- **Mobile tasks:** staff and volunteers on a phone use **Mobile tasks** at `/m`. It shows today's tasks and medication due (with large Done and Given buttons), a quick log entry or camera photo per animal, documents to sign with a finger, and enclosure pages for environment readings.
   - Print enclosure QR labels from `/enclosures/qr-labels`; scanning one opens that enclosure's page.
   - On HTTPS the app installs to the home screen and keeps visited mobile pages available offline.
   - Changes made without signal are saved on the phone and sent once it is back online, and each is applied only once.
-- **Rota:** the staff and volunteer rota is at `/rota`. Admins and staff plan shifts; everyone sees the week and **My shifts**.
 
 ## Shelter view, dashboard and timeline (Herd checks)
 

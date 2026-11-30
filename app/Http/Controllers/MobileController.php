@@ -7,7 +7,6 @@ use App\Models\DiaryTask;
 use App\Models\Enclosure;
 use App\Models\MedicalRecord;
 use App\Models\ObservationType;
-use App\Models\RotaShift;
 use App\Services\ReminderSync;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
@@ -23,15 +22,8 @@ class MobileController extends Controller
     public function index(Request $request, ReminderSync $reminders): View
     {
         $reminders->sync();
-        $user = $request->user();
 
         return view('mobile.index', [
-            'shifts' => RotaShift::query()
-                ->where('user_id', $user->id)
-                ->where('ends_at', '>', now())
-                ->where('starts_at', '<', today()->addDay())
-                ->orderBy('starts_at')
-                ->get(),
             'tasks' => DiaryTask::query()
                 ->with(['animal', 'enclosure'])
                 ->open()

@@ -49,7 +49,6 @@ use App\Http\Controllers\Public\AdoptableAnimalController;
 use App\Http\Controllers\Public\PartnerFeedController;
 use App\Http\Controllers\Public\PublicApplicationController;
 use App\Http\Controllers\ReportController;
-use App\Http\Controllers\RotaShiftController;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\SponsorshipController;
 use App\Http\Controllers\StockItemController;
@@ -142,14 +141,6 @@ Route::middleware(['auth', DeduplicateClientRequests::class])->group(function ()
     Route::get('/m/enclosures/{enclosure}', [MobileController::class, 'enclosure'])->name('mobile.enclosures.show');
     Route::get('/m/scan', [MobileController::class, 'scan'])->name('mobile.scan');
     Route::get('/m/token', [MobileController::class, 'token'])->name('mobile.token.json');
-
-    Route::get('/rota', [RotaShiftController::class, 'index'])->name('rota.index');
-    Route::get('/rota/mine', [RotaShiftController::class, 'mine'])->name('rota.mine');
-    Route::get('/rota/create', [RotaShiftController::class, 'create'])->name('rota.create');
-    Route::post('/rota', [RotaShiftController::class, 'store'])->name('rota.store');
-    Route::get('/rota/{rotaShift}/edit', [RotaShiftController::class, 'edit'])->name('rota.edit');
-    Route::put('/rota/{rotaShift}', [RotaShiftController::class, 'update'])->name('rota.update');
-    Route::delete('/rota/{rotaShift}', [RotaShiftController::class, 'destroy'])->name('rota.destroy');
 
     Route::get('/enclosures', [EnclosureController::class, 'index'])->name('enclosures.index');
     Route::get('/enclosures/qr-labels', [EnclosureQrController::class, 'index'])->name('enclosures.qr-labels');
