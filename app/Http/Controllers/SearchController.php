@@ -17,7 +17,7 @@ class SearchController extends Controller
 
         return view('search.index', [
             'q' => $q,
-            'groups' => $this->search->search($q),
+            'groups' => $this->search->search($q, user: $request->user()),
             'minLength' => GlobalSearch::MIN_LENGTH,
         ]);
     }
@@ -28,7 +28,7 @@ class SearchController extends Controller
 
         return response()->json([
             'query' => $q,
-            'groups' => $this->search->search($q),
+            'groups' => $this->search->search($q, user: $request->user()),
         ]);
     }
 }

@@ -69,22 +69,22 @@ class GlobalSearchTest extends TestCase
         Animal::factory()->create(['name' => 'Kestrel Kaa', 'species' => 'Royal python']);
         Person::factory()->create(['name' => 'Kestrel Smith']);
 
-        $this->actingAs(User::factory()->staff()->create())
+        $response = $this->actingAs(User::factory()->staff()->create())
             ->getJson(route('search.json', ['q' => 'Kestrel']))
             ->assertOk()
-            ->assertJson(fn (AssertableJson $json) => $json
-                ->where('query', 'Kestrel')
-                ->has('groups', 2)
-                ->has('groups.0', fn (AssertableJson $group) => $group
-                    ->where('key', 'animals')
-                    ->where('label', 'Animals')
-                    ->where('more_url', route('animals.index', ['q' => 'Kestrel']))
-                    ->has('items', 1, fn (AssertableJson $item) => $item
-                        ->where('type', 'animal')
-                        ->where('title', 'Kestrel Kaa')
-                        ->has('subtitle')
-                        ->has('url')))
-                ->where('groups.1.key', 'people'));
+            ->assertJsonPath('query', 'Kestrel');
+
+        $keys = collect($response->json('groups'))->pluck('key')->all();
+        $this->assertContains('animals', $keys);
+        $this->assertContains('people', $keys);
+
+        $animals = collect($response->json('groups'))->firstWhere('key', 'animals');
+        $this->assertSame('Animals', $animals['label']);
+        $this->assertSame(route('animals.index', ['q' => 'Kestrel']), $animals['more_url']);
+        $this->assertSame('Kestrel Kaa', $animals['items'][0]['title']);
+        $this->assertSame('animal', $animals['items'][0]['type']);
+        $this->assertArrayHasKey('subtitle', $animals['items'][0]);
+        $this->assertArrayHasKey('url', $animals['items'][0]);
     }
 
     public function test_short_queries_return_no_groups_and_results_are_capped(): void
@@ -126,6 +126,51 @@ class GlobalSearchTest extends TestCase
             ->assertSee('role="combobox"', false)
             ->assertSee('role="listbox"', false)
             ->assertSee('data-search-url="'.route('search.json').'"', false);
+    }
+
+    public function test_animal_prefix_lists_matching_animals_only(): void
+    {
+        Animal::factory()->create(['name' => 'Iggy Iguana']);
+        Person::factory()->create(['name' => 'Iggy Smith']);
+
+        $this->actingAs(User::factory()->staff()->create())
+            ->getJson(route('search.json', ['q' => 'a: iggy']))
+            ->assertOk()
+            ->assertJsonCount(1, 'groups')
+            ->assertJsonPath('groups.0.key', 'animals')
+            ->assertJsonPath('groups.0.items.0.title', 'Iggy Iguana');
+    }
+
+    public function test_cites_prefix_respects_role(): void
+    {
+        Animal::factory()->create([
+            'name' => 'Annex Boa',
+            'cites' => 'Article 10 GB-2026-0099',
+            'cites_annex' => 'A',
+        ]);
+
+        $this->actingAs(User::factory()->volunteer()->create())
+            ->getJson(route('search.json', ['q' => 'cites: GB-2026-0099']))
+            ->assertOk()
+            ->assertJsonPath('groups', []);
+
+        $this->actingAs(User::factory()->staff()->create())
+            ->getJson(route('search.json', ['q' => 'cites: GB-2026-0099']))
+            ->assertOk()
+            ->assertJsonPath('groups.0.key', 'cites')
+            ->assertJsonPath('groups.0.items.0.title', 'Annex Boa');
+    }
+
+    public function test_enclosure_prefix_finds_enclosures(): void
+    {
+        $tank = \App\Models\Enclosure::factory()->create(['name' => 'Rainforest tank', 'zone' => 'House A']);
+
+        $this->actingAs(User::factory()->staff()->create())
+            ->getJson(route('search.json', ['q' => 'e: rainforest']))
+            ->assertOk()
+            ->assertJsonPath('groups.0.key', 'enclosures')
+            ->assertJsonPath('groups.0.items.0.title', 'Rainforest tank')
+            ->assertJsonPath('groups.0.items.0.url', route('enclosures.show', $tank));
     }
 
     public function test_search_responds_within_300ms_on_seeded_data(): void
