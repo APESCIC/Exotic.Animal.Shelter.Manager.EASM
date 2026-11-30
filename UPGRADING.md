@@ -67,6 +67,13 @@ Cloudron LAMP operators should prefer Cloudron’s own backup plus EASM Administ
 
 ## Per-version notes
 
+### v2.0.0 — New menu and rota removal
+
+- Crossing this version **removes the rota feature** and drops the `rota_shifts` table.
+- Before the drop, the migration takes a full Administration-style backup under `storage/app/backups/<id>/`, then writes every shift row to `rota_shifts.csv` in that same folder. The upgrade **stops** if the backup or CSV write fails.
+- Keep a copy of that CSV (and the backup) offline if you may need historical rota data. Diary and tasks are unchanged.
+- Navigation changes to the Option A top bar (no sidebar).
+
 ### v0.9.0 — Install and update system
 
 - Prefer the published `easm-0.9.0.zip` (includes `vendor/` and built assets). No Composer or Node on the host.
