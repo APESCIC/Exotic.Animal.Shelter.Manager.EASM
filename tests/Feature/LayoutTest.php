@@ -91,12 +91,18 @@ class LayoutTest extends TestCase
         }
     }
 
-    public function test_sidebar_marks_the_current_section(): void
+    public function test_top_menu_marks_the_current_section(): void
     {
-        $this->actingAs(User::factory()->admin()->create())
+        $html = $this->actingAs(User::factory()->admin()->create())
             ->get(route('people.index'))
             ->assertOk()
-            ->assertSee('href="'.route('people.index').'" aria-current="page"', false);
+            ->assertSee('data-menubar', false)
+            ->getContent();
+
+        $this->assertMatchesRegularExpression(
+            '/href="'.preg_quote(route('people.index'), '/').'"[^>]*aria-current="page"/',
+            $html
+        );
     }
 
     public function test_admin_links_are_hidden_from_non_admins(): void
@@ -104,12 +110,15 @@ class LayoutTest extends TestCase
         $this->actingAs(User::factory()->staff()->create())
             ->get(route('home'))
             ->assertOk()
-            ->assertDontSee(route('admin.settings.edit'), false);
+            ->assertDontSee(route('admin.settings.edit'), false)
+            ->assertSee('Animals', false)
+            ->assertDontSee('>Admin<', false);
 
         $this->actingAs(User::factory()->admin()->create())
             ->get(route('home'))
             ->assertOk()
-            ->assertSee(route('admin.settings.edit'), false);
+            ->assertSee(route('admin.settings.edit'), false)
+            ->assertSee('>Admin<', false);
     }
 
     public function test_animal_badges_show_quarantine_cites_and_dwa(): void

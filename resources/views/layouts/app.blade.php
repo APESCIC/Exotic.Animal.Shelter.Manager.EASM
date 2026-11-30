@@ -26,35 +26,10 @@
           @auth data-user-id="{{ auth()->id() }}" data-token-url="{{ route('mobile.token.json') }}" @endauth>
         <a class="skip-link" href="#main">Skip to content</a>
 
-        <div class="shell">
-            @include('layouts._sidebar')
-            <div class="sidebar-backdrop" data-nav-close></div>
+        <div class="shell shell-topnav">
+            @include('layouts._topnav')
 
             <div class="main-col">
-                <header class="topbar">
-                    <button type="button" class="icon-button nav-toggle" data-nav-toggle aria-controls="sidebar" aria-expanded="false">Menu</button>
-
-                    <form class="topbar-search" method="get" action="{{ route('search') }}" role="search">
-                        <label class="visually-hidden" for="topbar-q">Search animals and people</label>
-                        <input id="topbar-q" name="q" type="search" value="{{ request()->routeIs('search') ? request('q') : '' }}"
-                               placeholder="Search animals, people, microchips…" autocomplete="off" data-search-input>
-                        <button type="button" class="icon-button palette-hint" data-palette-open aria-haspopup="dialog" aria-controls="command-palette" title="Open quick search">
-                            <kbd>Ctrl</kbd><kbd>K</kbd>
-                        </button>
-                    </form>
-
-                    <div class="topbar-actions">
-                        <button type="button" class="icon-button" data-theme-toggle aria-pressed="false">Dark mode</button>
-                        @auth
-                            <span class="topbar-user"><strong>{{ auth()->user()->name }}</strong> <span>({{ auth()->user()->role->label() }})</span></span>
-                            <form class="inline-form" method="post" action="{{ route('logout') }}" data-logout>
-                                @csrf
-                                <button type="submit" class="linkish">Sign out</button>
-                            </form>
-                        @endauth
-                    </div>
-                </header>
-
                 <main id="main" class="content" tabindex="-1">
                     <div class="offline-status" role="status" aria-live="polite" data-offline-status hidden></div>
 
@@ -115,7 +90,7 @@
                     <form class="palette-box" method="get" action="{{ route('search') }}" role="search" data-palette-form>
                         <label class="visually-hidden" for="palette-input">Search animals and people</label>
                         <input id="palette-input" name="q" type="search" autocomplete="off" spellcheck="false"
-                               placeholder="Animal, person, microchip or CITES reference"
+                               placeholder="a: iggy · p: smith · e: tank · cites: A"
                                role="combobox" aria-expanded="false" aria-autocomplete="list"
                                aria-controls="palette-results" aria-activedescendant="" data-palette-input>
                         <div id="palette-results" class="palette-results" role="listbox" aria-label="Search results" data-palette-results></div>
