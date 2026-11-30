@@ -61,7 +61,7 @@ class BrandTest extends TestCase
         $this->actingAs(User::factory()->staff()->create())
             ->get(route('home'))
             ->assertOk()
-            ->assertSee('<img class="sidebar-brand-icon" src="'.asset('images/pwa/easm.svg').'" alt="EASM"', false)
+            ->assertSee('<img class="menubar-brand-icon" src="'.asset('images/pwa/easm.svg').'" alt="EASM"', false)
             ->assertSee('<link rel="apple-touch-icon" sizes="180x180" href="'.asset('images/pwa/easm-180.png').'">', false);
 
         auth()->logout();

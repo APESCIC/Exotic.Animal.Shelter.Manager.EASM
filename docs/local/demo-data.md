@@ -51,7 +51,7 @@ DEV_AUTO_LOGIN=false
 DEV_AUTO_LOGIN_ROLE=admin
 ```
 
-- **`QA_LOGIN_ENABLED=true`** with **`APP_ENV=local`** turns on the amber **Developer sign-in** panel on `/login` (tagged Local only), the `/qa` fallback page, the in-app **Local QA — signed in as {role}** banner, and the sidebar role switcher. Sign-in and switch use CSRF-safe `POST` forms (`/qa/login`, `/qa/logout`).
+- **`QA_LOGIN_ENABLED=true`** with **`APP_ENV=local`** turns on the amber **Developer sign-in** panel on `/login` (tagged Local only), the `/qa` fallback page, the in-app **Local QA — signed in as {role}** banner, and the user-menu role switcher. Sign-in and switch use CSRF-safe `POST` forms (`/qa/login`, `/qa/logout`).
 - When the gate is off, or `APP_ENV` is not `local` (including production, staging and testing), the panel and banner are absent and QA routes return **404**.
 - The installer never sets `QA_LOGIN_ENABLED` or `DEV_AUTO_LOGIN` to true; it writes `APP_ENV=production`.
 - Optional **`DEV_AUTO_LOGIN=true`**: guests are signed in as `DEV_AUTO_LOGIN_ROLE`. It is ignored unless the QA gate is on and `APP_ENV=local`. Signing out pauses auto-login for that browser session; pick a role on the login page to resume. `/login`, `/adopt`, `/apply` and `/feeds` are never auto-logged-in.

@@ -83,6 +83,157 @@
         });
     }
 
+    function initMegaMenus() {
+        var items = Array.prototype.slice.call(document.querySelectorAll('[data-mega-item]'));
+        if (!items.length) {
+            return;
+        }
+
+        function closeAll(except) {
+            items.forEach(function (item) {
+                if (item === except) {
+                    return;
+                }
+                var trigger = item.querySelector('[data-mega-trigger]');
+                var panel = item.querySelector('[data-mega-panel]');
+                item.classList.remove('is-open');
+                if (trigger) {
+                    trigger.setAttribute('aria-expanded', 'false');
+                }
+                if (panel) {
+                    panel.hidden = true;
+                }
+            });
+        }
+
+        function openItem(item) {
+            closeAll(item);
+            var trigger = item.querySelector('[data-mega-trigger]');
+            var panel = item.querySelector('[data-mega-panel]');
+            item.classList.add('is-open');
+            if (trigger) {
+                trigger.setAttribute('aria-expanded', 'true');
+            }
+            if (panel) {
+                panel.hidden = false;
+                var first = panel.querySelector('[data-mega-option]');
+                if (first) {
+                    first.focus();
+                }
+            }
+        }
+
+        function optionsIn(item) {
+            return Array.prototype.slice.call(item.querySelectorAll('[data-mega-option]'));
+        }
+
+        items.forEach(function (item, index) {
+            var trigger = item.querySelector('[data-mega-trigger]');
+            var panel = item.querySelector('[data-mega-panel]');
+            if (!trigger || !panel) {
+                return;
+            }
+
+            trigger.addEventListener('click', function () {
+                if (item.classList.contains('is-open')) {
+                    closeAll();
+                    trigger.focus();
+                } else {
+                    openItem(item);
+                }
+            });
+
+            trigger.addEventListener('keydown', function (event) {
+                if (event.key === 'ArrowDown' || event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    openItem(item);
+                } else if (event.key === 'ArrowRight') {
+                    event.preventDefault();
+                    var next = items[(index + 1) % items.length].querySelector('[data-mega-trigger]');
+                    if (next) {
+                        closeAll();
+                        next.focus();
+                    }
+                } else if (event.key === 'ArrowLeft') {
+                    event.preventDefault();
+                    var prev = items[(index - 1 + items.length) % items.length].querySelector('[data-mega-trigger]');
+                    if (prev) {
+                        closeAll();
+                        prev.focus();
+                    }
+                } else if (event.key === 'Escape') {
+                    closeAll();
+                }
+            });
+
+            panel.addEventListener('keydown', function (event) {
+                var opts = optionsIn(item);
+                var current = opts.indexOf(document.activeElement);
+
+                if (event.key === 'Escape') {
+                    event.preventDefault();
+                    closeAll();
+                    trigger.focus();
+                } else if (event.key === 'ArrowDown') {
+                    event.preventDefault();
+                    if (opts.length) {
+                        opts[(current + 1) % opts.length].focus();
+                    }
+                } else if (event.key === 'ArrowUp') {
+                    event.preventDefault();
+                    if (opts.length) {
+                        opts[(current - 1 + opts.length) % opts.length].focus();
+                    }
+                } else if (event.key === 'Home') {
+                    event.preventDefault();
+                    if (opts[0]) {
+                        opts[0].focus();
+                    }
+                } else if (event.key === 'End') {
+                    event.preventDefault();
+                    if (opts.length) {
+                        opts[opts.length - 1].focus();
+                    }
+                }
+            });
+        });
+
+        document.addEventListener('click', function (event) {
+            if (!event.target.closest('[data-mega-item]')) {
+                closeAll();
+            }
+        });
+
+        document.addEventListener('keydown', function (event) {
+            if (event.altKey && event.shiftKey && !event.ctrlKey && !event.metaKey && !isTypingTarget(event.target)) {
+                var key = String(event.key || '').toUpperCase();
+                var map = {
+                    F: 'animals.index',
+                    N: 'animals.create',
+                    V: 'animals.shelter',
+                    O: 'observations.bulk',
+                    D: 'diary.index',
+                    P: 'people.index',
+                    C: 'compliance.cites.index'
+                };
+                var route = map[key];
+                if (!route) {
+                    return;
+                }
+                var link = document.querySelector('[data-mega-option][href]') && Array.prototype.find.call(
+                    document.querySelectorAll('[data-mega-option]'),
+                    function (el) {
+                        return (el.getAttribute('data-shortcut') || '').toUpperCase().endsWith('+' + key);
+                    }
+                );
+                if (link && link.href) {
+                    event.preventDefault();
+                    window.location.href = link.href;
+                }
+            }
+        });
+    }
+
     function isTypingTarget(el) {
         if (!el) {
             return false;
@@ -699,6 +850,7 @@
     document.addEventListener('DOMContentLoaded', function () {
         initTheme();
         initNavDrawer();
+        initMegaMenus();
         initPalette();
         initDirtyGuard();
         initServiceWorker();

@@ -8,7 +8,6 @@ use App\Models\DiaryTask;
 use App\Models\Document;
 use App\Models\Enclosure;
 use App\Models\MedicalRecord;
-use App\Models\RotaShift;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
@@ -27,7 +26,7 @@ class MobileTest extends TestCase
         parent::tearDown();
     }
 
-    public function test_today_lists_my_shift_due_tasks_and_medical_with_touch_actions(): void
+    public function test_today_lists_due_tasks_and_medical_with_touch_actions(): void
     {
         Carbon::setTestNow('2026-11-05 08:00:00');
         $staff = User::factory()->staff()->create();
@@ -38,13 +37,11 @@ class MobileTest extends TestCase
         DiaryTask::factory()->completed()->create(['title' => 'Already done', 'due_on' => '2026-11-05']);
         $wormer = MedicalRecord::factory()->for($iggy)->create(['type' => MedicalRecordType::Treatment, 'name' => 'Wormer', 'due_on' => '2026-11-04']);
         MedicalRecord::factory()->for($iggy)->create(['name' => 'Future jab', 'due_on' => '2026-12-01']);
-        $shift = RotaShift::factory()->for($staff)->create(['starts_at' => '2026-11-05 09:00', 'ends_at' => '2026-11-05 17:00', 'area' => 'Reptile house']);
-        RotaShift::factory()->create(['starts_at' => '2026-11-05 09:00', 'ends_at' => '2026-11-05 17:00']);
 
         $response = $this->actingAs($staff)->get(route('mobile.index'))->assertOk();
 
-        $response->assertSee('data-mobile-shift="'.$shift->id.'"', false)
-            ->assertSee('09:00–17:00')
+        $response->assertDontSee('Your shifts')
+            ->assertDontSee('rota', false)
             ->assertSee('data-mobile-task="'.$due->id.'"', false)
             ->assertSee('data-mobile-task="'.$overdue->id.'"', false)
             ->assertDontSee('Next week job')
@@ -54,7 +51,6 @@ class MobileTest extends TestCase
             ->assertSee('action="'.route('diary.complete', $due).'"', false)
             ->assertSee('action="'.route('medical.given', $wormer).'"', false)
             ->assertSee('data-offline-queue', false);
-        $this->assertSame(1, substr_count($response->getContent(), 'data-mobile-shift='));
     }
 
     public function test_volunteers_see_tasks_without_actions_they_cannot_take(): void

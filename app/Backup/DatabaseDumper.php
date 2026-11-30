@@ -25,9 +25,24 @@ class DatabaseDumper
             return array_values(array_map(fn ($row) => (string) $row->name, $rows));
         }
 
+        $database = (string) DB::getDatabaseName();
+
         return array_values(array_filter(
-            Schema::getTableListing(),
-            fn (string $table) => ! str_starts_with($table, 'sqlite_')
+            array_map(function (string $table) use ($database): ?string {
+                if (str_starts_with($table, 'sqlite_')) {
+                    return null;
+                }
+
+                // MySQL may return schema-qualified names when other databases are visible.
+                if (str_contains($table, '.')) {
+                    [$schema, $name] = explode('.', $table, 2);
+
+                    return $schema === $database ? $name : null;
+                }
+
+                return $table;
+            }, Schema::getTableListing()),
+            fn (?string $table): bool => $table !== null && $table !== ''
         ));
     }
 
