@@ -7,7 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Version numbers come from the `VERSION` file (set with `composer milestone:bump -- vX.Y.Z`). The git tag must be `v` plus that value.
 
-## [2.0.0] - Unreleased
+## [2.0.1] - Unreleased
+
+### Fixed
+
+- Cloudron OIDC install chooses the first admin by email only. Subject and group fields are removed from the installer; leftover `EASM_OIDC_ADMIN_SUB` / `EASM_OIDC_ADMIN_GROUP` values are ignored. First admin requires a verified provider email (`email_verified` present and true).
+
+## [2.0.0] - 2026-11-30
 
 ### Removed
 
@@ -38,3 +44,6 @@ Shelter dashboard and change timeline. See the [GitHub Release](https://github.c
 
 [1.4.1]: https://github.com/APESCIC/Exotic.Animal.Shelter.Manager.EASM/releases/tag/v1.4.1
 [1.4.0]: https://github.com/APESCIC/Exotic.Animal.Shelter.Manager.EASM/releases/tag/v1.4.0
+
+[2.0.1]: https://github.com/APESCIC/Exotic.Animal.Shelter.Manager.EASM/releases/tag/v2.0.1
+[2.0.0]: https://github.com/APESCIC/Exotic.Animal.Shelter.Manager.EASM/releases/tag/v2.0.0
