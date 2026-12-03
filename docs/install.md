@@ -55,7 +55,7 @@ Then:
 3. Make `storage/` and `bootstrap/cache/` writable by the web server.
 4. Public media: the installer (and `php artisan easm:ensure-public-storage`) creates `public/storage` with a symlink when the host allows it. If `symlink()` is disabled, uploads still display through the application `/storage/{path}` route. PHP temporary files stay under `storage/framework/tmp` inside the app tree (helpful under `open_basedir`).
 5. Open the site in a browser. You are sent to `/install`.
-6. Follow the stepped wizard: host requirements → database test → organisation and first admin → migrations (one per request, so a 30-second PHP limit is fine) → finish. The finish step writes a production `.env` (including `APP_KEY` when missing), creates the admin, and locks the installer.
+6. Follow the stepped wizard: **Check host** → **Database** → **Shelter** → **Sign-in and admin** → **Review** → **Install**. Migrations run one per request after you press Install EASM (fine under a 30-second PHP limit). Install writes a production `.env` (including `APP_KEY` when missing), creates the admin, and locks the installer.
 
 The wizard writes `.env`, runs the migrations in chunks, creates that admin (role `admin`) and writes `storage/app/installed`. After that, `/install` won't run again. Sign in at `/login`; see [features.md](features.md) for what each role can do.
 
@@ -65,8 +65,8 @@ Shelters install and update from a clone or a zip like this. Nothing is ever dep
 
 - **Most hosts:** the wizard asks for the database details and saves them as `DB_*` in `.env`.
 - **A Cloudron LAMP app:** Cloudron gives the app its MySQL database as `CLOUDRON_MYSQL_*` variables. The wizard then offers two choices:
-  - **Use the database Cloudron provides** (selected first). The wizard checks it can connect, sets `DB_CONNECTION=mysql` and removes any `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME` and `DB_PASSWORD` lines from `.env`. EASM then reads Cloudron's variables on every request, so it keeps working when Cloudron changes them after a restore or clone. Nothing about the database is written to `.env`.
-  - **Enter my own database details:** the same form as other hosts. `DB_*` in `.env` always takes priority over Cloudron's variables.
+  - **Use the Cloudron database (recommended)** (selected first). The wizard checks it can connect, sets `DB_CONNECTION=mysql` and removes any `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME` and `DB_PASSWORD` lines from `.env`. EASM then reads Cloudron's variables on every request, so it keeps working when Cloudron changes them after a restore or clone. Nothing about the database is written to `.env`.
+  - **Use a different database:** the same form as other hosts. `DB_*` in `.env` always takes priority over Cloudron's variables.
 - **Hosts that write `DB_*` themselves:** set `EASM_MANAGED_DATABASE=true` and the wizard skips the database step.
 
 ### Behind an HTTPS proxy
@@ -100,7 +100,7 @@ Layout on the app, all under `/app/data` (Cloudron backs it up):
 | `run.sh` | Starts the queue worker and scheduler once EASM is installed |
 | `PHP_VERSION` | Pinned to 8.3 by the first deploy |
 
-- **Database and mail:** EASM reads Cloudron's `CLOUDRON_MYSQL_*` and `CLOUDRON_MAIL_*` variables, so `shared/.env` has no `DB_*` or `MAIL_*` lines. In the wizard, choose "Use the database Cloudron provides".
+- **Database and mail:** EASM reads Cloudron's `CLOUDRON_MYSQL_*` and `CLOUDRON_MAIL_*` variables, so `shared/.env` has no `DB_*` or `MAIL_*` lines. In the wizard, choose "Use the Cloudron database (recommended)".
 - **Config is never cached**, so the wizard's changes to `.env` and any new Cloudron credentials apply at once. Routes, events and views are cached per release.
 - **HTTPS:** Cloudron's `rpaf.conf` tells Apache the request came over HTTPS, so Laravel builds `https://` links.
 - **First deploy:** after it, open `/install` and complete the wizard, then restart the app so `run.sh` starts the queue worker and scheduler. Copy `APP_KEY` from `shared/.env` (Cloudron File Manager) into the password manager: without it, encrypted data can't be recovered from a backup.

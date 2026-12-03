@@ -1,0 +1,581 @@
+/*
+ * EASM browser installer. Uses tokens from easm.css (no build step).
+ */
+
+.installer-body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--font-sans);
+    font-size: var(--font-size-base);
+    line-height: 1.5;
+    color: var(--color-text);
+    background:
+        radial-gradient(120% 80% at 0% 0%, color-mix(in srgb, var(--color-primary) 12%, transparent), transparent 55%),
+        var(--color-bg);
+}
+
+.installer-shell {
+    display: grid;
+    grid-template-columns: minmax(14rem, 17rem) minmax(0, 1fr);
+    min-height: 100vh;
+}
+
+.installer-rail {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    padding: var(--space-5) var(--space-4);
+    background: var(--color-surface);
+    border-right: 1px solid var(--color-border);
+}
+
+.installer-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+}
+
+.installer-brand img {
+    width: 7.5rem;
+    height: auto;
+    background: var(--color-surface);
+    border-radius: var(--radius-md);
+    padding: var(--space-2);
+}
+
+.installer-brand-title {
+    margin: 0;
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+.installer-brand-sub {
+    margin: 0;
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+}
+
+.installer-progress {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.installer-progress-label {
+    margin: 0;
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+}
+
+.installer-progress-track {
+    height: 0.35rem;
+    border-radius: var(--radius-pill);
+    background: var(--color-surface-alt);
+    overflow: hidden;
+}
+
+.installer-progress-bar {
+    height: 100%;
+    width: 0%;
+    background: var(--color-primary);
+    transition: width 0.2s ease;
+}
+
+.installer-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.installer-steps li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 2.5rem;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-md);
+    color: var(--color-text-muted);
+    border: 1px solid transparent;
+}
+
+.installer-steps li[aria-current="step"] {
+    color: var(--color-text);
+    background: var(--color-surface-alt);
+    border-color: var(--color-border);
+    font-weight: 600;
+}
+
+.installer-steps li.is-done {
+    color: var(--color-success-text);
+}
+
+.installer-step-index {
+    flex: 0 0 1.5rem;
+    width: 1.5rem;
+    height: 1.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-pill);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    background: var(--color-neutral-bg);
+    color: var(--color-neutral-text);
+}
+
+.installer-steps li[aria-current="step"] .installer-step-index {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+}
+
+.installer-steps li.is-done .installer-step-index {
+    background: var(--color-success-bg);
+    color: var(--color-success-text);
+}
+
+.installer-main {
+    padding: var(--space-6) var(--space-5);
+    max-width: 46rem;
+}
+
+.installer-main h1 {
+    margin: 0 0 var(--space-2);
+    font-size: var(--font-size-xl);
+}
+
+.installer-lead {
+    margin: 0 0 var(--space-5);
+    color: var(--color-text-muted);
+}
+
+.installer-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    padding: var(--space-5);
+}
+
+.installer-card h2 {
+    margin: 0 0 var(--space-2);
+    font-size: var(--font-size-lg);
+}
+
+.installer-hint {
+    margin: 0 0 var(--space-4);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+}
+
+.installer-panel[hidden] {
+    display: none !important;
+}
+
+.installer-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-5);
+}
+
+.installer-actions button,
+.installer-actions .button,
+.installer-btn {
+    min-height: 2.5rem;
+    min-width: 2.5rem;
+    padding: 0.55rem 1.1rem;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    background: var(--color-surface-alt);
+    color: var(--color-text);
+}
+
+.installer-btn-primary,
+.installer-actions .installer-btn-primary {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-on-primary);
+}
+
+.installer-btn-primary:hover:not(:disabled),
+.installer-actions .installer-btn-primary:hover:not(:disabled) {
+    background: var(--color-primary-hover);
+    border-color: var(--color-primary-hover);
+}
+
+.installer-btn:disabled,
+.installer-actions button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.installer-flash {
+    margin: 0 0 var(--space-4);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md);
+}
+
+.installer-flash[hidden] {
+    display: none !important;
+}
+
+.installer-flash.is-ok {
+    background: var(--color-success-bg);
+    color: var(--color-success-text);
+}
+
+.installer-flash.is-error {
+    background: var(--color-danger-bg);
+    color: var(--color-danger-text);
+}
+
+.installer-flash.is-warn {
+    background: var(--color-warning-bg);
+    color: var(--color-warning-text);
+}
+
+.installer-field {
+    margin: 0 0 var(--space-4);
+}
+
+.installer-field label,
+.installer-label {
+    display: block;
+    margin: 0 0 var(--space-2);
+    font-weight: 600;
+}
+
+.installer-field input,
+.installer-field select,
+.installer-input {
+    width: 100%;
+    min-height: 2.5rem;
+    padding: 0.5rem 0.65rem;
+    font: inherit;
+    color: var(--color-text);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+}
+
+.installer-field-error {
+    margin: var(--space-2) 0 0;
+    color: var(--color-danger-text);
+    font-size: var(--font-size-sm);
+}
+
+.installer-field-error[hidden] {
+    display: none !important;
+}
+
+.installer-password-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-2);
+    align-items: stretch;
+}
+
+.installer-choice-cards {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0 0 var(--space-4);
+}
+
+.installer-choice-card {
+    display: block;
+    padding: var(--space-4);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-bg);
+    cursor: pointer;
+}
+
+.installer-choice-card:has(input:checked) {
+    border-color: var(--color-primary);
+    background: var(--color-surface-alt);
+}
+
+.installer-choice-card input {
+    width: auto;
+    min-height: 1.5rem;
+    margin-right: var(--space-2);
+}
+
+.installer-choice-title {
+    font-weight: 700;
+}
+
+.installer-choice-hint {
+    display: block;
+    margin-top: var(--space-1);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+}
+
+.installer-check-groups {
+    display: grid;
+    gap: var(--space-4);
+}
+
+.installer-check-group h3 {
+    margin: 0 0 var(--space-2);
+    font-size: var(--font-size-base);
+}
+
+.installer-check-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-2);
+}
+
+.installer-check-row {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-3);
+    padding: var(--space-3);
+    border-radius: var(--radius-md);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+}
+
+.installer-check-status {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-weight: 700;
+    font-size: var(--font-size-sm);
+    white-space: nowrap;
+}
+
+.installer-check-status.is-pass {
+    color: var(--color-success-text);
+}
+
+.installer-check-status.is-warn {
+    color: var(--color-warning-text);
+}
+
+.installer-check-status.is-fail {
+    color: var(--color-danger-text);
+}
+
+.installer-check-body strong {
+    display: block;
+}
+
+.installer-check-fix {
+    margin: var(--space-1) 0 0;
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+}
+
+.installer-oidc-parts {
+    display: grid;
+    gap: var(--space-4);
+    margin: 0 0 var(--space-4);
+}
+
+.installer-oidc-part {
+    padding: var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-bg);
+}
+
+.installer-oidc-part h3 {
+    margin: 0 0 var(--space-2);
+    font-size: var(--font-size-base);
+}
+
+.installer-copy-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-2);
+}
+
+.installer-review-sections {
+    display: grid;
+    gap: var(--space-4);
+}
+
+.installer-review-section {
+    padding: var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-bg);
+}
+
+.installer-review-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-3);
+}
+
+.installer-review-head h3 {
+    margin: 0;
+    font-size: var(--font-size-base);
+}
+
+.installer-review-dl {
+    margin: 0;
+    display: grid;
+    grid-template-columns: minmax(7rem, 10rem) 1fr;
+    gap: var(--space-2) var(--space-3);
+}
+
+.installer-review-dl dt {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+}
+
+.installer-review-dl dd {
+    margin: 0;
+}
+
+.installer-task-list {
+    list-style: none;
+    margin: 0 0 var(--space-4);
+    padding: 0;
+    display: grid;
+    gap: var(--space-2);
+}
+
+.installer-task-list li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) 0;
+}
+
+.installer-task-list li.is-done {
+    color: var(--color-success-text);
+}
+
+.installer-task-list li.is-current {
+    font-weight: 700;
+}
+
+.installer-meter {
+    width: 100%;
+    height: 0.75rem;
+    border-radius: var(--radius-pill);
+    background: var(--color-surface-alt);
+    overflow: hidden;
+    margin: 0 0 var(--space-3);
+}
+
+.installer-meter > span {
+    display: block;
+    height: 100%;
+    width: 0%;
+    background: var(--color-primary);
+    transition: width 0.2s ease;
+}
+
+.installer-success {
+    text-align: left;
+}
+
+.installer-success-badge {
+    display: inline-block;
+    margin: 0 0 var(--space-3);
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-pill);
+    background: var(--color-success-bg);
+    color: var(--color-success-text);
+    font-weight: 700;
+    font-size: var(--font-size-sm);
+}
+
+.installer-noscript {
+    margin-top: var(--space-5);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--color-border);
+}
+
+.installer-noscript fieldset {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    margin: 0 0 var(--space-4);
+    padding: var(--space-4);
+}
+
+.installer-strength {
+    margin: var(--space-2) 0 0;
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media (max-width: 52rem) {
+    .installer-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .installer-rail {
+        border-right: 0;
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .installer-steps {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .installer-steps li {
+        flex: 1 1 auto;
+    }
+}
+
+@media (max-width: 390px) {
+    .installer-main {
+        padding: var(--space-4) var(--space-3);
+    }
+
+    .installer-card {
+        padding: var(--space-4);
+    }
+
+    .installer-actions {
+        flex-direction: column;
+    }
+
+    .installer-actions button,
+    .installer-actions .button,
+    .installer-btn {
+        width: 100%;
+    }
+
+    .installer-password-row,
+    .installer-copy-row,
+    .installer-review-dl {
+        grid-template-columns: 1fr;
+    }
+
+    .installer-body {
+        overflow-x: hidden;
+    }
+}

@@ -57,7 +57,7 @@ If the panel can only use the application root (the folder that contains `public
 
 1. Open the site in a browser. You are sent to `/install`.
 2. First open `/check.php` if you want a plain-PHP host report (no Laravel). After install it locks.
-3. Complete the wizard: requirements → database → organisation and first admin → migrations → finish.
+3. Complete the wizard: **Check host** → **Database** → **Shelter** → **Sign-in and admin** → **Review** → **Install**.
 4. Sign in at `/login` with the admin you created.
 
 The wizard writes `.env` (including `APP_KEY` when missing), runs migrations in short steps (fine on a 30-second PHP limit), creates the admin and writes `storage/app/installed`.

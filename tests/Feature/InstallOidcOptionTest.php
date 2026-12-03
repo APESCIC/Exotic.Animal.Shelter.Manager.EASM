@@ -49,7 +49,7 @@ class InstallOidcOptionTest extends TestCase
 
         $this->get(route('install.show'))
             ->assertOk()
-            ->assertSee('Enable Cloudron OIDC sign-in', false)
+            ->assertSee('Use Cloudron sign-in', false)
             ->assertSee('/auth/cloudron/callback', false)
             ->assertSee('First admin email', false)
             ->assertDontSee('First admin Cloudron subject (sub)', false)
