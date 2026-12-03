@@ -23,6 +23,7 @@ use App\Models\ObservationType;
 use App\Models\Payment;
 use App\Models\Person;
 use App\Models\StockItem;
+use App\Models\SubjectAccessRequest;
 use App\Models\User;
 use App\Models\WaitingListEntry;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -46,7 +47,13 @@ class LayoutTest extends TestCase
             'observation' => AnimalObservation::factory()->for($animal)->create(),
             'observationType' => ObservationType::factory()->create(),
             'diet' => Diet::factory()->for($animal)->create(),
-            'person' => Person::factory()->create(),
+            'person' => ($person = Person::factory()->create()),
+            'sar' => SubjectAccessRequest::query()->create([
+                'person_id' => $person->id,
+                'created_by' => $admin->id,
+                'received_on' => now()->toDateString(),
+                'due_on' => now()->addMonth()->toDateString(),
+            ]),
             'application' => Application::factory()->create(),
             'lostFoundReport' => LostFoundReport::factory()->create(),
             'animalControlCase' => AnimalControlCase::factory()->create(),
@@ -69,7 +76,14 @@ class LayoutTest extends TestCase
                 && ! str_ends_with((string) $route->getName(), '.json')
                 && ! str_ends_with((string) $route->getName(), '.pdf')
                 && ! str_ends_with((string) $route->getName(), '.csv')
-                && ! str_ends_with((string) $route->getName(), '.download'));
+                && ! str_ends_with((string) $route->getName(), '.download')
+                // CSV import wizard steps redirect when the upload session is empty.
+                && ! in_array((string) $route->getName(), [
+                    'admin.import.animals.map',
+                    'admin.import.animals.preview',
+                    'admin.import.people.map',
+                    'admin.import.people.preview',
+                ], true));
 
         $this->assertGreaterThan(20, $routes->count());
 

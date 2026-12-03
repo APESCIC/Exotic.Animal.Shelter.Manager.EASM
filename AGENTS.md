@@ -128,7 +128,8 @@ Operator Cloudron LAMP guide: [docs/hosting/cloudron-lamp.md](docs/hosting/cloud
 
 - Laravel Herd is the only local stack; do not document Laragon as current practice.
 - Herd MySQL can show as `error` in the status table while port 3306 answers; trust the preview script's port check.
-- If Herd's `php83\php.exe` CLI makes PowerShell throw `AccessViolationException` on `CreateProcess`, FastCGI can still serve `https://easm.test`; restart the agent terminal (or Herd) and prefer `composer test` / CI on PHP 8.3 rather than another PHP install.
+- If Herd's `php83\php.exe` CLI makes PowerShell throw `AccessViolationException` on `CreateProcess`, FastCGI can still serve `https://easm.test`; restart the agent terminal (or Herd) and prefer `composer test` / CI on PHP 8.3 rather than another PHP install. Locally, Herd's `php84\php.exe` can run `vendor/phpunit/phpunit/phpunit` when php83 CLI is broken.
+- From v2.1.0: admin CSV import under `/admin/import/animals` and `/admin/import/people`; UK GDPR erasure and SAR under the person record; staff guide [docs/data-protection.md](docs/data-protection.md). Daily `easm:anonymise-expired-holds` is scheduled in `routes/console.php` (Cloudron `run.sh` starts the scheduler).
 - Do not run `php artisan config:cache` on Cloudron (MySQL credentials can rotate).
 - Minisign public key id `0263FE993EE2A87C`.
 - CodeQL uses free default setup on this public repo via the organisation's **GitHub recommended** code security configuration (not a `codeql.yml` workflow). Attaching **APESCIC Security Off** disables scanning and causes `startup_failure`.

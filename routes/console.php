@@ -3,6 +3,9 @@
 use Database\Seeders\DemoSeeder;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Schedule;
+
+Schedule::command('easm:anonymise-expired-holds')->daily();
 
 Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());

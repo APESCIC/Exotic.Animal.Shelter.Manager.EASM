@@ -35,6 +35,8 @@ class Person extends Model
         'homechecked',
         'flags',
         'notes',
+        'anonymised_at',
+        'is_system',
     ];
 
     /**
@@ -47,7 +49,30 @@ class Person extends Model
             'banned' => 'boolean',
             'homechecked' => 'boolean',
             'flags' => 'array',
+            'anonymised_at' => 'datetime',
+            'is_system' => 'boolean',
         ];
+    }
+
+    public function isAnonymised(): bool
+    {
+        return $this->anonymised_at !== null;
+    }
+
+    /**
+     * @return HasMany<PersonLegalHold, $this>
+     */
+    public function legalHolds(): HasMany
+    {
+        return $this->hasMany(PersonLegalHold::class);
+    }
+
+    /**
+     * @return HasMany<SubjectAccessRequest, $this>
+     */
+    public function subjectAccessRequests(): HasMany
+    {
+        return $this->hasMany(SubjectAccessRequest::class);
     }
 
     public function flagsLabel(): string

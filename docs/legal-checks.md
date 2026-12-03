@@ -53,3 +53,20 @@ Prepared 23/11/2026 for APES CIC. **Not legal advice.** Every point below **need
 - SI 2018/486 Schedule 1: https://www.legislation.gov.uk/uksi/2018/486/schedule/1
 - Zoo Licensing Act 1981: https://www.legislation.gov.uk/ukpga/1981/37 (not fetched this session)
 - Invasive species rules: https://www.gov.uk/guidance/invasive-non-native-alien-animal-species-rules-in-england-and-wales (not fetched this session)
+
+## UK GDPR and data protection
+
+Staff procedures: [data-protection.md](data-protection.md). **Not legal advice.** Recheck ICO pages before each release that changes erasure or SAR behaviour.
+
+| Topic | Source |
+| --- | --- |
+| Right to erasure (Art 17) | https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/right-to-erasure/ |
+| Right of access (Art 15) | https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/right-of-access/ |
+| Time limits / extensions | https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/right-of-access/how-long-do-we-have-to-respond/ |
+| UK GDPR text | https://www.legislation.gov.uk/eur/2016/679/contents |
+| Data Protection Act 2018 (exemptions Sch 2) | https://www.legislation.gov.uk/ukpga/2018/12/contents |
+| England and Wales bank holidays | https://www.gov.uk/bank-holidays |
+| Limitation Act 1980 (six-year claims) | https://www.legislation.gov.uk/ukpga/1980/58 |
+| HMRC records retention | https://www.gov.uk/government/publications/hmrc-records-management-and-retention-and-disposal-policy |
+
+CITES, WTR and DWA **name/address retention periods after erasure are APES policy**, not periods fixed in wildlife statute; see the table in [data-protection.md](data-protection.md).
