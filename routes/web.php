@@ -54,6 +54,7 @@ use App\Http\Controllers\QuickLinkController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\SponsorshipController;
+use App\Http\Controllers\SubjectAccessRequestController;
 use App\Http\Controllers\StockItemController;
 use App\Http\Controllers\StockMovementController;
 use App\Http\Controllers\UpdateCheckCronController;
@@ -244,6 +245,13 @@ Route::middleware(['auth', DeduplicateClientRequests::class])->group(function ()
     Route::put('/people/{person}', [PersonController::class, 'update'])->name('people.update');
     Route::get('/people/{person}/erase', [PersonController::class, 'confirmErase'])->name('people.erase.confirm');
     Route::post('/people/{person}/erase', [PersonController::class, 'erase'])->name('people.erase');
+    Route::get('/people/{person}/sar', [SubjectAccessRequestController::class, 'index'])->name('people.sar.index');
+    Route::get('/people/{person}/sar/create', [SubjectAccessRequestController::class, 'create'])->name('people.sar.create');
+    Route::post('/people/{person}/sar', [SubjectAccessRequestController::class, 'store'])->name('people.sar.store');
+    Route::get('/people/{person}/sar/{sar}', [SubjectAccessRequestController::class, 'show'])->name('people.sar.show');
+    Route::put('/people/{person}/sar/{sar}', [SubjectAccessRequestController::class, 'update'])->name('people.sar.update');
+    Route::post('/people/{person}/sar/{sar}/withhold', [SubjectAccessRequestController::class, 'storeWithhold'])->name('people.sar.withhold');
+    Route::post('/people/{person}/sar/{sar}/export', [SubjectAccessRequestController::class, 'export'])->name('people.sar.export');
 
     Route::get('/waiting-list', [WaitingListEntryController::class, 'index'])->name('waiting-list.index');
     Route::get('/waiting-list/create', [WaitingListEntryController::class, 'create'])->name('waiting-list.create');

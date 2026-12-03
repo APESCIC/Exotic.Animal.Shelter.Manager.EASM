@@ -88,6 +88,10 @@
         <p><a class="button" href="{{ route('people.edit', $person) }}">Edit</a></p>
     @endif
 
+    @if (auth()->user()?->role?->isAdmin() && ! $person->is_system)
+        <p><a class="button" href="{{ route('people.sar.index', $person) }}">Subject access requests</a></p>
+    @endif
+
     @if (auth()->user()?->role?->isAdmin() && ! $person->isAnonymised() && ! $person->is_system)
         <p><a class="button" href="{{ route('people.erase.confirm', $person) }}">Erase or anonymise (UK GDPR)</a></p>
     @endif

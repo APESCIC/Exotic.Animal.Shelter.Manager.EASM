@@ -67,6 +67,14 @@ class Person extends Model
         return $this->hasMany(PersonLegalHold::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<SubjectAccessRequest, $this>
+     */
+    public function subjectAccessRequests(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(SubjectAccessRequest::class);
+    }
+
     public function flagsLabel(): string
     {
         $flags = $this->flags;
