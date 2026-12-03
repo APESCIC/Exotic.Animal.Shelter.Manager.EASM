@@ -53,7 +53,8 @@ Sign in at `/login` with the admin email and password, or (when enabled) with Cl
 
 ## People, adoption and applications
 
-- **People:** admin and staff manage people and contacts at `/people` (categories, banned and homechecked flags, find and filter). People custom fields defined for the person entity appear on create/edit and on the person record (species filter does not apply).
+- **People:** admin and staff manage people and contacts at `/people` (categories, banned and homechecked flags, find and filter). People custom fields defined for the person entity appear on create/edit and on the person record (species filter does not apply). Administrators can import people from CSV, erase or anonymise a person under UK GDPR (with legal holds), and answer subject access requests (ZIP export). Staff guide: [data-protection.md](data-protection.md).
+- **CSV import:** administrators import animals and people under Administration (upload → map columns → preview / dry-run → commit).
 - **Waiting list:** admin and staff keep a waiting list at `/waiting-list` of people who want to surrender an animal or adopt one.
   - Each entry has an urgency (urgent, high, normal, low), a species (free text), and a linked contact or free-text contact details.
   - The list shows the most urgent first, then the longest waiting.
