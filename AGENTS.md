@@ -121,13 +121,14 @@ Operator Cloudron LAMP guide: [docs/hosting/cloudron-lamp.md](docs/hosting/cloud
 - UK English. Commit messages: `fix: what changed (Refs #123)`.
 - Published Releases also get a shared-hosting zip from `release-package.yml` (`release: published` only): `easm-X.Y.Z.zip`, `SHA256SUMS` and a minisign signature. Public key: `resources/keys/easm-release.minisign.pub`. Private key: repository secret `MINISIGN_SECRET_KEY` (never in git).
 - Pre-install host check: `/check.php` (plain PHP under `install/requirements/`). Herd serves it via `LocalValetDriver.php` (must extend `Valet\Drivers\LaravelValetDriver`).
-- Update recovery: `/recover.php?token=…` (plain PHP under `install/recovery/`). Update token: `storage/app/update/recovery.token` while an update is in progress. Admin recovery (OIDC down): `storage/app/admin-recovery.token` from APES Vault item **EASM Admin Recovery Token** (never in git). Optional Cloudron OIDC: env keys `EASM_OIDC_*` (names in `.env.example`); guide [docs/hosting/cloudron-oidc.md](docs/hosting/cloudron-oidc.md).
+- Update recovery: `/recover.php?token=…` (plain PHP under `install/recovery/`). Update token: `storage/app/update/recovery.token` while an update is in progress. Admin recovery (OIDC down): `storage/app/admin-recovery.token` from APES Vault item **EASM Admin Recovery Token** (never in git). Optional Cloudron OIDC: env keys `EASM_OIDC_*` (names in `.env.example`; first admin is email-only — no `EASM_OIDC_ADMIN_SUB` / `EASM_OIDC_ADMIN_GROUP`); guide [docs/hosting/cloudron-oidc.md](docs/hosting/cloudron-oidc.md).
 - Shared hosting: prefer document root `public/`. Browser installer at `/install`.
 
 ## Decisions and gotchas
 
 - Laravel Herd is the only local stack; do not document Laragon as current practice.
 - Herd MySQL can show as `error` in the status table while port 3306 answers; trust the preview script's port check.
+- If Herd's `php83\php.exe` CLI makes PowerShell throw `AccessViolationException` on `CreateProcess`, FastCGI can still serve `https://easm.test`; restart the agent terminal (or Herd) and prefer `composer test` / CI on PHP 8.3 rather than another PHP install.
 - Do not run `php artisan config:cache` on Cloudron (MySQL credentials can rotate).
 - Minisign public key id `0263FE993EE2A87C`.
 - CodeQL uses free default setup on this public repo via the organisation's **GitHub recommended** code security configuration (not a `codeql.yml` workflow). Attaching **APESCIC Security Off** disables scanning and causes `startup_failure`.
