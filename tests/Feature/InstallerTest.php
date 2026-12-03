@@ -58,10 +58,14 @@ class InstallerTest extends TestCase
         $this->get(route('install.show'))
             ->assertOk()
             ->assertSee('Install', false)
-            ->assertSee('Organisation', false)
+            ->assertSee('Check host', false)
+            ->assertSee('Shelter', false)
+            ->assertSee('Sign-in and admin', false)
+            ->assertSee('Review', false)
             ->assertSee('Europe/London', false)
             ->assertSee('name="db_database"', false)
-            ->assertSee('name="admin_email"', false);
+            ->assertSee('name="admin_email"', false)
+            ->assertSee('css/installer.css', false);
     }
 
     public function test_successful_install_writes_config_and_blocks_a_second_run(): void
@@ -178,7 +182,7 @@ class InstallerTest extends TestCase
 
         $without = $this->get(route('install.show'));
         $without->assertOk();
-        $this->assertStringNotContainsString('Use the database Cloudron provides', $without->getContent());
+        $this->assertStringNotContainsString('Use the Cloudron database', $without->getContent());
         $this->assertStringContainsString('name="db_database"', $without->getContent());
 
         $this->useCloudronDatabase();
@@ -186,8 +190,8 @@ class InstallerTest extends TestCase
         $with = $this->get(route('install.show'));
         $with->assertOk();
         $html = $with->getContent();
-        $this->assertStringContainsString('Use the database Cloudron provides', $html);
-        $this->assertStringContainsString('Enter my own database details', $html);
+        $this->assertStringContainsString('Use the Cloudron database', $html);
+        $this->assertStringContainsString('Use a different database', $html);
         $this->assertStringContainsString('name="db_source"', $html);
         $this->assertStringContainsString('value="cloudron"', $html);
         $this->assertStringNotContainsString('cloudron_user', $html);
