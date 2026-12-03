@@ -4,9 +4,12 @@ namespace App\Http\Controllers;
 
 use App\Enums\CustomFieldEntity;
 use App\Enums\PersonCategory;
+use App\Enums\UserRole;
+use App\Gdpr\PersonEraser;
 use App\Http\Requests\StorePersonRequest;
 use App\Http\Requests\UpdatePersonRequest;
 use App\Models\Person;
+use App\Models\PersonLegalHold;
 use App\Services\CustomFieldSync;
 use App\Support\LookupField;
 use Illuminate\Http\RedirectResponse;
@@ -69,13 +72,42 @@ class PersonController extends Controller
     {
         $person->load('customFieldValues');
 
+        $legalHolds = PersonLegalHold::query()
+            ->where('person_id', $person->id)
+            ->orderBy('ends_on')
+            ->get();
+
         return view('people.show', [
             'person' => $person,
+            'legalHolds' => $legalHolds,
             'customFieldDefinitions' => $this->customFields->overviewDefinitions(
                 CustomFieldEntity::Person,
                 $person->customFieldValues->pluck('definition_id'),
             ),
         ]);
+    }
+
+    public function confirmErase(Person $person, PersonEraser $eraser): View
+    {
+        $this->authorizeAdmin();
+        abort_if($person->is_system || $person->isAnonymised(), 404);
+
+        return view('people.erase', [
+            'person' => $person,
+            'holds' => $eraser->previewHolds($person),
+        ]);
+    }
+
+    public function erase(Person $person, PersonEraser $eraser): RedirectResponse
+    {
+        $this->authorizeAdmin();
+        abort_if($person->is_system || $person->isAnonymised(), 404);
+
+        $eraser->erase($person);
+
+        return redirect()
+            ->route('people.show', $person)
+            ->with('status', 'Person erased. Legal holds keep name, address and date where required.');
     }
 
     public function edit(Person $person): View
@@ -125,6 +157,12 @@ class PersonController extends Controller
     private function authorizeManage(): void
     {
         abort_unless($this->requestUserCanManage(), 403);
+    }
+
+    private function authorizeAdmin(): void
+    {
+        $role = request()->user()?->role;
+        abort_unless($role instanceof UserRole && $role->isAdmin(), 403);
     }
 
     private function requestUserCanManage(): bool

@@ -46,8 +46,50 @@
         </table>
     @endif
 
-    @if (auth()->user()?->role?->canManagePeople())
+    @if ($person->isAnonymised())
+        <p class="flash" role="status">This person was erased on {{ $person->anonymised_at->timezone(config('app.timezone'))->format('d/m/Y H:i') }}.</p>
+    @endif
+
+    @if (($legalHolds ?? collect())->isNotEmpty())
+        <h2>Legal holds</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Type</th>
+                    <th>Reason</th>
+                    <th>Name / address</th>
+                    <th>Date</th>
+                    <th>Keep until</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach ($legalHolds as $hold)
+                    <tr>
+                        <td>{{ $hold->hold_type }}</td>
+                        <td>{{ $hold->reason }}</td>
+                        <td>
+                            @if ($hold->anonymised_at)
+                                Anonymised
+                            @else
+                                {{ $hold->held_name }}@if ($hold->held_address)<br>{{ $hold->held_address }}@endif
+                            @endif
+                        </td>
+                        <td>{{ $hold->held_on?->format('d/m/Y') ?? '—' }}</td>
+                        <td>{{ $hold->ends_on->format('d/m/Y') }}</td>
+                        <td>{{ $hold->anonymised_at ? 'Released' : 'Active' }}</td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
+    @endif
+
+    @if (auth()->user()?->role?->canManagePeople() && ! $person->isAnonymised() && ! $person->is_system)
         <p><a class="button" href="{{ route('people.edit', $person) }}">Edit</a></p>
+    @endif
+
+    @if (auth()->user()?->role?->isAdmin() && ! $person->isAnonymised() && ! $person->is_system)
+        <p><a class="button" href="{{ route('people.erase.confirm', $person) }}">Erase or anonymise (UK GDPR)</a></p>
     @endif
 
     @if (auth()->user()?->role?->canViewFinance())

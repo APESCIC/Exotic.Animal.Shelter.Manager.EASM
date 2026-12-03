@@ -242,6 +242,8 @@ Route::middleware(['auth', DeduplicateClientRequests::class])->group(function ()
     Route::get('/people/{person}', [PersonController::class, 'show'])->name('people.show');
     Route::get('/people/{person}/edit', [PersonController::class, 'edit'])->name('people.edit');
     Route::put('/people/{person}', [PersonController::class, 'update'])->name('people.update');
+    Route::get('/people/{person}/erase', [PersonController::class, 'confirmErase'])->name('people.erase.confirm');
+    Route::post('/people/{person}/erase', [PersonController::class, 'erase'])->name('people.erase');
 
     Route::get('/waiting-list', [WaitingListEntryController::class, 'index'])->name('waiting-list.index');
     Route::get('/waiting-list/create', [WaitingListEntryController::class, 'create'])->name('waiting-list.create');
