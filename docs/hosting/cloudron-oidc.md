@@ -25,13 +25,14 @@ APES's production client was created on 23/11/2026 and is named **EASM**. For th
 
 ## Installer option
 
-When Cloudron's MySQL is detected (`CLOUDRON_MYSQL_HOST`), the installer shows an optional Cloudron OIDC step (off by default). Turning it on:
+When Cloudron's MySQL is detected (`CLOUDRON_MYSQL_HOST`), the installer **Sign-in and admin** step shows **Use Cloudron sign-in** (off by default). Turning it on walks through four parts:
 
-- Pre-fills a discovery URL when possible
-- Shows the exact callback URL with a copy button
-- Checks the discovery document before continuing
-- Asks only for the **first admin email** (required). Use the primary email on the Cloudron account that will sign in first
-- Skips the local admin password and sends you to Cloudron to create the first admin
+1. **Connect to Cloudron** — OpenID discovery address (pre-filled when possible) with **Check address**
+2. **Add EASM to Cloudron** — callback URL with **Copy** (announces Copied)
+3. **Paste client ID and secret** — secret masked with Show
+4. **Choose the first administrator** — **first admin email** only (required). Use the primary email on the Cloudron account that will sign in first
+
+Local admin name/password is hidden while Cloudron sign-in is on. After Review, Install creates the first admin on the first successful Cloudron sign-in.
 
 The first Cloudron sign-in whose verified email matches that address (case-insensitive) becomes the EASM administrator. EASM stores the provider `sub` on the user for later sign-in matching; subject and group are **not** installer fields.
 

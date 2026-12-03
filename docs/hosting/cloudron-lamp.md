@@ -93,7 +93,7 @@ Create `/app/data/easm/.env` from the package’s `.env.example` (or let the `/i
 
 | Topic | What to do |
 | --- | --- |
-| Database | Prefer the wizard choice **Use the database Cloudron provides**. That removes `DB_HOST` / `DB_PORT` / `DB_DATABASE` / `DB_USERNAME` / `DB_PASSWORD` from `.env` so EASM reads `${CLOUDRON_MYSQL_*}` on every request. |
+| Database | Prefer the wizard choice **Use the Cloudron database (recommended)**. That removes `DB_HOST` / `DB_PORT` / `DB_DATABASE` / `DB_USERNAME` / `DB_PASSWORD` from `.env` so EASM reads `${CLOUDRON_MYSQL_*}` on every request. |
 | Managed DB flag | If you write no `DB_*` yourself and skip the wizard DB step, set `EASM_MANAGED_DATABASE=true`. |
 | Mail | Leave `MAIL_*` unset when using Cloudron mail; EASM can use `${CLOUDRON_MAIL_*}` the same way as MySQL. Or configure SMTP in the wizard if you use another provider. |
 | Trusted proxies | Leave `EASM_TRUSTED_PROXIES` empty on a normal Cloudron LAMP app — `rpaf.conf` already tells PHP the request was HTTPS. See [Behind an HTTPS proxy](../install.md#behind-an-https-proxy). |
@@ -107,11 +107,12 @@ Cloudron can rotate the MySQL password (restore, clone, addon changes). If Larav
 ## 6. Run the install wizard
 
 1. Open `https://<your-lamp-domain>/install` in a browser.
-2. Complete the steps (requirements, database choice, shelter details, admin account).
-3. Choose **Use the database Cloudron provides** when offered.
-4. When the wizard finishes, sign in at `/login`.
-5. Confirm `GET /health` returns JSON with `"status":"ok"` and the expected `version`.
-6. Confirm the Cloudron dashboard shows the app as **Running**.
+2. Complete the six steps: **Check host** → **Database** → **Shelter** → **Sign-in and admin** → **Review** → **Install**.
+3. On Database, choose **Use the Cloudron database (recommended)** when offered.
+4. On Sign-in and admin, turn on **Use Cloudron sign-in** only if you have created an OpenID client (see [cloudron-oidc.md](cloudron-oidc.md)); otherwise create a local first admin.
+5. When the wizard finishes, sign in at `/login`.
+6. Confirm `GET /health` returns JSON with `"status":"ok"` and the expected `version`.
+7. Confirm the Cloudron dashboard shows the app as **Running**.
 
 ## 7. Updates (v0.9.0 web updater)
 
