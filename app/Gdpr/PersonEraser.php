@@ -235,6 +235,4 @@ class PersonEraser
 
         return $fyEnd->addYears(6)->toDateString();
     }
-
 }
-

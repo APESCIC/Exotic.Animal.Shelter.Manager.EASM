@@ -60,17 +60,17 @@ class Person extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<PersonLegalHold, $this>
+     * @return HasMany<PersonLegalHold, $this>
      */
-    public function legalHolds(): \Illuminate\Database\Eloquent\Relations\HasMany
+    public function legalHolds(): HasMany
     {
         return $this->hasMany(PersonLegalHold::class);
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<SubjectAccessRequest, $this>
+     * @return HasMany<SubjectAccessRequest, $this>
      */
-    public function subjectAccessRequests(): \Illuminate\Database\Eloquent\Relations\HasMany
+    public function subjectAccessRequests(): HasMany
     {
         return $this->hasMany(SubjectAccessRequest::class);
     }
