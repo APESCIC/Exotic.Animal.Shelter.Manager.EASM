@@ -300,6 +300,7 @@ class MainMenu
                     $this->item('Document templates', 'Letters and forms', 'admin.document-templates.index', ['admin.document-templates.*']),
                     $this->item('Partner feed', 'Publishing', 'admin.publishing.edit', ['admin.publishing.*']),
                     $this->item('Import animals', 'CSV from ASM or similar', 'admin.import.animals.create', ['admin.import.animals.*']),
+                    $this->item('Import people', 'CSV from ASM or similar', 'admin.import.people.create', ['admin.import.people.*']),
                     $this->item('Backups', 'Download and restore', 'admin.backups.index', ['admin.backups.*']),
                     $this->item('Update', 'Install a new version', 'admin.update.index', ['admin.update.*']),
                 ],
