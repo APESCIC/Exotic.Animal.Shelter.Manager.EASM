@@ -23,6 +23,7 @@ use App\Models\ObservationType;
 use App\Models\Payment;
 use App\Models\Person;
 use App\Models\StockItem;
+use App\Models\SubjectAccessRequest;
 use App\Models\User;
 use App\Models\WaitingListEntry;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -46,7 +47,13 @@ class LayoutTest extends TestCase
             'observation' => AnimalObservation::factory()->for($animal)->create(),
             'observationType' => ObservationType::factory()->create(),
             'diet' => Diet::factory()->for($animal)->create(),
-            'person' => Person::factory()->create(),
+            'person' => ($person = Person::factory()->create()),
+            'sar' => SubjectAccessRequest::query()->create([
+                'person_id' => $person->id,
+                'created_by' => $admin->id,
+                'received_on' => now()->toDateString(),
+                'due_on' => now()->addMonth()->toDateString(),
+            ]),
             'application' => Application::factory()->create(),
             'lostFoundReport' => LostFoundReport::factory()->create(),
             'animalControlCase' => AnimalControlCase::factory()->create(),
