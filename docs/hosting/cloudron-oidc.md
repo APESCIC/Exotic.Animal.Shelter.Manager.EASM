@@ -8,7 +8,7 @@ Laravel Herd is for local development and testing only: local EASM accounts, OID
 
 ## Testing on QA
 
-Cloudron OIDC sign-in is tested on QA (QA may use a client on the QA side). Do not create or use a live APES production OpenID client until a later go-live step outside v1.7.0.
+Cloudron OIDC sign-in is tested on QA (QA may use a client on the QA side). Do not create or use a live APES production OpenID client until a later go-live step.
 
 ## Stock Cloudron LAMP
 
@@ -21,7 +21,7 @@ EASM stays on the stock Cloudron LAMP app. LAMP does **not** inject `CLOUDRON_OI
 3. Request scopes `openid profile email groups`. Signing: RS256. There is no admin claim.
 4. Look up the client ID and secret in Cloudron Users → OpenID when needed. They are **not** stored in the APES Vault. Paste them into the installer or settings; they live only in the server's `.env` (`EASM_OIDC_*` keys), never in git.
 
-APES's production client was created on 23/11/2026 and is named **EASM**. For the APES Cloudron, the discovery URL is `https://my.cloudron.apes.org.uk/.well-known/openid-configuration`. Going live with that client is a later step; v1.7.0 ships the feature with OIDC off until configured.
+APES's production client was created on 23/11/2026 and is named **EASM**. For the APES Cloudron, the discovery URL is `https://my.cloudron.apes.org.uk/.well-known/openid-configuration`. Going live with that client is a later step; ship with OIDC off until configured.
 
 ## Installer option
 
@@ -30,8 +30,12 @@ When Cloudron's MySQL is detected (`CLOUDRON_MYSQL_HOST`), the installer shows a
 - Pre-fills a discovery URL when possible
 - Shows the exact callback URL with a copy button
 - Checks the discovery document before continuing
-- Asks for the first admin's email and/or Cloudron subject (`sub`) and/or group
+- Asks only for the **first admin email** (required). Use the primary email on the Cloudron account that will sign in first
 - Skips the local admin password and sends you to Cloudron to create the first admin
+
+The first Cloudron sign-in whose verified email matches that address (case-insensitive) becomes the EASM administrator. EASM stores the provider `sub` on the user for later sign-in matching; subject and group are **not** installer fields.
+
+EASM refuses first-admin if the provider email is missing, if `email_verified` is absent, or if `email_verified` is not true. Leftover `EASM_OIDC_ADMIN_SUB` or `EASM_OIDC_ADMIN_GROUP` values from older installs are ignored and do not grant admin.
 
 Turning the option off keeps the usual local admin step.
 
@@ -49,4 +53,6 @@ For admin access when the OpenID provider is unreachable, place a one-time token
 
 ## Env keys (names only)
 
-See `.env.example`: `EASM_OIDC_ENABLED`, `EASM_OIDC_DISCOVERY_URL`, `EASM_OIDC_CLIENT_ID`, `EASM_OIDC_CLIENT_SECRET`, `EASM_OIDC_ADMIN_EMAIL`, `EASM_OIDC_ADMIN_SUB`, `EASM_OIDC_ADMIN_GROUP`, `EASM_OIDC_GROUP_ROLE_MAP`.
+See `.env.example`: `EASM_OIDC_ENABLED`, `EASM_OIDC_DISCOVERY_URL`, `EASM_OIDC_CLIENT_ID`, `EASM_OIDC_CLIENT_SECRET`, `EASM_OIDC_ADMIN_EMAIL`, `EASM_OIDC_GROUP_ROLE_MAP`.
+
+Older keys `EASM_OIDC_ADMIN_SUB` and `EASM_OIDC_ADMIN_GROUP` are unused; if present in an existing `.env` they are ignored.

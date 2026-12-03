@@ -50,7 +50,39 @@ class InstallOidcOptionTest extends TestCase
         $this->get(route('install.show'))
             ->assertOk()
             ->assertSee('Enable Cloudron OIDC sign-in', false)
-            ->assertSee('/auth/cloudron/callback', false);
+            ->assertSee('/auth/cloudron/callback', false)
+            ->assertSee('First admin email', false)
+            ->assertDontSee('First admin Cloudron subject (sub)', false)
+            ->assertDontSee('First admin group', false)
+            ->assertDontSee('oidc_admin_sub', false)
+            ->assertDontSee('oidc_admin_group', false);
+    }
+
+    public function test_details_with_oidc_requires_first_admin_email(): void
+    {
+        Http::fake([
+            'https://my.example.test/.well-known/openid-configuration' => Http::response([
+                'issuer' => 'https://my.example.test',
+                'authorization_endpoint' => 'https://my.example.test/oauth/authorize',
+                'token_endpoint' => 'https://my.example.test/oauth/token',
+                'jwks_uri' => 'https://my.example.test/oauth/jwks',
+            ]),
+        ]);
+
+        $this->postJson(route('install.database'), [
+            'db_source' => 'cloudron',
+        ])->assertOk();
+
+        $this->postJson(route('install.details'), [
+            'organisation' => 'APES CIC Rescue',
+            'timezone' => 'Europe/London',
+            'oidc_enabled' => true,
+            'oidc_discovery_url' => 'https://my.example.test/.well-known/openid-configuration',
+            'oidc_client_id' => 'client-id',
+            'oidc_client_secret' => 'client-secret',
+        ])
+            ->assertStatus(422)
+            ->assertJsonValidationErrors(['oidc_admin_email']);
     }
 
     public function test_discovery_endpoint_validates_document(): void
