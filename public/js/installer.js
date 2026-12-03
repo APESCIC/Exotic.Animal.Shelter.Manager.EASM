@@ -586,21 +586,8 @@
         } catch (error) {
             if (error.errors) {
                 Object.keys(error.errors).forEach((field) => {
-                    const idMap = {
-                        organisation: 'organisation',
-                        timezone: 'timezone',
-                        admin_name: 'admin_name',
-                        admin_email: 'admin_email',
-                        admin_password: 'admin_password',
-                        admin_password_confirmation: 'admin_password_confirmation',
-                        oidc_admin_email: 'oidc_admin_email',
-                        oidc_client_id: 'oidc_client_id',
-                        oidc_client_secret: 'oidc_client_secret',
-                        oidc_discovery_url: 'oidc_discovery_url',
-                    };
-                    const id = idMap[field];
-                    if (id) {
-                        setFieldError(id, error.errors[field][0]);
+                    if (document.getElementById(field)) {
+                        setFieldError(field, error.errors[field][0]);
                     }
                 });
             }
