@@ -3,6 +3,7 @@
 use App\Enums\AnimalTab;
 use App\Http\Controllers\ActivityController;
 use App\Http\Controllers\Admin\AboutController;
+use App\Http\Controllers\Admin\AnimalImportController;
 use App\Http\Controllers\Admin\BackupController;
 use App\Http\Controllers\Admin\CustomFieldDefinitionController;
 use App\Http\Controllers\Admin\DashboardController;
@@ -311,6 +312,12 @@ Route::middleware(['auth', DeduplicateClientRequests::class])->group(function ()
         Route::put('/publishing', [PublishingController::class, 'update'])->name('publishing.update');
         Route::post('/publishing/token', [PublishingController::class, 'regenerate'])->name('publishing.regenerate');
         Route::get('/publishing/adoptable.csv', [PublishingController::class, 'download'])->name('publishing.csv');
+        Route::get('/import/animals', [AnimalImportController::class, 'create'])->name('import.animals.create');
+        Route::post('/import/animals', [AnimalImportController::class, 'storeUpload'])->name('import.animals.upload');
+        Route::get('/import/animals/map', [AnimalImportController::class, 'map'])->name('import.animals.map');
+        Route::post('/import/animals/map', [AnimalImportController::class, 'storeMap'])->name('import.animals.map.store');
+        Route::get('/import/animals/preview', [AnimalImportController::class, 'preview'])->name('import.animals.preview');
+        Route::post('/import/animals/commit', [AnimalImportController::class, 'commit'])->name('import.animals.commit');
         Route::get('/backups', [BackupController::class, 'index'])->name('backups.index');
         Route::post('/backups', [BackupController::class, 'store'])->name('backups.store');
         Route::get('/backups/{backup}/download', [BackupController::class, 'download'])->name('backups.download');

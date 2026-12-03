@@ -299,6 +299,7 @@ class MainMenu
                     $this->item('Custom fields', 'Extra animal and person fields', 'admin.custom-fields.index', ['admin.custom-fields.*']),
                     $this->item('Document templates', 'Letters and forms', 'admin.document-templates.index', ['admin.document-templates.*']),
                     $this->item('Partner feed', 'Publishing', 'admin.publishing.edit', ['admin.publishing.*']),
+                    $this->item('Import animals', 'CSV from ASM or similar', 'admin.import.animals.create', ['admin.import.animals.*']),
                     $this->item('Backups', 'Download and restore', 'admin.backups.index', ['admin.backups.*']),
                     $this->item('Update', 'Install a new version', 'admin.update.index', ['admin.update.*']),
                 ],
