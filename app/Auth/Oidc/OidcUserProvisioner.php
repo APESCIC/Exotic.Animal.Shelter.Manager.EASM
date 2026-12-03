@@ -84,35 +84,19 @@ class OidcUserProvisioner
     {
         $sub = (string) ($socialiteUser->getId() ?: '');
         $email = strtolower((string) ($socialiteUser->getEmail() ?: ''));
-        $groups = $this->groups($rawClaims);
-
         $wantedEmail = strtolower((string) ($installCriteria['email'] ?? ''));
-        $wantedSub = (string) ($installCriteria['sub'] ?? '');
-        $wantedGroup = (string) ($installCriteria['group'] ?? '');
 
-        $matches = false;
-        if ($wantedEmail !== '' && $email !== '' && hash_equals($wantedEmail, $email)) {
-            $matches = true;
-        }
-        if ($wantedSub !== '' && $sub !== '' && hash_equals($wantedSub, $sub)) {
-            $matches = true;
-        }
-        if ($wantedGroup !== '' && in_array($wantedGroup, $groups, true)) {
-            $matches = true;
-        }
-
-        // When groups claim is missing, email (or sub) entered at install is enough.
-        if ($wantedGroup !== '' && $groups === [] && ($wantedEmail !== '' || $wantedSub !== '')) {
-            $matches = ($wantedEmail !== '' && $email !== '' && hash_equals($wantedEmail, $email))
-                || ($wantedSub !== '' && $sub !== '' && hash_equals($wantedSub, $sub));
-        }
-
-        if (! $matches) {
-            throw new RuntimeException('This Cloudron account is not the first admin chosen at install.');
-        }
-
+        // Leftover install/session/env subject or group values never grant admin.
         if ($email === '') {
             throw new RuntimeException('The OpenID provider did not return an email for the first admin.');
+        }
+
+        if (! array_key_exists('email_verified', $rawClaims) || ! filter_var($rawClaims['email_verified'], FILTER_VALIDATE_BOOLEAN)) {
+            throw new RuntimeException('The OpenID provider email is not verified for the first admin.');
+        }
+
+        if ($wantedEmail === '' || ! hash_equals($wantedEmail, $email)) {
+            throw new RuntimeException('This Cloudron account is not the first admin chosen at install.');
         }
 
         return User::query()->updateOrCreate(

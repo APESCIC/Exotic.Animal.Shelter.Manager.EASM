@@ -137,8 +137,6 @@ return [
         'client_id' => env('EASM_OIDC_CLIENT_ID'),
         'client_secret' => env('EASM_OIDC_CLIENT_SECRET'),
         'admin_email' => env('EASM_OIDC_ADMIN_EMAIL'),
-        'admin_sub' => env('EASM_OIDC_ADMIN_SUB'),
-        'admin_group' => env('EASM_OIDC_ADMIN_GROUP'),
         // JSON object mapping Cloudron group name → EASM role value, e.g. {"staff":"staff"}
         'group_role_map' => env('EASM_OIDC_GROUP_ROLE_MAP'),
         'scopes' => ['openid', 'profile', 'email', 'groups'],

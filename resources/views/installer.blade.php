@@ -194,13 +194,9 @@
                         <button type="button" id="btn-oidc-copy">Copy</button>
                     </div>
 
-                    <p class="hint">First admin: enter email and/or Cloudron subject, or a group name when the provider returns groups.</p>
                     <label for="oidc_admin_email">First admin email</label>
-                    <input id="oidc_admin_email" name="oidc_admin_email" type="email" maxlength="255" autocomplete="off">
-                    <label for="oidc_admin_sub">First admin Cloudron subject (sub)</label>
-                    <input id="oidc_admin_sub" name="oidc_admin_sub" maxlength="255" autocomplete="off">
-                    <label for="oidc_admin_group">First admin group</label>
-                    <input id="oidc_admin_group" name="oidc_admin_group" maxlength="255" autocomplete="off">
+                    <input id="oidc_admin_email" name="oidc_admin_email" type="email" maxlength="255" autocomplete="off" required>
+                    <p class="hint">Use the primary email on the Cloudron account that will sign in first. That sign-in becomes the EASM administrator.</p>
                 </div>
             </fieldset>
             @endif
@@ -428,8 +424,6 @@
                         payload.oidc_client_id = document.getElementById('oidc_client_id')?.value || '';
                         payload.oidc_client_secret = document.getElementById('oidc_client_secret')?.value || '';
                         payload.oidc_admin_email = document.getElementById('oidc_admin_email')?.value || '';
-                        payload.oidc_admin_sub = document.getElementById('oidc_admin_sub')?.value || '';
-                        payload.oidc_admin_group = document.getElementById('oidc_admin_group')?.value || '';
                     }
                     return payload;
                 }

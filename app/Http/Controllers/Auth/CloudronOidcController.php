@@ -65,9 +65,7 @@ class CloudronOidcController extends Controller
             if ($pendingFirstAdmin) {
                 $details = session(InstallWizard::SESSION_DETAILS, []);
                 $user = $provisioner->resolveFirstAdmin($socialiteUser, $raw, [
-                    'email' => $details['oidc_admin_email'] ?? '',
-                    'sub' => $details['oidc_admin_sub'] ?? '',
-                    'group' => $details['oidc_admin_group'] ?? '',
+                    'email' => $details['oidc_admin_email'] ?? config('easm.oidc.admin_email', ''),
                 ]);
 
                 $details['oidc_pending_first_admin'] = false;

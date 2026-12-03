@@ -34,9 +34,7 @@ class InstallDetailsRequest extends FormRequest
             'admin_password' => $oidcOn
                 ? ['nullable', 'string']
                 : ['required', 'string', 'confirmed', Password::min(8)],
-            'oidc_admin_email' => ['nullable', 'email', 'max:255'],
-            'oidc_admin_sub' => ['nullable', 'string', 'max:255'],
-            'oidc_admin_group' => ['nullable', 'string', 'max:255'],
+            'oidc_admin_email' => [$oidcOn ? 'required' : 'nullable', 'email', 'max:255'],
         ];
 
         return $rules;
@@ -53,10 +51,6 @@ class InstallDetailsRequest extends FormRequest
                 $validator->errors()->add('oidc_enabled', 'Cloudron OIDC is only offered when Cloudron provides the database.');
 
                 return;
-            }
-
-            if (blank($this->input('oidc_admin_email')) && blank($this->input('oidc_admin_sub')) && blank($this->input('oidc_admin_group'))) {
-                $validator->errors()->add('oidc_admin_email', 'Enter the first admin email, Cloudron subject, or group.');
             }
 
             try {

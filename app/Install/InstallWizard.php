@@ -86,8 +86,6 @@ class InstallWizard
             'oidc_client_id' => (string) ($input['oidc_client_id'] ?? ''),
             'oidc_client_secret' => (string) ($input['oidc_client_secret'] ?? ''),
             'oidc_admin_email' => (string) ($input['oidc_admin_email'] ?? ''),
-            'oidc_admin_sub' => (string) ($input['oidc_admin_sub'] ?? ''),
-            'oidc_admin_group' => (string) ($input['oidc_admin_group'] ?? ''),
             'oidc_pending_first_admin' => $oidcEnabled,
         ]);
 
@@ -288,8 +286,6 @@ class InstallWizard
             $values['EASM_OIDC_CLIENT_ID'] = (string) ($input['oidc_client_id'] ?? '');
             $values['EASM_OIDC_CLIENT_SECRET'] = (string) ($input['oidc_client_secret'] ?? '');
             $values['EASM_OIDC_ADMIN_EMAIL'] = (string) ($input['oidc_admin_email'] ?? '');
-            $values['EASM_OIDC_ADMIN_SUB'] = (string) ($input['oidc_admin_sub'] ?? '');
-            $values['EASM_OIDC_ADMIN_GROUP'] = (string) ($input['oidc_admin_group'] ?? '');
         } else {
             $values['EASM_OIDC_ENABLED'] = 'false';
         }
